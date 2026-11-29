@@ -16,6 +16,18 @@ $$
 
 This formula depends on the linear regime; extended and screened bodies require field profiles and effective charges. Do not infer viability solely from a local minimum or a large mass.
 
+## Minimum width for symmetry breaking in a planar cavity
+
+Take a flat static gap of width $D$ between dense parallel walls that pin $\chi(\pm D/2)=0$. The interior has uniform $\rho_{\rm in}<\rho_c$. Define $\mu_{\rm in}^2=\mu^2-\rho_{\rm in}/M^2>0$ and assume $\lambda>0$. In natural units the energy relative to $\chi=0$, per unit wall area, is
+
+$$
+\mathcal E[\chi]=\int_{-D/2}^{D/2} dx\left[\frac12(\partial_x\chi)^2-\frac12\mu_{\rm in}^2\chi^2+\frac{\lambda}{4}\chi^4\right].
+$$
+
+The lowest eigenvalue of $-\partial_x^2$ with these boundary conditions is $\pi^2/D^2$, with eigenfunction $\cos(\pi x/D)$. The lowest squared fluctuation frequency at $\chi=0$ is therefore $\pi^2/D^2-\mu_{\rm in}^2$. For $D\le D_c=\pi/\mu_{\rm in}$ the gradient term bounds the negative quadratic term and the positive quartic makes $\chi=0$ the energy minimum, even at equality. For $D>D_c$, the lowest mode has negative squared frequency, and a small displacement along it lowers the energy.
+
+Equivalently, at fixed width the instability requires $\rho_{\rm in}<M^2(\mu^2-\pi^2/D^2)$. Even an empty gap cannot break the symmetry for $D\le\pi/\mu$. This condition describes the continuous symmetron instability with ideal pinned walls. Finite wall penetration or a different shape changes the gradient spectrum. The first-order GHRT-VPT bubble requires its own analysis.
+
 ## GHRT-VPT benchmark tension
 
 For the benchmark $a = 0.180$, $E_{\ast} = 2.240\text{ meV}$, $f \approx 0.411\text{ meV}$, the environmental coupling $\Delta a = \rho_{\ast} f^2 / (M^2 E_{\ast}^4)$ requires $M \approx 2.79\text{ meV}$ to produce $\Delta a = 0.01$ at mean cosmological matter density. At the nonzero minimum this gives $|\beta| \sim 1.13 \times 10^{29}$, signaling severe tension with fifth-force bounds unless screening is extraordinarily effective. With $M = M_{\rm Pl}$ and the same $f$, $\Delta a \approx 1.31 \times 10^{-62}$: environmental control is negligible at cosmological matter density. This demonstrates parameter tension; it does **not** automatically exclude every function $A$ or other mechanisms.

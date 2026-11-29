@@ -21,6 +21,30 @@ In this approximation, the **expected physical volume** of false vacuum grows if
 
 The survival probability of an unprotected worldline is approximately $P(t) \approx \exp[-(4\pi\varepsilon/3)Ht]$, with mean lifetime $\tau \approx 3/(4\pi\varepsilon H)$. With $\varepsilon = 0.001$ and $H = H_\infty$, $\tau \approx 4.18 \times 10^3\text{ Gyr} = 4.18 \times 10^{12}\text{ yr}$.
 
+### Survival at finite times
+
+Assume the flat de Sitter slice at $t=0$ is entirely in the false vacuum. Take constant Poisson nucleation rate $\Gamma$ per physical four-volume, zero initial bubble radius, and walls following null trajectories. In units $c=1$, bubbles formed at $t'$ can hit a comoving observer by $t$ if they nucleated within physical radius
+
+$$
+R(t',t)=e^{Ht'}\int_{t'}^t e^{-Hu}\,du=\frac{1-e^{-H(t-t')}}{H}
+$$
+
+at the time of nucleation. The Poisson probability of zero nucleations in that region gives
+
+$$
+-\ln P(t)=\frac{4\pi\Gamma}{3H^3}\int_0^t [1-e^{-Hs}]^3\,ds
+=\frac{4\pi\varepsilon}{3}\left[x-\frac{11}{6}
++3e^{-x}-\frac32 e^{-2x}+\frac13 e^{-3x}\right],\qquad x=Ht.
+$$
+
+For $Ht\ll1$, $-\ln P(t)\simeq\pi\Gamma t^4/3$. At late times the logarithmic slope approaches $4\pi\varepsilon H/3$, recovering the exponential estimate above. For all $t\ge0$,
+
+$$
+1\le \frac{P(t)}{\exp[-(4\pi\varepsilon/3)Ht]}\le \exp(22\pi\varepsilon/9).
+$$
+
+The upper bound follows by integrating the deficit $1-[1-e^{-Hs}]^3$, whose integral over all positive times is $11/(6H)$. For the repository benchmark $\varepsilon=10^{-3}$, the exponential underestimates the survival probability by at most a factor of $1.00771$ under these assumptions. The short-time decay law and bound depend on the specified initial slice and wall model. See [Guth and Weinberg (1983)](https://doi.org/10.1016/0550-3213(83)90307-3) for the cosmological context.
+
 ## Local Big Bang histories
 
 A lower-vacuum bubble inside an inflationary background (decay) and an interior higher-false-vacuum bubble capable of inflating as a daughter universe (laboratory creation) are not automatically the same mechanism. A hot history requires interior geometric evolution, sufficient energy, reheating, and mechanisms for perturbations and baryogenesis.

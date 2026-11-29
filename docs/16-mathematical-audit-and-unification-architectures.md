@@ -101,7 +101,7 @@ Beyond arithmetic checks, the current postulate architecture requires six struct
 
 ### S5. 4D Covariance Failure of the Spatial Filter $G_{\rm eff}(\mathbf{k})$ (`P4`, `docs/06`)
 - **Issue:** A spatial-Fourier degravitation ansatz $G_{\rm eff}(\mathbf{k}\to 0) \to 0$ breaks 4D diffeomorphism invariance and annihilates homogeneous FLRW cosmology ($\mathbf{k} = \mathbf{0}$ identically for matter and radiation as well as $\Lambda$).
-- **Correction:** Replace $G_{\rm eff}(\mathbf{k})$ with either a 4D covariant d'Alembertian filter $G_{\rm eff}(L^2\Box)$ or a covariant 4-form sequestering mechanism (see Architecture 3).
+- **Candidate routes:** Derive covariant equations with a conserved effective source. A direct d'Alembertian filter has a [conservation obstruction on a dust background](06-vacuum-degravitation.md#conservation-check-for-a-covariant-filter). A covariant 4-form is another candidate (Architecture 3).
 
 ### S6. Exact Operational Bridge Between Compton Phase (`docs/08`) and $A(\chi)$
 - **Issue:** Proper-time Compton phase $d\phi = -(mc^2/\hbar)\,d\tau$ was previously disconnected from the scalar-tensor action.
@@ -109,7 +109,7 @@ Beyond arithmetic checks, the current postulate architecture requires six struct
   $$
   d\phi = -\frac{m_0 c^2}{\hbar}\,d\widetilde\tau = -\frac{m_0 A(\chi(x))\,c^2}{\hbar}\,d\tau_E = -\omega_C^{\rm eff}(\chi(x))\,d\tau_E.
   $$
-  This turns the historical “granular time” intuition into a sharp observable: anomalous gravitational redshift $\Delta\omega/\omega \approx \alpha(\chi)\Delta\chi$ between clocks at different ambient densities (and local clock-ratio drift if $A_i(\chi)$ is non-universal).
+  The conformal factor contributes to the gravitational redshift through the Jordan lapse. The full signal also depends on the Einstein metric, and the universal factor cancels from co-located clock ratios. See the [clock comparison derivation](08-time-compton-phase.md#clock-comparisons-with-a-universal-conformal-coupling).
 
 ---
 
@@ -129,7 +129,28 @@ Decouples the ultralight environmental sensor $\chi$ from the high-energy transi
 $$
 V(\chi,\varphi;\rho_{\ast}) = U_{\rm DE}(\chi) + \rho_{\ast}[A(\chi)-1] + V_0\left[a_{\rm eff}(\chi)\frac{\varphi^2}{2F^2} - \frac{\varphi^4}{4F^4} + \frac{\varphi^6}{6F^6}\right], \qquad a_{\rm eff}(\chi) = a_{\rm high} - \kappa\frac{\chi^2}{\chi_c^2}.
 $$
-- **Resolves:** C1 (30-order mass mismatch), S2 (voids stay safe while $\chi_{\rm void} < \chi_c$; transition triggers only if $\chi > \chi_c$), and C4/S3 (high-scale $V_0^{1/4} \sim 10^{10}\text{–}10^{15}\text{ GeV}$ allows $T_{\rm RH} \gg 6\text{ MeV}$).
+
+#### Thresholds at fixed $\chi$ (`[DERIVATION]`)
+
+Take $V_0>0$, $F>0$, $\chi_c>0$, and $\kappa>0$. Write $x=\varphi/F$, $a=a_{\rm eff}(\chi)$, and $W(x)=a x^2/2-x^4/4+x^6/6$. At a nonzero stationary point, $z=x^2>0$ obeys $a=z-z^2$. Substituting this into the potential and its curvature gives
+
+$$
+W(x)-W(0)=\frac{z^2(3-4z)}{12},\qquad W''(x)=2z(2z-1),\qquad W''(0)=a.
+$$
+
+As $|\chi|$ increases and $a$ decreases, the potential passes through three distinct thresholds when $a_{\rm high}>1/4$.
+
+| $a$ | Value of $\lvert\chi\rvert$ | What happens at fixed $\chi$ |
+| --- | --- | --- |
+| $1/4$ | $\chi_c\sqrt{(a_{\rm high}-1/4)/\kappa}$ | The barrier and outer minimum meet at $z=1/2$. They are distinct just below this value of $a$. |
+| $3/16$ | $\chi_c\sqrt{(a_{\rm high}-3/16)/\kappa}$ | The outer minima at $z=3/4$ have the same energy as the origin. For $0<a<3/16$, the origin is metastable. |
+| $0$ | $\chi_c\sqrt{a_{\rm high}/\kappa}$ | The barrier nearest the origin disappears. The quadratic term vanishes and the negative quartic makes the origin unstable. |
+
+Here $\chi_c$ sets the scale of the coupling. At $|\chi|=\chi_c$ the coefficient is $a_{\rm high}-\kappa$. This coincides with loss of local stability only if $\kappa=a_{\rm high}$. The condition for positive curvature in the $\varphi$ direction in a void is $a_{\rm eff}(\chi_{\rm void})>0$. A metastable minimum can still decay by [quantum tunneling](https://doi.org/10.1103/PhysRevD.15.2929), so assessing void survival requires the decay rate.
+
+For the full potential at fixed $\rho_{\ast}$, define $Q(\chi)=U_{\rm DE}(\chi)+\rho_{\ast}[A(\chi)-1]$. On the $\varphi=0$ branch, a stationary point requires $Q'(\chi)=0$. With canonical kinetic terms the Hessian there is diagonal, with entries $Q''(\chi)$ and $V_0a_{\rm eff}(\chi)/F^2$. Both must be positive for a minimum with positive curvature in both field directions. Along the outer branch, $\chi$ can relax, so equality of energies at fixed $\chi$ alone leaves the degeneracy and decay rate of the full system undetermined.
+
+This architecture assigns independent scales to the cosmological and transition sectors. Its viability requires a background solution for $\chi$, the two-field decay dynamics, and an explicit reheating channel.
 
 ### Architecture 3 — Covariant 4-Form Gauge Field & Quantized Vacuum Cascade
 Replaces ad-hoc spatial degravitation with a ghost-free 4-form $F_{\mu\nu\rho\sigma} = 4\partial_{[\mu}A_{\nu\rho\sigma]}$ (Kaloper–Padilla / Brown–Teitelboim) coupled to $\chi$:
