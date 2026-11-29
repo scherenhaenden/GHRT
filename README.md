@@ -14,7 +14,7 @@ flowchart TD
     Core["Minimal Scalar-Tensor Core<br/>S_core: Einstein g_μν + Jordan A²(χ)g_μν"] --> Trace["Trace Coupling<br/>□χ = U_,χ - α T_E"]
     Core --> Screen["Environmental Screening<br/>Symmetron / Fifth-Force Bounds"]
     Core --> Higgs["Higgs Sector & CP<br/>Portal, Hierarchy, Baryogenesis"]
-    Core --> Degrav["Vacuum Degravitation<br/>4-Form Sequestering / Covariant Filter"]
+    Core --> Degrav["Vacuum Degravitation<br/>4-Form Flux / Covariant Filter"]
     Core --> VPT["GHRT-VPT Extension<br/>6th-Order Potential & Two-Field χ–φ"]
     Trace --> Gates["Falsification Gates (G1–G7)<br/>& Observational Constraints"]
     Screen --> Gates
@@ -87,8 +87,8 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 
 1. **Scale-Invariant Higgs–Dilaton Unification:** Generates both $M_{\rm Pl}$ and the electroweak VEV $v$ from spontaneous scale-symmetry breaking, removing Higgs/conformal double-counting (`S1`), unifying Compton phase with $A(\chi)$ (`S6`), and protecting the scalar mass via Einstein-frame shift symmetry.
 2. **Two-Scalar "Clock & Switch" Hybrid ($\chi$–$\varphi$):** Separates the ultralight cosmological sensor $\chi$ from a high-energy transition field $\varphi$, resolving the $10^{30}$ mass mismatch, the cosmic-void stability constraint (`S2`), and the $10^{38}$ BBN reheating deficit (`S3`).
-3. **Covariant 4-Form Sequestering & Vacuum Cascade:** Replaces non-covariant spatial filters $G_{\rm eff}(\mathbf{k})$ (`S5`) with a ghost-free 4-form $F_{\mu\nu\rho\sigma}$ coupled to $\chi$.
-4. **Derivative / Axial CP & Disformal Metric Couplings:** Activates spontaneous baryogenesis ($\mu_{\rm eff} = \dot\varphi/\Lambda_{\rm CP}$) inside moving bubble walls while vanishing statically today, and uses disformal couplings $\partial_\mu\chi\partial_\nu\chi$ to evade static $1/r^2$ fifth-force bounds.
+3. **Covariant 4-Form Flux & Vacuum Cascade:** A fixed flux contributes $q^2/[2Z(\chi)]$ to the vacuum energy. Suppressing arbitrary vacuum-energy shifts requires an additional mechanism.
+4. **Derivative / Axial CP & Disformal Metric Couplings:** Explores derivative CP operators and matter propagation on a disformal metric, whose signature and causal cone depend on the scalar background.
 
 ---
 

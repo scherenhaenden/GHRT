@@ -153,14 +153,15 @@ For the full potential at fixed $\rho_{\ast}$, define $Q(\chi)=U_{\rm DE}(\chi)+
 This architecture assigns independent scales to the cosmological and transition sectors. Its viability requires a background solution for $\chi$, the two-field decay dynamics, and an explicit reheating channel.
 
 ### Architecture 3 — Covariant 4-Form Gauge Field & Quantized Vacuum Cascade
-Replaces ad-hoc spatial degravitation with a ghost-free 4-form $F_{\mu\nu\rho\sigma} = 4\partial_{[\mu}A_{\nu\rho\sigma]}$ (Kaloper–Padilla / Brown–Teitelboim) coupled to $\chi$:
+Uses a covariant 4-form $F_{\mu\nu\rho\sigma} = 4\partial_{[\mu}A_{\nu\rho\sigma]}$ coupled to $\chi$. The 4-form has no local propagating degrees of freedom in four dimensions. The Einstein-frame action, including the bare vacuum energy density, is
 $$
-S = \int d^4x\,\sqrt{-g}\left[\frac{M_{\rm Pl}^2}{2}R - \frac{1}{2}(\partial\chi)^2 - U(\chi) - \frac{Z(\chi)}{2\cdot 4!}F_{\mu\nu\rho\sigma}F^{\mu\nu\rho\sigma}\right] + S_{\rm mem}.
+S = \int d^4x\,\sqrt{-g}\left[\frac{M_{\rm Pl}^2}{2}R - \frac{1}{2}(\partial\chi)^2 - U(\chi) - \Lambda_{\rm bare} - \frac{Z(\chi)}{2\cdot 4!}F_{\mu\nu\rho\sigma}F^{\mu\nu\rho\sigma}\right] + S_{\rm mem} + S_{\partial},
 $$
-- **Resolves:** S5 (exact 4D covariance, zero local ghosts). Integrating out $F_{(4)}$ yields $V_{\rm tot}(\chi,q) = \Lambda_{\rm bare} + U(\chi) + q^2/(2Z(\chi))$, allowing global sequestering of UV vacuum energy alongside discrete membrane jumps $q \to q - e$ for inflationary bubbles.
+where $S_{\partial}$ supplies the 4-form boundary term for fixed flux. A charged membrane can connect distinct flux branches, as in the [Brown–Teitelboim mechanism](https://doi.org/10.1016/0550-3213(88)90559-7). Within a fixed branch the stationary vacuum energy shifts by the full amount of any constant term added to the potential. A separate condition would be required to cancel that shift. See the [fixed-flux derivation](06-vacuum-degravitation.md#vacuum-energy-from-a-four-form-at-fixed-flux).
 
 ### Architecture 4 — Derivative / Axial CP and Disformal Metric Couplings
-Eliminates static fifth-force and EDM violations while activating dynamics during rapid transitions:
+Combines derivative and axial CP couplings with a metric that depends on the scalar gradient.
+
 1. **Spontaneous bubble-wall baryogenesis (Cohen–Kaplan / axial CP):**
    $$
    \mathcal{L}_{\rm CP} = \frac{\partial_\mu\varphi}{\Lambda_{\rm CP}}\,J^\mu_{B-L} + \frac{\varphi}{f_\varphi}\frac{g^2}{32\pi^2}W^a_{\mu\nu}\widetilde W^{a\,\mu\nu}.
@@ -170,7 +171,28 @@ Eliminates static fifth-force and EDM violations while activating dynamics durin
    $$
    \widetilde g_{\mu\nu} = A^2(\chi)g_{\mu\nu} + \frac{1}{M_{\rm dis}^4}\partial_\mu\chi\,\partial_\nu\chi.
    $$
-   Preserves shift symmetry and avoids static $1/r^2$ Newtonian fifth forces while coupling to radiation and dynamical transitions.
+   The derivative term vanishes for constant $\chi$. A nonconstant $A(\chi)$ can still give a conformal response.
+
+#### Lorentzian domain and matter null cone
+
+Write $C=A^2>0$, $D=M_{\rm dis}^{-4}>0$, $v_\mu=\partial_\mu\chi$, and $X=-g^{\mu\nu}v_\mu v_\nu/2$. The determinant lemma and rank-one inverse give
+
+$$
+\Delta=1-\frac{2DX}{C},\qquad
+\det\widetilde g=C^4\Delta\det g,\qquad
+\widetilde g^{\mu\nu}=\frac{1}{C}\left(g^{\mu\nu}-\frac{D}{C\Delta}v^\mu v^\nu\right).
+$$
+
+At $\Delta=0$ the metric is degenerate. For $\Delta>0$, the signature stays $(-,+,+,+)$ along the continuous interpolation from $Cg$ to $\widetilde g$ because the determinant never vanishes. With $D>0$, $\Delta<0$ requires a timelike scalar gradient. In a local orthonormal frame aligned with that gradient, the rank-one term then flips the sole negative eigenvalue and the metric is positive definite. The Lorentzian matter metric therefore requires $\Delta>0$. [Bekenstein (1993)](https://arxiv.org/abs/gr-qc/9211017) · [Zumalacárregui and García-Bellido (2014)](https://doi.org/10.1103/PhysRevD.89.064046)
+
+For flat FLRW, $ds^2=-dt^2+a(t)^2d\mathbf{x}^2$ and $\chi=\chi(t)$, the matter metric is $d\widetilde s^2=-C\Delta\,dt^2+Ca^2d\mathbf{x}^2$. Thus $|\dot\chi|<A M_{\rm dis}^2$ and a ray null in $\widetilde g$ has speed
+
+$$
+a\left|\frac{d\mathbf{x}}{dt}\right|=\sqrt{\Delta}
+=\sqrt{1-\frac{\dot\chi^2}{A^2M_{\rm dis}^4}}.
+$$
+
+This speed compares the matter null cone with the $g$ null cone using local $g$ rods and time. Matter measures unit null speed in its own metric. The result constrains the allowed background for the metric ansatz. Determining the kinetic stability and signal speeds of the full coupled system requires its perturbation equations.
 
 ---
 

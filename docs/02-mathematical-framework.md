@@ -41,6 +41,29 @@ $$
 
 General cosmological acceleration is $\ddot a / a = -(\rho_{\rm tot} + 3p_{\rm tot}) / (6M_{\rm Pl}^2)$. It requires $\rho_{\rm tot} + 3p_{\rm tot} < 0$; expansion and acceleration are not synonymous.
 
+### Trace exchange for a fluid with constant equation of state
+
+Consider a homogeneous perfect fluid coupled only through $\widetilde g_{\mu\nu}=A^2(\chi)g_{\mu\nu}$, with $A>0$ and no energy exchange with other fluids. Let $w=p_E/\rho_E=\widetilde p/\widetilde\rho$ be constant. Dots denote Einstein cosmic time and $H=\dot a/a$ for the Einstein scale factor $a$. The Jordan scale factor is $\widetilde a=Aa$ and $\rho_E=A^4\widetilde\rho$. Jordan conservation gives $\widetilde\rho\,\widetilde a^{3(1+w)}=C_w$, so
+
+$$
+\rho_E=C_w a^{-3(1+w)}A^{1-3w},\qquad
+\dot\rho_E+3H(1+w)\rho_E=(1-3w)\alpha\dot\chi\,\rho_E.
+$$
+
+The source on the right is $-\alpha T_E\dot\chi$. Multiplying the homogeneous scalar equation by $\dot\chi$ gives the opposite term in $\dot\rho_\chi+3H(\rho_\chi+p_\chi)$, where $\rho_\chi=\dot\chi^2/2+U$ and $p_\chi=\dot\chi^2/2-U$. The two exchange terms cancel in the total continuity equation. For the trace exchange in a general conformal frame, see [Catena, Pietroni and Scarabello, Eqs. (66)–(67)](https://arxiv.org/abs/astro-ph/0604492).
+
+Define $\rho_{\ast,w}=C_w a^{-3(1+w)}$. At fixed $\rho_{\ast,w}$ the fluid's contribution to the scalar force follows from
+
+$$
+U_{{\rm eff},w}(\chi;\rho_{\ast,w})
+=U(\chi)+\rho_{\ast,w}\big[A^{1-3w}(\chi)-1\big],
+\qquad
+\partial_\chi U_{{\rm eff},w}
+=U_{,\chi}+(1-3w)\alpha\rho_E.
+$$
+
+The auxiliary density redshifts with expansion. Only $a^{3(1+w)}\rho_{\ast,w}$ is constant in time. The derivation gives the dust result at $w=0$ and zero scalar force from ideal radiation at $w=1/3$. A constant Jordan vacuum density ($w=-1$) enters the scalar force as $4\alpha A^4\widetilde\rho$ when assigned to this coupled sector. Friedmann equations still use the physical Einstein-frame density $\rho_E$. A species crossing a relativistic mass threshold generally has time-dependent $w$ and requires the trace integral or another specified equation for its stress tensor.
+
 ## Two-scalar version for research
 
 $$

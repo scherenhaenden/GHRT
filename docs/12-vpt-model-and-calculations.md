@@ -51,6 +51,24 @@ $$
 
 The thin-wall and flat-space approximations can break down when the barrier is not high compared to $\Delta U$, when gravity is included, when $R$ approaches the Hubble radius, and when thermal effects are present; all preceding results are subject to these caveats.
 
+### Exact planar wall at degeneracy
+
+At $a=3/16$, the potential factorizes as $W(y)=y^2(y^2-3/4)^2/6$. For a flat, static wall increasing from $y=0$ to $y=\sqrt{3}/2$, the first integral of the static field equation is $f^2(dy/dz)^2/2=E_{\ast}^4 W(y)$, where $z$ is physical distance normal to the wall. With $s=4y^2/3$ and $q=\sqrt{3}\,E_{\ast}^2/(2f)$, this gives
+
+$$
+\frac{ds}{dz}=q s(1-s),\qquad
+y(z)=\frac{\sqrt{3}}{2}\left[1+e^{-q(z-z_0)}\right]^{-1/2}.
+$$
+
+Here $z_0$ sets the wall position. The two tails approach their vacua with inverse lengths $q/2$ and $q$, which equal the respective curvature masses at the degenerate minima. Taking the distance over which $s$ rises from $0.1$ to $0.9$ as the thickness gives
+
+$$
+\ell_{10\text{–}90}=\frac{2\ln 9}{q}
+=\frac{4\ln 9}{\sqrt{3}}\,\frac{f}{E_{\ast}^2}.
+$$
+
+For the calibration below this gives $0.0820\,\mathrm{mm}$, about $5.9\%$ of the estimated radius $R_{\rm flat}$ at $a=0.180$. This compares the exact **degenerate planar** thickness with the **nondegenerate thin-wall** radius. It measures one geometric aspect of the approximation. The potential tilt and curvature of the actual wall still affect the bounce action. For the normalized kink in the same class of sixth-order potentials, see [the $\phi^6$ wall profile, Eq. (4.1)](https://doi.org/10.1007/JHEP10(2019)147).
+
 ## 4. Numerical example at the present dark-energy scale
 
 Reference $\Lambda$CDM parameters: $H_0 = 67.4\text{ km/s/Mpc}$, $\Omega_m = 0.315$, $\Omega_\Lambda = 0.685$:
@@ -68,6 +86,25 @@ Solving $B_{\rm flat} = B_{\rm obj}$ yields $f/E_{\ast} \approx 0.18337$, $f \ap
 The local scalar mass at $y = 0$ is $m_\chi = \sqrt{a}\,E_{\ast}^2/f \approx 5.183 \times 10^{-3}\text{ eV}$. By contrast, $\hbar H_\infty \approx 1.190 \times 10^{-33}\text{ eV}$; their ratio is $\approx 4.36 \times 10^{30}$. The parameter choice that facilitates nucleation in this example is not a field that slow-rolls on Hubble scales. This does not prove that a heavy field trapped in a false vacuum cannot sustain vacuum energy, but it prevents claiming both slow-roll and rapid-nucleation dynamics for **the same field in the same example**.
 
 If one takes $f \sim M_{\rm Pl,reduced} \approx 2.435 \times 10^{27}\text{ eV}$ while keeping the $\text{meV}$ scale, the formal value $B_{\rm flat} \sim 3.5 \times 10^{125}$ implies extreme suppression in the flat formula, while the resulting radius exceeds the horizon and the flat formula is no longer a reliable physical prediction. Full gravitational bounces are required.
+
+### Homogeneous saddle at the barrier in de Sitter space
+
+Consider the isolated single-field model with canonical gravity, $\rho_{\ast}=0$, $a_0=0.180$, and $U_0=E_{\ast}^4$. Denote the false and barrier-top energies by $V_F=E_{\ast}^4$ and $V_B=E_{\ast}^4[1+W(y_-)]$. A constant field at either extremum gives a Euclidean four-sphere of radius $H^{-1}$ with $H^2=V/(3M_{\rm Pl}^2)$. Its on-shell action is $-V$ times the four-sphere volume. The [Hawking–Moss](https://doi.org/10.1016/0370-2693(82)90946-7) action difference is
+
+$$
+B_{\rm HM}=24\pi^2M_{\rm Pl}^4\left(\frac1{V_F}-\frac1{V_B}\right).
+$$
+
+Around the constant barrier field $\chi_B=f y_-$, the scalar fluctuations decouple from metric fluctuations at linear order because $\partial_\mu\chi_B=0$ and $V_{,\chi}(\chi_B)=0$. Scalar harmonics on the four-sphere give eigenvalues $\lambda_\ell=\ell(\ell+3)H_B^2+V_{,\chi\chi}(\chi_B)$ for $\ell=0,1,\dots$. The homogeneous mode $\ell=0$ is negative at a strict barrier top. The first inhomogeneous mode becomes negative when $-V_{,\chi\chi}(\chi_B)>4H_B^2$, with a zero mode at equality. This is a local spectral criterion around the homogeneous saddle. See [Hackworth and Weinberg](https://arxiv.org/abs/hep-th/0410142) for the relation to nonconstant solutions.
+
+With $z_-=y_-^2=(1-\sqrt{1-4a_0})/2$, the ratio of curvature to Hubble scale is
+
+$$
+\frac{-V_{,\chi\chi}(\chi_B)}{H_B^2}
+=\frac{6z_-(1-2z_-)}{1+W(y_-)}\,\frac{M_{\rm Pl}^2}{f^2}.
+$$
+
+The calibrated $f$ gives a ratio of $2.60\times10^{61}$ and a formal $B_{\rm HM}\simeq 3.11\times10^{120}$. The homogeneous saddle at these parameters has several negative scalar modes, so it fails the single negative mode criterion for the usual semiclassical decay calculation. Determining the physical decay channel and its rate requires computing the nonconstant gravitational bounce and its fluctuations.
 
 ## 5. Environmental sensitivity and fifth force
 

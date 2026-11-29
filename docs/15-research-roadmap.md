@@ -40,4 +40,4 @@ Only once an established daughter geometry exists: define a physical information
 
 The goal is **to discover failures early**, not to retroactively fit every phenomenon into GHRT.
 
-For the consolidated mathematical verification, structural hypothesis corrections (`S1`–`S6`), and candidate unification architectures (Scale-Invariant Higgs–Dilaton, Clock & Switch $\chi$–$\varphi$, 4-Form Sequestering, and Derivative/Disformal Couplings), see `docs/16-mathematical-audit-and-unification-architectures.md`.
+For the consolidated mathematical verification, structural hypothesis corrections (`S1`–`S6`), and candidate unification architectures (Scale-Invariant Higgs–Dilaton, Clock & Switch $\chi$–$\varphi$, Covariant 4-Form Flux, and Derivative/Disformal Couplings), see `docs/16-mathematical-audit-and-unification-architectures.md`.

@@ -45,3 +45,32 @@ $$
 Thus $L^2\Box T_{\mu\nu}$ cannot by itself serve as a conserved source. This rules out treating the replacement of $\mathbf{k}$ by a covariant wave operator as a complete prescription. Any candidate that keeps the Einstein tensor on the left must supply a divergence free total effective source, including any compensating terms, and demonstrate that it preserves the matter and radiation eras.
 
 For the filter motivation and the conservation issue in more complete proposals, see [Dvali, Hofmann, and Khoury (2007)](https://doi.org/10.1103/PhysRevD.76.084006) and [Patil (2009), section 2](https://arxiv.org/abs/0801.2151).
+
+## Vacuum energy from a four-form at fixed flux
+
+Consider the four-form of [Architecture 3](16-mathematical-audit-and-unification-architectures.md#architecture-3--covariant-4-form-gauge-field--quantized-vacuum-cascade), with kinetic term $-Z(\chi)F^2/(2\cdot4!)$ and $Z(\chi)>0$. In a region without membrane sources, the equation for the three-form potential $A_3$ is $\nabla_\mu(ZF^{\mu\nu\rho\sigma})=0$. In four Lorentzian dimensions write $F_{\mu\nu\rho\sigma}=f\,\epsilon_{\mu\nu\rho\sigma}$, where $\epsilon$ is the metric volume tensor. It follows that $q=Zf$ is constant in each connected source-free region. Here fixed flux means fixing this conserved dual displacement $q$, which is conjugate to $A_3$.
+
+Since $F^2=-4!f^2$ in signature $(-,+,+,+)$, the original stress tensor and scalar equation give
+
+$$
+T^{(F)}_{\mu\nu}=-\frac{q^2}{2Z}g_{\mu\nu},\qquad
+\Box\chi=U_{,\chi}+\frac{Z_{,\chi}}{2\cdot4!}F^2
+=\partial_\chi\left(U+\frac{q^2}{2Z}\right)_{q}.
+$$
+
+Both variations are reproduced by a scalar potential $V_q(\chi)=\Lambda_{\rm bare}+U(\chi)+q^2/(2Z(\chi))$, where $\Lambda_{\rm bare}$ denotes a bare energy density. Substituting the flux solution into the bulk Lagrangian alone would give the opposite sign for the flux contribution to the potential. In the fixed-flux variational problem one adds the boundary Legendre term
+
+$$
+S_{\partial}=\frac{1}{3!}\int_{\partial\mathcal M} d\Sigma_\mu\, ZF^{\mu\nu\rho\sigma}A_{\nu\rho\sigma}.
+$$
+
+Its variation exchanges fixed $A_3$ for fixed conjugate flux, and in a source-free region it equals $\int d^4x\sqrt{-g}\,ZF^2/4!$ on shell by the flux equation and $F=dA_3$. This reverses the sign of the reduced Lagrangian term and gives the potential above. [Bousso and Polchinski (2000), section 2](https://arxiv.org/abs/hep-th/0004134)
+
+At a constant-field vacuum $\chi_q$ on a specified flux branch, $V_{q,\chi}(\chi_q)=0$. A constant shift of $\Lambda_{\rm bare}$ at fixed $q$, $U$, and $Z$ leaves the stationary field value unchanged and gives
+
+$$
+\left.\frac{\partial V_q(\chi_q)}{\partial\Lambda_{\rm bare}}\right|_q=1,\qquad
+R=\frac{4V_q(\chi_q)}{M_{\rm Pl}^2}
+$$
+
+in an Einstein vacuum with no other sources. The curvature therefore responds directly to a constant shift. A membrane can move the system to a different flux branch, while cancellation across shifts would require a rule selecting or adjusting the branch. The sequestering construction of [Kaloper et al. (2015)](https://arxiv.org/abs/1505.01492) instead includes auxiliary fields whose equations impose global constraints.

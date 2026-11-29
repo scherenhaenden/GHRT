@@ -6,6 +6,28 @@ A typical renormalizable portal for real scalars is $\mathcal{L}_{\rm portal} = 
 
 After electroweak symmetry breaking, $H^\dagger H \approx v^2/2$, portals modify the curvature of the scalar potential; radiative corrections and mixing must be calculated. An ultralight scale $m_\chi \sim \hbar H_0 \sim 10^{-33}\text{ eV}$ versus $m_H \approx 125\text{ GeV}$ implies a mass hierarchy of $\sim 10^{44}$ and requires protection or extreme fine-tuning. An approximate-symmetry mechanism is a candidate, not an automatic solution.
 
+### Tree-level mass and mixing from the quartic portal
+
+In flat space with canonical kinetic terms, take $H^\dagger H=r^2/2$ along the neutral Higgs radial direction. Keep the quartic portal above and a standalone scalar potential $U(\chi)$:
+
+$$
+V(r,\chi)=-\frac{\mu_H^2}{2}r^2+\frac{\lambda_H}{4}r^4+U(\chi)+\frac{\lambda_{H\chi}}{4}r^2\chi^2.
+$$
+
+A stationary point $(r,\chi)=(v,w)$ with $v\ne0$ obeys $\mu_H^2=\lambda_H v^2+\lambda_{H\chi}w^2/2$ and $U'(w)=-\lambda_{H\chi}v^2w/2$. The mass-squared matrix for the canonical fluctuations $(r-v,\chi-w)$ is
+
+$$
+\mathcal M^2 =
+\begin{pmatrix}
+2\lambda_H v^2 & \lambda_{H\chi}vw\\
+\lambda_{H\chi}vw & U''(w)+\lambda_{H\chi}v^2/2
+\end{pmatrix}.
+$$
+
+Both eigenvalues are strictly positive if and only if $\lambda_H>0$ and $U''(w)+\lambda_{H\chi}v^2/2>\lambda_{H\chi}^2 w^2/(2\lambda_H)$. The second condition follows from positivity of the determinant. It is a test of local quadratic stability in these two directions. The global vacuum and the loop corrections require separate analysis.
+
+On the centered branch $w=0$, which requires $U'(0)=0$, the quadratic mixing vanishes, but the scalar curvature still shifts by $\lambda_{H\chi}v^2/2$. For $v=246\text{ GeV}$ and a target mass $m_\chi=10^{-33}\text{ eV}$, requiring the magnitude of this tree contribution alone to be at most $m_\chi^2$ gives $|\lambda_{H\chi}|\lesssim3.3\times10^{-89}$. This estimates the coupling needed if independent mass terms do not cancel. A displaced branch with $w\ne0$ and $\lambda_{H\chi}\ne0$ mixes the Higgs and scalar even through the same even portal. See [Karahan and Korutlu (2014), section 2](https://arxiv.org/abs/1404.0175) for the real singlet benchmark.
+
 ## CP violation and baryogenesis
 
 A real portal $(H^\dagger H)F(\chi)$ with real coefficients and a CP-even scalar $F$ **does not introduce CP violation by itself**. Therefore, one cannot claim that its bubble wall filters matter against antimatter without defining CP-odd operators and kinetic mechanisms.

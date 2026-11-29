@@ -28,6 +28,22 @@ The lowest eigenvalue of $-\partial_x^2$ with these boundary conditions is $\pi^
 
 Equivalently, at fixed width the instability requires $\rho_{\rm in}<M^2(\mu^2-\pi^2/D^2)$. Even an empty gap cannot break the symmetry for $D\le\pi/\mu$. This condition describes the continuous symmetron instability with ideal pinned walls. Finite wall penetration or a different shape changes the gradient spectrum. The first-order GHRT-VPT bubble requires its own analysis.
 
+### Finite penetration into the walls
+
+Replace the pinned boundaries with two identical semi-infinite walls at $|x|>D/2$. Give the walls a finite uniform density $\rho_{\rm w}>\rho_c$, so the curvature at $\chi=0$ there is $m_{\rm w}^2=\rho_{\rm w}/M^2-\mu^2>0$. Assume the same canonical gradient term everywhere and a fixed step in density, with no surface term. At the instability threshold, the lowest fluctuation has zero squared frequency. Its profile is even and has no nodes. It is proportional to $\cos(\mu_{\rm in}x)$ in the gap and to $\exp[-m_{\rm w}(|x|-D/2)]$ in the walls.
+
+Continuity of the field and its derivative at $x=D/2$ matches their logarithmic derivatives. The nodeless root gives
+
+$$
+\mu_{\rm in}\tan(\mu_{\rm in}D_c/2)=m_{\rm w},
+\qquad
+D_c=\frac{2}{\mu_{\rm in}}\arctan\!\left(\frac{m_{\rm w}}{\mu_{\rm in}}\right).
+$$
+
+The quadratic fluctuation operator replaces more of the wall curvature $+m_{\rm w}^2$ with the gap curvature $-\mu_{\rm in}^2$ as $D$ grows. Its lowest eigenvalue therefore becomes negative above $D_c$. At and below $D_c$ the quadratic form is nonnegative and the positive quartic favors $\chi=0$. Finite penetration lowers the threshold relative to pinned walls. For $m_{\rm w}=\mu_{\rm in}$ it gives half the pinned width, and as $m_{\rm w}/\mu_{\rm in}\to\infty$ it approaches $\pi/\mu_{\rm in}$.
+
+This criterion concerns the onset of a classical instability of $\chi=0$ for this planar geometry. The nonlinear amplitudes and forces above threshold require the field profile. See [Brax and Pitschmann (2018), section IV](https://arxiv.org/abs/1712.09852) for nonlinear profiles with semi-infinite mirrors.
+
 ## GHRT-VPT benchmark tension
 
 For the benchmark $a = 0.180$, $E_{\ast} = 2.240\text{ meV}$, $f \approx 0.411\text{ meV}$, the environmental coupling $\Delta a = \rho_{\ast} f^2 / (M^2 E_{\ast}^4)$ requires $M \approx 2.79\text{ meV}$ to produce $\Delta a = 0.01$ at mean cosmological matter density. At the nonzero minimum this gives $|\beta| \sim 1.13 \times 10^{29}$, signaling severe tension with fifth-force bounds unless screening is extraordinarily effective. With $M = M_{\rm Pl}$ and the same $f$, $\Delta a \approx 1.31 \times 10^{-62}$: environmental control is negligible at cosmological matter density. This demonstrates parameter tension; it does **not** automatically exclude every function $A$ or other mechanisms.
