@@ -55,11 +55,27 @@ These are not mutually exclusive labels. Combining them changes the action and r
 
 On a branch with \(F>0\), transform to Einstein frame using \(g_{\mu\nu}=F\widetilde g_{\mu\nu}/M_{\rm Pl}^2\). Derive the resulting field-space kinetic metric, compute its eigenvalues and the Einstein-frame potential, then find stationary points and dimensionless mass/coupling ratios. State a regulator and renormalization prescription and calculate whether trace anomalies, thresholds, or loops lift the purported flat direction. A classical Einstein-frame shift symmetry is not, by itself, radiative stability or fifth-force safety. See the [Higgs–dilaton review](https://arxiv.org/abs/2004.00039) and the existing [candidate action](16-mathematical-audit-and-unification-architectures.md).
 
+**Worked kinetic check.** Take two real scalars $(\chi,h)$, $G_{AB}=\delta_{AB}$ and $F=\xi\chi^2$, with $\xi>0$ and $\chi\ne0$. Conformal transformation and integration by parts give
+
+$$
+K^{E}_{AB}=\frac{M_{\rm Pl}^2}{F}G_{AB}+\frac{3M_{\rm Pl}^2}{2F^2}F_{,A}F_{,B},\quad V_E=\frac{M_{\rm Pl}^4}{F^2}V_J.
+$$
+
+Thus $K^E$ is diagonal here, with eigenvalues $M_{\rm Pl}^2(1+6\xi)/(\xi\chi^2)$ and $M_{\rm Pl}^2/(\xi\chi^2)$. Both are positive on the stated branch. This checks only the classical scalar kinetic sector; it says nothing by itself about the potential, matter coupling, loop corrections, or the singular boundary $\chi=0$. The result follows by substituting $F_{,\chi}=2\xi\chi$, $F_{,h}=0$ into the displayed general formula.
+
 ### B. Two-field clock and transition
 
 **Hypothesis.** A specified potential \(V(\chi,\varphi)=U_{\rm DE}(\chi)+V_{\rm PT}(\varphi,\chi)\) with canonical kinetic terms can assign separate roles and scales to \(\chi\) and \(\varphi\).
 
 **Route to check it.** At each proposed vacuum solve \(V_{,I}=0\) and calculate all entries/eigenvalues of \(M^2_{IJ}=V_{,IJ}\); checking only \(V_{,\varphi\varphi}\) can miss an unstable mixed direction. For a metastable state, specify the Euclidean metric ansatz, regular pole conditions, and solve the coupled field equations with the gravitational constraint if gravity is retained. Compute \(B=S_E[\mathrm{bounce}]-S_E[\mathrm{false}]\); report constraint residuals, mesh convergence, and the number of negative fluctuation modes. Then trace released energy through a named decay channel to a reheating temperature. A one-dimensional path or a potential plot is not a two-field solution. The gravitational vacuum-decay starting point is [Coleman–De Luccia](https://doi.org/10.1103/PhysRevD.21.3305); GHRT's numerical two-field result remains open.
+
+**Worked mixing check.** At a stationary background, suppose the canonical two-field Hessian is $H=\begin{pmatrix}m_\chi^2&\mu^2\\\mu^2&m_\varphi^2\end{pmatrix}$, where $\mu^2$ is a real signed mass-squared parameter. Its eigenvalues are
+
+$$
+\lambda_\pm=\frac{m_\chi^2+m_\varphi^2\pm\sqrt{(m_\chi^2-m_\varphi^2)^2+4(\mu^2)^2}}{2}.
+$$
+
+For example, set $(m_\chi^2,m_\varphi^2,\mu^2)=(1,4,1)m_0^2$ with $m_0^2>0$. Then $\lambda_\pm=(5\pm\sqrt{13})m_0^2/2>0$. If instead $\mu^2=3m_0^2$, the determinant is $4-9=-5$ in units of $m_0^4$, so one eigenvalue is negative even though both diagonal entries are positive. These are illustrative local Hessians, not fitted GHRT parameters or a bounce. They show precisely why a two-field stability claim requires the mixing term and full stationary background.
 
 ### C. Covariant 4-form flux
 

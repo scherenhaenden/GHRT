@@ -24,7 +24,7 @@ $$
 
 Thus a Taylor expansion with a nonzero coefficient of $\Box T_{\mu\nu}$ cannot simply be placed on the right-hand side of Einstein's equation while leaving the left side unchanged. A consistent construction must add compensating terms, use a divergence-free tensor projection with specified Green functions, or change the gravitational equations and their degrees of freedom together.
 
-**Candidate, not a result:** a linearized high-pass response such as $\mathcal F(z)=z/(z+m^2)$ suppresses a constant mode in a chosen flat-background representation. It does not settle whether the associated propagator has a positive spectral density, whether the retarded kernel is causal on curved backgrounds, or whether the nonlinear equations preserve the constraint algebra. Dvali, Hofmann and Khoury relate infrared degravitation to a massive or resonant graviton scale $m\sim L^{-1}$ and discuss the associated consistency constraints; this is a substantial change to gravity, not a free replacement $G\mapsto G(\Box)$.
+**Candidate, not a result:** a linearized high-pass response such as $\mathcal F(z)=z/[z+(mL)^2]$ suppresses a constant mode in a chosen flat-background representation, where $z=L^2\Box$ is dimensionless and $m$ has dimensions of inverse length. It does not settle whether the associated propagator has a positive spectral density, whether the retarded kernel is causal on curved backgrounds, or whether the nonlinear equations preserve the constraint algebra. Dvali, Hofmann and Khoury relate infrared degravitation to a massive or resonant graviton scale $m\sim L^{-1}$ and discuss the associated consistency constraints; this is a substantial change to gravity, not a free replacement $G\mapsto G(\Box)$.
 
 ## 2. Four-form flux alone: a controlled negative result
 
@@ -83,13 +83,13 @@ A manifestly local version promotes the rigid multipliers to fields and uses two
 $$
 \begin{aligned}
 S={}&\int d^4x\sqrt{-g}\left[\frac{\kappa^2(x)}2R-\Lambda(x)-\mathcal L_m(g^{\mu\nu},\Phi)\right]\\
-&+\frac1{4!}\int\left[\sigma\!\left(\frac{\Lambda(x)}{\mu^4}\right)F_4
+&+\int\left[\sigma\!\left(\frac{\Lambda(x)}{\mu^4}\right)F_4
  +\widehat\sigma\!\left(\frac{\kappa^2(x)}{M_{\rm Pl}^2}\right)\widehat F_4\right].
 \end{aligned}
 \tag{3}
 $$
 
-The 4-form terms are metric-independent differential-form integrals. Their gauge symmetries and field equations force $\Lambda$ and $\kappa^2$ to be constants on shell, provided the corresponding derivatives $\sigma'$ and $\widehat\sigma'$ are nonzero. Varying the metric before imposing these field equations gives
+The 4-form terms are metric-independent differential-form integrals, with $F_4=(1/4!)F_{\mu\nu\rho\sigma}dx^\mu\wedge dx^\nu\wedge dx^\rho\wedge dx^\sigma$ and likewise for $\widehat F_4$. The $1/4!$ is already part of the form definition. Their gauge symmetries and field equations force $\Lambda$ and $\kappa^2$ to be constants on shell, provided the corresponding derivatives $\sigma'$ and $\widehat\sigma'$ are nonzero. Varying the metric before imposing these field equations gives
 
 $$
 \kappa^2G^\mu{}_{\nu}=T^\mu{}_{\nu}-\Lambda\delta^\mu{}_{\nu}

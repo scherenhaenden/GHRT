@@ -2,7 +2,7 @@
 
 **Estado:** derivaciones condicionales para acoplamientos de materia especificados. El resultado conforme universal se sigue de la acción en el marco de Jordan. La señal no universal es un ejemplo EFT y no un acoplamiento que GHRT haya seleccionado.
 
-Convenciones de [02 — Minimal Mathematical Framework](../Users/edwardflores/Projects/Universum/GHRT/docs/02-mathematical-framework.md): firma $(-,+,+,+)$, $c=\hbar=1$ salvo restauración explícita, métrica de Einstein $g_{\mu\nu}$, métrica de Jordan $\widetilde g_{\mu\nu}=A^2(\chi)g_{\mu\nu}$, $A>0$. Escribo $\alpha_A=d\ln A/d\chi$ para distinguirlo de la constante de estructura fina $\alpha_{\rm em}$.
+Convenciones de [02 — Minimal Mathematical Framework](02-mathematical-framework.md): firma $(-,+,+,+)$, $c=\hbar=1$ salvo restauración explícita, métrica de Einstein $g_{\mu\nu}$, métrica de Jordan $\widetilde g_{\mu\nu}=A^2(\chi)g_{\mu\nu}$, $A>0$. Escribo $\alpha_A=d\ln A/d\chi$ para distinguirlo de la constante de estructura fina $\alpha_{\rm em}$.
 
 ## 1. La acción de materia determina la fase
 
@@ -18,7 +18,7 @@ Por tanto, en variables Einstein $m_E=A m_0$ y $\omega_C^E=m_Ec^2/\hbar$; en tie
 
 ## 2. Corrimiento gravitatorio estático y relojes co-localizados
 
-Sea el espacio-tiempo de Einstein estacionario, con $g_{tt}=-N_E^2$. Observadores estáticos tienen $d\tau_E=N_Edt$ y el lapse Jordan es $N_J=A N_E$. En óptica geométrica, el fotón conserva la energía de Killing $-k_t$ a lo largo del rayo. Relojes idénticos con frecuencia propia Jordan fija $\nu_0$ satisfacen
+Sea el espacio-tiempo de Einstein estacionario, con $g_{tt}=-N_E^2$, y supóngase además que $\chi$ es estacionario respecto del mismo vector de Killing. Observadores estáticos tienen $d\tau_E=N_Edt$ y el lapse Jordan es $N_J=A N_E$. En óptica geométrica, el fotón conserva la energía de Killing $-k_t$ a lo largo del rayo. Relojes idénticos con frecuencia propia Jordan fija $\nu_0$ satisfacen
 
 $$\frac{\nu_{\rm rec}}{\nu_0}=\frac{N_{J,e}}{N_{J,r}}=\frac{N_{E,e}}{N_{E,r}}\frac{A(\chi_e)}{A(\chi_r)}.$$
 
