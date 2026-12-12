@@ -4,6 +4,10 @@
 This script verifies algebra and illustrates parameter tension. It does not
 calculate a gravitational bounce or predict a physically accessible universe.
 Reference cosmology: H0=67.4 km/s/Mpc, Omega_m=0.315, Omega_L=0.685.
+
+Note: The a=0.180 thin-wall calibration is EFT_BROKEN (m_chi > Lambda_6 and
+lambda_4_eff >> 4*pi). See models/eft/sextic_uv_completion.py for the EFT-valid
+thick-wall window (e.g., a=0.020) and heavy-singlet UV completion.
 """
 from __future__ import annotations
 
@@ -49,6 +53,8 @@ B_TARGET = 4.0*math.log(E_STAR_EV/H_INF_EV) - math.log(EPS)
 F_EV = E_STAR_EV * (B_TARGET/B_COEFF)**0.25
 M_CHI_EV = math.sqrt(A)*E_STAR_EV**2 / F_EV
 MASS_H_RATIO = M_CHI_EV/H_INF_EV
+LAMBDA_6_EV = math.sqrt(6.0) * F_EV**3 / E_STAR_EV**2
+LAMBDA_4_EFF = (E_STAR_EV / F_EV)**4
 
 SIGMA_EV3 = SIGMA_COEFF * F_EV * E_STAR_EV**2
 DU_EV4 = DELTA_W * E_STAR_EV**4
@@ -123,6 +129,8 @@ if __name__ == "__main__":
         ("f [eV] (thin-wall calibration)", F_EV),
         ("m_chi [eV]", M_CHI_EV),
         ("m_chi/(hbar H)", MASS_H_RATIO),
+        ("Lambda_6 EFT cutoff [eV] (EFT_BROKEN)", LAMBDA_6_EV),
+        ("lambda_4_eff (non-perturbative)", LAMBDA_4_EFF),
         ("R_nucleation_flat [m]", R_NUC_M),
         ("M test [eV]", M_TEST_EV),
         ("beta test", BETA_TEST),
