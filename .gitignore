@@ -29,6 +29,7 @@ venv/
 *.toc
 *.log
 *.pdf
+!research/**/*.pdf
 
 # Local secrets and environment configuration
 .env

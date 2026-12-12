@@ -1,42 +1,42 @@
-# 4. Resolución de los puntos de la revisión
+# 4. Resolution of review points
 
-Estas derivaciones completan el benchmark de [01](01-single-action.md), [02](02-variation-conservation.md) y [03](03-trace-source.md) con elecciones explícitas. Mantienen la firma $(-,+,+,+)$ y unidades naturales. El potencial y el plasma elegidos son ejemplos calculables, con parámetros aún libres.
+These derivations complete the benchmark of [01](01-single-action.md), [02](02-variation-conservation.md), and [03](03-trace-source.md) with explicit choices. They retain the $(-,+,+,+)$ signature and natural units. The chosen potential and plasma are calculable examples, with parameters still free.
 
-## 1. Convención para la energía de vacío
+## 1. Convention for vacuum energy
 
-Escribimos la energía renormalizada del vacío del SM en Jordan como $v_J$, constante en las variables Jordan. Separamos su acción como
+We write the renormalized SM vacuum energy in the Jordan frame as $v_J$, constant in Jordan-frame variables. We separate its action as
 
 $$S_{\rm SM}=S_{\rm SM}^{\rm sub}-\int d^4x\sqrt{-\widetilde g}\,v_J.$$
 
-La presión del sector substraído se define por $P_J^{\rm sub}(T_J)=P_J(T_J)-P_J(0)$, con $P_J(0)=-v_J$. Su traza térmica es $\Theta_J^{\rm sub}=T_J\partial_{T_J}P_J^{\rm sub}-4P_J^{\rm sub}$. La acción Einstein contiene ahora el potencial completo
+The pressure of the subtracted sector is defined by $P_J^{\rm sub}(T_J)=P_J(T_J)-P_J(0)$, with $P_J(0)=-v_J$. Its thermal trace is $\Theta_J^{\rm sub}=T_J\partial_{T_J}P_J^{\rm sub}-4P_J^{\rm sub}$. The Einstein-frame action now contains the full potential
 
 $$V_{\rm total}=U_{\rm DE}(\chi)+V_{\rm PT}(\chi,\varphi)+A^4(\chi)v_J.$$
 
-La derivada de la última contribución es $4\alpha A^4v_J$. Equivalentemente se puede mantener el vacío dentro de $S_{\rm SM}$, cuya traza de vacío es $T_E=-4A^4v_J$, y la fuente $-\alpha T_E$ vuelve a dar $4\alpha A^4v_J$. Ambas representaciones coinciden cuando la substracción se aplica una sola vez. Una tabla térmica con $P(T)-P(0)$ debe acompañarse de $v_J$ y de la constante Einstein en $U_{\rm DE}$, ambas renormalizadas bajo una convención consistente. La condición experimental sobre la energía de vacío total sigue siendo una condición sobre sus parámetros. La substracción térmica usada aquí es la de [Laine y Meyer](https://arxiv.org/abs/1503.04935).
+The derivative of the last contribution is $4\alpha A^4v_J$. Equivalently, one may keep the vacuum inside $S_{\rm SM}$, whose vacuum trace is $T_E=-4A^4v_J$, and the source $-\alpha T_E$ again gives $4\alpha A^4v_J$. Both representations agree when the subtraction is applied once. A thermal table with $P(T)-P(0)$ must be accompanied by $v_J$ and by the Einstein-frame constant in $U_{\rm DE}$, both renormalized under a consistent convention. The experimental condition on the total vacuum energy remains a condition on its parameters. The thermal subtraction used here is that of [Laine and Meyer](https://arxiv.org/abs/1503.04935).
 
-## 2. Estabilidad conjunta del potencial
+## 2. Joint stability of the potential
 
-Para concretar el benchmark tomamos $V_0,F,\chi_c,\kappa,\lambda_\chi>0$ y
+To make the benchmark concrete we take $V_0,F,\chi_c,\kappa,\lambda_\chi>0$ and
 
 $$U_{\rm DE}=\Lambda_E+\frac{m_\chi^2}{2}\chi^2+\frac{\lambda_\chi}{4}\chi^4,\qquad m_\chi^2\in\mathbb R.$$
 
-Escribimos $z=(\varphi/F)^2\geq0$ y $a=a_{\rm high}-\kappa\chi^2/\chi_c^2$. A $\chi$ fijo los extremos exteriores satisfacen $z^2-z+a=0$. Para $|\chi|\to\infty$ la raíz positiva cumple $z\sim\sqrt\kappa|\chi|/\chi_c$. Sustituyendo $a=z-z^2$ en $V_{\rm PT}/V_0=az/2-z^2/4+z^3/6$ obtenemos $z^2/4-z^3/3$. Por tanto,
+We write $z=(\varphi/F)^2\geq0$ and $a=a_{\rm high}-\kappa\chi^2/\chi_c^2$. At fixed $\chi$, the outer extrema satisfy $z^2-z+a=0$. For $|\chi|\to\infty$ the positive root satisfies $z\sim\sqrt\kappa|\chi|/\chi_c$. Substituting $a=z-z^2$ into $V_{\rm PT}/V_0=az/2-z^2/4+z^3/6$ gives $z^2/4-z^3/3$. Therefore,
 
 $$\min_\varphi V_{\rm PT}\sim-\frac{V_0\kappa^{3/2}}{3\chi_c^3}|\chi|^3.$$
 
-El término positivo $\lambda_\chi\chi^4/4$ domina ese cúbico, mientras que para $\chi$ acotado el término $V_0\varphi^6/(6F^6)$ domina para $|\varphi|\to\infty$. Así el potencial polinómico $U_{\rm DE}+V_{\rm PT}$ es coercivo y está acotado inferiormente. Esta prueba exige los signos especificados y se refiere al truncamiento clásico. Si se incluye explícitamente $A^4v_J$, la misma conclusión global vale para $v_J\geq0$. Para $v_J<0$, el exponencial negativo domina a grandes $|\chi|$ y la elección polinómica no es globalmente estable. En una EFT con corte finito debe comprobarse la estabilidad en su dominio físico y no extrapolar automáticamente el polinomio fuera de él. El mínimo local y su matriz de masas dependen de los parámetros y de la densidad ambiental.
+The positive term $\lambda_\chi\chi^4/4$ dominates that cubic, while for bounded $\chi$ the term $V_0\varphi^6/(6F^6)$ dominates as $|\varphi|\to\infty$. Thus the polynomial potential $U_{\rm DE}+V_{\rm PT}$ is coercive and bounded from below. This proof requires the specified signs and refers to the classical truncation. If $A^4v_J$ is included explicitly, the same global conclusion holds for $v_J\geq0$. For $v_J<0$, the negative exponential dominates at large $|\chi|$ and the polynomial choice is not globally stable. In an EFT with a finite cutoff, stability must be checked within its physical domain rather than automatically extrapolating the polynomial beyond it. The local minimum and its mass matrix depend on the parameters and on the ambient density.
 
-## 3. Ecuaciones completas en Jordan
+## 3. Full equations in the Jordan frame
 
-Definimos $g_{\mu\nu}=A^{-2}\widetilde g_{\mu\nu}$, conservamos los mismos campos escalares y ponemos $V=U_{\rm DE}+V_{\rm PT}$, con el vacío SM dentro de $S_{\rm SM}$. Tras transformar la curvatura e integrar el término de divergencia por partes, la acción es
+We define $g_{\mu\nu}=A^{-2}\widetilde g_{\mu\nu}$, keep the same scalar fields, and set $V=U_{\rm DE}+V_{\rm PT}$, with the SM vacuum inside $S_{\rm SM}$. After transforming the curvature and integrating the divergence term by parts, the action is
 
 $$S=\int d^4x\sqrt{-\widetilde g}\left[\frac12\mathcal F\widetilde R-\frac12 K(\widetilde\partial\chi)^2-\frac12 L(\widetilde\partial\varphi)^2-W\right]+S_{\rm SM}[\widetilde g,\Psi],$$
 
 $$\mathcal F=M_{\rm Pl}^2A^{-2},\quad K=A^{-2}(1-6M_{\rm Pl}^2\alpha^2),\quad L=A^{-2},\quad W=A^{-4}V.$$
 
-Aquí $\alpha=d\ln A/d\chi$. El signo de $K$ por sí solo no determina la presencia de un fantasma, pues $\chi$ se mezcla cinéticamente con la métrica. La transformación inversa recupera los cinéticos canónicos Einstein para $A>0$.
+Here $\alpha=d\ln A/d\chi$. The sign of $K$ alone does not determine the presence of a ghost, since $\chi$ mixes kinetically with the metric. The inverse transformation recovers the canonical Einstein-frame kinetic terms for $A>0$.
 
-Variando la métrica y ambos campos, con derivadas e índices de Jordan, obtenemos
+Varying the metric and both fields, with Jordan-frame derivatives and indices, gives
 
 $$\begin{aligned}
 \mathcal F\widetilde G_{\mu\nu}={}&\widetilde T^{\rm SM}_{\mu\nu}+K\left(\partial_\mu\chi\partial_\nu\chi-\tfrac12\widetilde g_{\mu\nu}(\widetilde\partial\chi)^2\right)\\
@@ -47,24 +47,24 @@ $$\begin{aligned}
 \frac{\delta S_{\rm SM}}{\delta\Psi}=0,\qquad \widetilde\nabla_\mu\widetilde T^{\mu\nu}_{\rm SM}=0.
 \end{aligned}$$
 
-La conservación SM sigue de la invariancia por difeomorfismos una vez satisfechas sus ecuaciones de campo. Para comprobar la equivalencia, $\mathcal F_{,\chi}=-2\alpha\mathcal F$ y $W_{,\chi}=A^{-4}(V_{,\chi}-4\alpha V)$. La traza de la ecuación métrica permite eliminar $\widetilde R$ de la ecuación de $\chi$ y recupera la fuente $-\alpha T_E$, con $T_E=A^4\widetilde T$. En el límite $A=1$ constante, $\mathcal F=M_{\rm Pl}^2$, $K=L=1$ y se recuperan las ecuaciones canónicas Einstein. Véase la transformación de marcos en [Catena, Pietroni y Scarabello](https://arxiv.org/abs/astro-ph/0604492).
+SM conservation follows from diffeomorphism invariance once its field equations are satisfied. To check equivalence, $\mathcal F_{,\chi}=-2\alpha\mathcal F$ and $W_{,\chi}=A^{-4}(V_{,\chi}-4\alpha V)$. Taking the trace of the metric equation allows eliminating $\widetilde R$ from the $\chi$ equation and recovers the source $-\alpha T_E$, with $T_E=A^4\widetilde T$. In the constant $A=1$ limit, $\mathcal F=M_{\rm Pl}^2$, $K=L=1$, and the canonical Einstein-frame equations are recovered. See the frame transformation in [Catena, Pietroni, and Scarabello](https://arxiv.org/abs/astro-ph/0604492).
 
-## 4. Umbral del electrón y anomalía en un plasma elegido
+## 4. Electron threshold and anomaly in a chosen plasma
 
-Elegimos QED en equilibrio con fotones y un fermión de Dirac de masa Jordan $m_e$, potencial químico cero y presión de vacío substraída. Es un sector de referencia, no la ecuación de estado completa del SM. A orden libre, con $y=m_e/T_J$ y degeneración cuatro,
+We choose QED in equilibrium with photons and a Dirac fermion of Jordan-frame mass $m_e$, zero chemical potential, and subtracted vacuum pressure. This is a reference sector, not the full SM equation of state. At free order, with $y=m_e/T_J$ and degeneracy four,
 
 $$\Theta_{J,e}^{(0)}=\frac{4m_e^2T_J^2}{2\pi^2}\int_0^\infty dx\,\frac{x^2}{\sqrt{x^2+y^2}}\frac{1}{e^{\sqrt{x^2+y^2}}+1}.$$
 
-El fotón libre aporta traza cero. Si $y\to0$, la integral tiende a $\pi^2/12$, por lo que $\Theta_{J,e}^{(0)}\to m_e^2T_J^2/6$. Para $y\gg1$, el gas en equilibrio químico está suprimido exponencialmente, $\Theta_{J,e}^{(0)}\simeq4m_e(m_eT_J/2\pi)^{3/2}e^{-m_e/T_J}$. La integral describe de forma continua el umbral $T_J\sim m_e$.
+The free photon contributes zero trace. As $y\to0$, the integral approaches $\pi^2/12$, so $\Theta_{J,e}^{(0)}\to m_e^2T_J^2/6$. For $y\gg1$, the gas in chemical equilibrium is exponentially suppressed, $\Theta_{J,e}^{(0)}\simeq4m_e(m_eT_J/2\pi)^{3/2}e^{-m_e/T_J}$. The integral describes the $T_J\sim m_e$ threshold continuously.
 
-Para aislar un término interactuante explícito, tomamos además el límite ultrarrelativista $T_J\gg m_e$, acoplamiento débil y una especie Dirac. La presión QED de dos lazos es
+To isolate an explicit interacting term, we also take the ultrarelativistic limit $T_J\gg m_e$, weak coupling, and one Dirac species. The two-loop QED pressure is
 
 $$P_J/T_J^4=\frac{11\pi^2}{180}-\frac{5e^2(T_J)}{288}+O(e^3),\qquad \beta(e)=\frac{de}{d\ln T_J}=\frac{e^3}{12\pi^2}+O(e^5).$$
 
-Usando $\Theta_J=T_J^5d(P_J/T_J^4)/dT_J$ a parámetros físicos fijos, la primera contribución de anomalía es
+Using $\Theta_J=T_J^5d(P_J/T_J^4)/dT_J$ at fixed physical parameters, the leading anomaly contribution is
 
 $$\Theta_{J,{\rm anom}}=-\frac{5e^4(T_J)}{1728\pi^2}T_J^4+O(e^5T_J^4).$$
 
-El signo negativo corresponde a QED con esta convención de $\Theta=\rho-3p$ y al orden indicado. La presión usada corresponde al gas QED de masa despreciable y una especie, estudiado por [Parwani y Corianò](https://arxiv.org/abs/hep-ph/9409269). La ecuación de estado completa incluye correcciones de masa e interacción y otras especies. El término masivo libre es válido a través del umbral, mientras que el término de anomalía mostrado es asintótico para $T_J\gg m_e$ y no constituye una fórmula uniforme cerca del umbral.
+The negative sign corresponds to QED with this $\Theta=\rho-3p$ convention and at the indicated order. The pressure used corresponds to the massless one-species QED gas studied by [Parwani and Corianò](https://arxiv.org/abs/hep-ph/9409269). The complete equation of state includes mass and interaction corrections as well as other species. The free massive term is valid across the threshold, whereas the anomaly term shown is asymptotic for $T_J\gg m_e$ and does not constitute a uniform formula near the threshold.
 
-Con esta convención, la fuente Einstein es $\alpha A^4(4v_J+\Theta_J^{\rm sub})$. En la ventana ultrarrelativista del ejemplo se obtiene la aproximación mediante la suma de las contribuciones de masa libre y anomalía mostradas, con correcciones mixtas y de orden superior pendientes. Una presión interactuante completa debe reemplazar esa aproximación y evita contar dos veces sus términos cinéticos. La elección de $v_J$, los parámetros y una ecuación de estado SM completa determina una aplicación cosmológica concreta.
+With this convention, the Einstein-frame source is $\alpha A^4(4v_J+\Theta_J^{\rm sub})$. In the ultrarelativistic window of the example, the approximation is obtained by summing the free-mass and anomaly contributions shown, with mixed and higher-order corrections still pending. A complete interacting pressure should replace this approximation and avoids double-counting its kinetic terms. The choice of $v_J$, the parameters, and a complete SM equation of state determines a concrete cosmological application.

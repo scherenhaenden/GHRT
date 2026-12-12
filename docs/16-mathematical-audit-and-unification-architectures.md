@@ -48,7 +48,7 @@ For $U_{\rm eff}(y;\rho_{\ast}) = U_0 + E_{\ast}^4 W(y)$ with $y = \chi/f$ and $
     $$
     B_{\rm exact,\,flat} \approx 2.944 \times 10^5\left(\frac{f}{E_{\ast}}\right)^4 \qquad \left(\frac{B_{\rm exact,\,flat}}{B_{\rm TW}} \approx 1.164\right).
     $$
-    Calibrating to $B_{\rm obj}=285.75$ shifts $f$ by $-3.72\%$, from $0.410822$ to $0.395531\,\mathrm{meV}$. Holding the original $f$ and prefactor fixed instead changes the rate by a factor $4.65747\times10^{-21}$. The [updated numerical comparison](topic9-flat-o4-bounce-scan.md#recalibración-a-densidad-nula) gives a coefficient of $294129.160$ and retains the gravitational CDL calculation as an open step.
+    Calibrating to $B_{\rm obj}=285.75$ shifts $f$ by $-3.72\%$, from $0.410822$ to $0.395531\,\mathrm{meV}$. Holding the original $f$ and prefactor fixed instead changes the rate by a factor $4.65747\times10^{-21}$. The [updated numerical comparison](topic9-flat-o4-bounce-scan.md#zero-density-recalibration) gives a coefficient of $294129.160$ and retains the gravitational CDL calculation as an open step.
 
 ### 2.3 Consolidated Numerical Verification Table (`models/vpt_benchmark.py`)
 

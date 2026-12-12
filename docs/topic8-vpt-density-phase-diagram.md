@@ -1,23 +1,23 @@
-# Tema 8 — Diagrama de fases GHRT-VPT frente a densidad
+# Topic 8 — GHRT-VPT phase diagram versus density
 
-**Estado:** clasificación algebraica exacta de mínimos de un potencial de juguete y barrido reproducible. No es una tasa de nucleación ni una predicción observacional.
+**Status:** exact algebraic classification of minima of a toy potential and reproducible sweep. Not a nucleation rate or an observational prediction.
 
-Tomamos $U_{\rm eff}=U_0+E_*^4 W(y;a)$, $W=ay^2/2-y^4/4+y^6/6$, $y=\chi/f$, y $a=a_0+q(f/M)^2$, $q=\rho_*/E_*^4\ge0$. $\rho_*$ es la densidad auxiliar de materia no relativista, no la densidad total de Friedmann; radiación ideal no se puede sustituir sin calcular su traza térmica.
+We take $U_{\rm eff}=U_0+E_{\ast}^4 W(y;a)$, $W=ay^2/2-y^4/4+y^6/6$, $y=\chi/f$, and $a=a_0+q(f/M)^2$, $q=\rho_{\ast}/E_{\ast}^4\ge0$. $\rho_{\ast}$ is the auxiliary density of non-relativistic matter, not the total Friedmann density; ideal radiation cannot be substituted without computing its thermal trace.
 
-## Derivación y clasificación
+## Derivation and classification
 
-La derivada se factoriza como $W_{,y}=y(a-y^2+y^4)$. Si $z=y^2$, los extremos no nulos satisfacen $z_\pm=(1\pm\sqrt{1-4a})/2$. Cerca de $a=0$ el código usa $z_-=2a/(1+\sqrt{1-4a})$ para evitar la cancelación en la raíz pequeña. La segunda derivada en los extremos es $2z_\pm(2z_\pm-1)$. Para $0<a<1/4$, $z_-$ es una barrera y $z_+$ un mínimo exterior, mientras el origen también es mínimo.
+The derivative factors as $W_{,y}=y(a-y^2+y^4)$. Setting $z=y^2$, the nonzero extrema satisfy $z_\pm=(1\pm\sqrt{1-4a})/2$. Near $a=0$ the code uses $z_-=2a/(1+\sqrt{1-4a})$ to avoid catastrophic cancellation in the small root. The second derivative at the extrema is $2z_\pm(2z_\pm-1)$. For $0<a<1/4$, $z_-$ is a barrier and $z_+$ is an outer minimum, while the origin is also a minimum.
 
-Sustituyendo $a=z-z^2$ en el potencial de un extremo: $W(\sqrt z)-W(0)=z^2(3-4z)/12$. Por eso la degeneración ocurre con $z_+=3/4$, es decir, $a=3/16$. En $0<a<3/16$ el origen es metaestable; en $3/16<a<1/4$ es el mínimo de menor energía. En $a=1/4$ la barrera y mínimo exterior se fusionan con curvatura cero; para $a>1/4$ queda solo el origen. En $a=0$, el término $-y^4/4$ vuelve inestable al origen aunque su curvatura cuadrática sea cero.
+Substituting $a=z-z^2$ into the potential at an extremum gives $W(\sqrt z)-W(0)=z^2(3-4z)/12$. Hence degeneracy occurs at $z_+=3/4$, i.e., $a=3/16$. For $0<a<3/16$ the origin is metastable; for $3/16<a<1/4$ it is the lower-energy minimum. At $a=1/4$ the barrier and outer minimum merge with zero curvature; for $a>1/4$ only the origin remains. At $a=0$, the $-y^4/4$ term renders the origin unstable even though its quadratic curvature vanishes.
 
-La masa cuadrática canónica es $m^2=(E_*^4/f^2)W_{,yy}$. La curvatura, el orden de energías y la vida media son cantidades distintas: este cálculo no obtiene una tasa.
+The canonical squared mass is $m^2=(E_{\ast}^4/f^2)W_{,yy}$. Curvature, energy ordering, and lifetime are distinct quantities: this calculation does not obtain a rate.
 
-## Mapeo a densidad y control numérico
+## Density mapping and numerical check
 
-Un umbral $a_c$ corresponde a $q_c=(a_c-a_0)/(f/M)^2$ y $\rho_{*,c}=E_*^4(M^2/f^2)(a_c-a_0)$, solo si $a_c\ge a_0$. Para $a_0=0.180$, $f/M=1$: la degeneración ocurre en $q=0.0075$, la fusión en $q=0.0700$, y la pérdida de estabilidad del origen está fuera del rango $q\ge0$. Con el signo del modelo, aumentar densidad eleva $a$; vaciar una cavidad solo lleva a $a_0$ y no cruza por debajo.
+A threshold $a_c$ corresponds to $q_c=(a_c-a_0)/(f/M)^2$ and $\rho_{\ast,c}=E_{\ast}^4(M^2/f^2)(a_c-a_0)$, only if $a_c\ge a_0$. For $a_0=0.180$, $f/M=1$: degeneracy occurs at $q=0.0075$, merging at $q=0.0700$, and loss of stability of the origin lies outside the $q\ge0$ range. With the sign of the model, increasing density raises $a$; emptying a cavity only brings it down to $a_0$ and does not cross below.
 
-Reproducir con `python3 models/vpt_phase_diagram_sweep.py --a0 0.18 --f-over-m 1 --q-max 0.1 --steps 21`. El script calcula raíces de la cuadrática, clasifica por curvatura, compara energías y convierte cada $q$ en $a(q)$. Aserciones internas comparan extremos de $a=0.18$, degeneración exacta y densidades críticas. El barrido imprime CSV y usa biblioteca estándar.
+Reproduce with `python3 models/vpt_phase_diagram_sweep.py --a0 0.18 --f-over-m 1 --q-max 0.1 --steps 21`. The script computes roots of the quadratic, classifies by curvature, compares energies, and converts each $q$ into $a(q)$. Internal assertions check the extrema at $a=0.18$, exact degeneracy, and critical densities. The sweep prints CSV and uses only the standard library.
 
-En el CSV, $\texttt{delta\_W}=W(y_+)-W(0)$ y la energía liberada en un decaimiento desde el origen es $\Delta U=-E_*^4\,\texttt{delta\_W}$. Para conservar el signo a ambos lados de la degeneración se evalúa $W(y_+)-W(0)=z_+^2(a-3/16)/[3(z_+-1/4)]$, que se anula exactamente en $a=3/16$.
+In the CSV, $\texttt{delta\_W}=W(y_+)-W(0)$ and the energy released in a decay from the origin is $\Delta U=-E_{\ast}^4\,\texttt{delta\_W}$. To preserve the sign on both sides of degeneracy, we evaluate $W(y_+)-W(0)=z_+^2(a-3/16)/[3(z_+-1/4)]$, which vanishes identically at $a=3/16$.
 
-El mapa en $q$ supone el término de materia cuadrático, válido como expansión si $|fy/M|\ll1$. Con el acoplamiento exponencial completo de un campo, el término se convierte en $q[\exp((f/M)^2z/2)-1]$. Para $a_0=0.180$ y $f/M=1$, resolver conjuntamente la estacionariedad y la igualdad de energías da $q_{\rm deg}\simeq0.006184$. Maximizar $q(z)=(z-z^2-a_0)e^{-z/2}$ da $q_{\rm fusión}\simeq0.054755$. El [barrido plano y la calibración](topic9-flat-o4-bounce-scan.md) usan el potencial séxtico. Si se aplica la calibración en materia, cambiar $f$ a $M,q,a_0$ fijos también cambia $a=a_0+q(f/M)^2$ y obliga a recalcular el rebote. En la calibración de referencia $q=0$, por lo que $a=a_0$ en ambos ajustes.
+The mapping in $q$ assumes the quadratic matter term, valid as an expansion when $|fy/M|\ll1$. With the full exponential coupling of a field, the term becomes $q[\exp((f/M)^2z/2)-1]$. For $a_0=0.180$ and $f/M=1$, solving stationarity and energy equality jointly gives $q_{\rm deg}\simeq0.006184$. Maximizing $q(z)=(z-z^2-a_0)e^{-z/2}$ gives $q_{\rm merge}\simeq0.054755$. The [flat scan and calibration](topic9-flat-o4-bounce-scan.md) use the sextic potential. If the matter calibration is applied, changing $f$ at fixed $M,q,a_0$ also changes $a=a_0+q(f/M)^2$ and requires recomputing the bounce. In the reference calibration $q=0$, so $a=a_0$ in both fits.

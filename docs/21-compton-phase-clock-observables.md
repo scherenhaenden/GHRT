@@ -1,4 +1,4 @@
-# 17 — Compton Phase and Clock Observables
+# 21 — Compton Phase and Clock Observables
 
 **Status:** Conditional derivations for specified matter couplings. The universal conformal result follows from the Jordan-frame matter action. The non-universal signal is an EFT example, not a coupling selected by GHRT.
 

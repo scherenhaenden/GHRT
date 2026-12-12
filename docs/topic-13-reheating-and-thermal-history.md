@@ -16,7 +16,7 @@ $$
 For relativistic radiation in equilibrium,
 $$
 p_{\rm em}=\rho_{\rm em}/3,\qquad
-\rho_{\rm em}(T_\gamma)=\frac{\pi^2}{30}g_{*,\rm em}(T_\gamma)T_\gamma^4,\qquad
+\rho_{\rm em}(T_\gamma)=\frac{\pi^2}{30}g_{\ast,\rm em}(T_\gamma)T_\gamma^4,\qquad
 \dot\rho_{\rm em}+4H\rho_{\rm em}=Q_{\rm em}.
 $$
 Other species receive sources $Q_i$; local energy conservation requires $\sum_i Q_i=Q$, including any separately tracked wall or field energy. Friedmann uses the total gravitating density:
@@ -37,26 +37,26 @@ Here $\Gamma_\varphi$ is the decay width and $w_\varphi$ the effective equation 
 
 If $\Delta\rho_{\rm src}$ supplies a relativistic equilibrium bath and $\xi$ is the net fraction in that bath at the specified time,
 $$
-\rho_R=\xi\Delta\rho_{\rm src}=\frac{\pi^2}{30}g_*(T)T^4,\qquad
-T_{\rm budget}=\left[\frac{30\xi\Delta\rho_{\rm src}}{\pi^2g_*(T_{\rm budget})}\right]^{1/4}.
+\rho_R=\xi\Delta\rho_{\rm src}=\frac{\pi^2}{30}g_{\ast}(T)T^4,\qquad
+T_{\rm budget}=\left[\frac{30\xi\Delta\rho_{\rm src}}{\pi^2g_{\ast}(T_{\rm budget})}\right]^{1/4}.
 $$
 This is an energy conversion, not a calculation of $\xi$, expansion work, bubble gravitational energy or thermalization. The dynamical solution must determine $\Delta\rho_{\rm src}$; it is not automatically the difference between potential values.
 
-For a standard equilibrium bath near MeV temperatures, $g_*=10.75$ for photons, $e^\pm$ and three relativistic neutrino flavors. With $E_*=u_\Lambda^{1/4}=2.240365\,\mathrm{meV}$ and the 5.96 MeV reference,
+For a standard equilibrium bath near MeV temperatures, $g_{\ast}=10.75$ for photons, $e^\pm$ and three relativistic neutrino flavors. With $E_{\ast}=u_\Lambda^{1/4}=2.240365\,\mathrm{meV}$ and the 5.96 MeV reference,
 $$
-\frac{\rho_R(5.96\,\mathrm{MeV})}{u_\Lambda}=\frac{\pi^2}{30}(10.75)\left(\frac{5.96\,\mathrm{MeV}}{E_*}\right)^4=1.771318\times10^{38}.
+\frac{\rho_R(5.96\,\mathrm{MeV})}{u_\Lambda}=\frac{\pi^2}{30}(10.75)\left(\frac{5.96\,\mathrm{MeV}}{E_{\ast}}\right)^4=1.771318\times10^{38}.
 $$
 The repository benchmark has $\Delta U=0.002840086\,u_\Lambda$. Even with complete conversion and no expansion losses, the required source relative to this potential difference is
 $$
 \frac{\rho_R}{\Delta U}=\frac{1.771318\times10^{38}}{0.002840086}\simeq6.24\times10^{40}.
 $$
-For comparison, `docs/12-vpt-model-and-calculations.md` gives $28.866\,\mathrm K$ for ideal conversion of $u_\Lambda$ to a photon bath with $g_*=2$. That is a budget temperature, not reheating of the full Standard Model.
+For comparison, `docs/12-vpt-model-and-calculations.md` gives $28.866\,\mathrm K$ for ideal conversion of $u_\Lambda$ to a photon bath with $g_{\ast}=2$. That is a budget temperature, not reheating of the full Standard Model.
 
 ## 3. Meaning and calculation of $T_{\rm RH}$
 
 During gradual transfer, maximum plasma temperature, temperature at the end of transfer, and a conventionally defined reheating temperature need not coincide. Barbieri et al. define $\Gamma_\varphi=3H(T_{\rm RH})$ and assume radiation domination from that point, yielding
 $$
-H(T_{\rm RH})=\sqrt{\frac{\pi^2g_*(T_{\rm RH})}{90}}\frac{T_{\rm RH}^2}{M_{\rm Pl}}.
+H(T_{\rm RH})=\sqrt{\frac{\pi^2g_{\ast}(T_{\rm RH})}{90}}\frac{T_{\rm RH}^2}{M_{\rm Pl}}.
 $$
 The 5.96 MeV bound can be applied only when the history and definition are comparable; it is not automatically $T_{\rm budget}$.
 
@@ -78,8 +78,8 @@ Next fix the potential and transition couplings, solve the gravitational bounce 
 
 ## 6. Reproduction path
 
-1. Use natural units and $E_*=2.240365323\,\mathrm{meV}$; convert $5.96\,\mathrm{MeV}=5.96\times10^9\,\mathrm{meV}$.
-2. Insert $g_*=10.75$ in $(\pi^2/30)g_*(T/E_*)^4$ to obtain $1.771318\times10^{38}$.
+1. Use natural units and $E_{\ast}=2.240365323\,\mathrm{meV}$; convert $5.96\,\mathrm{MeV}=5.96\times10^9\,\mathrm{meV}$.
+2. Insert $g_{\ast}=10.75$ in $(\pi^2/30)g_{\ast}(T/E_{\ast})^4$ to obtain $1.771318\times10^{38}$.
 3. Divide by $\Delta U/u_\Lambda=0.002840086$ to obtain $6.24\times10^{40}$. Inefficient conversion increases the required initial source; this is a budget, not a dynamical solution.
 4. Distinguish $T_{\rm budget}$ from the $\Gamma_\varphi=3H$ convention and solve the time evolution before comparison.
 5. Derive the $Q_i$ from an action, check $\sum_iQ_i=Q$ and covariant total conservation, and solve the interior geometry.

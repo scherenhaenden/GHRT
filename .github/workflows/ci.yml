@@ -1,0 +1,57 @@
+name: GHRT CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  stdlib-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run stdlib unit test suite
+        run: python3 -B -m unittest discover -s tests -v
+
+      - name: Run CLI smoke checks
+        run: |
+          python3 -B models/vpt_benchmark.py
+          python3 -B models/vpt_phase_diagram_sweep.py --steps 6
+          python3 -B models/vpt_bounce_scan.py --values 0.02 0.18
+          python3 -B models/vpt_nucleation.py
+          python3 -B models/background/symmetron_background.py
+          python3 -B models/perturbations/linear_growth.py
+          python3 -B models/screening/symmetron_sphere.py
+          python3 -B models/cdl_bounce.py --a 0.18 --eps-g 0.0 0.02
+
+  scientific-package-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install scientific package dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r research/expansion-screening-2026-12-12/requirements.txt
+
+      - name: Run expansion-screening package tests
+        run: python3 -B -m unittest tests/test_expansion_screening_package.py -v

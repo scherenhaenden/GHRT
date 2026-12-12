@@ -1,4 +1,4 @@
-# 19 — Parameter Fitting and Falsifiability Protocol
+# 22 — Parameter Fitting and Falsifiability Protocol
 
 **Status:** `[PROPOSED ANALYSIS PROTOCOL]` / `[NOT A FIT]`. This note defines a reproducible route for testing a fully specified GHRT model. It reports no GHRT posterior, exclusion, forecast, or likelihood value.
 
@@ -6,7 +6,7 @@
 
 The scientific question is whether one fixed action and one set of initial/boundary conditions can account for declared observations while predicting at least one observable that differs from a reference model. Recalibrating parameters independently for each phenomenon is not a joint test.
 
-The current GHRT repository does not yet define a unique likelihood-ready action. Before inference, fix: (1) action and frame conventions, including matter-sector couplings; (2) explicit forms and parameters of $U_{\rm DE}(\chi)$, $A(\chi)$, $V_{\rm PT}(\varphi,\chi)$ and portal/derivative operators; (3) initial conditions, radiation/neutrino treatment, and transition/reheating history as applicable; (4) EFT domain, perturbation equations, nonlinear prescription and screening solution; (5) priors and discrete architecture choices. Distinct actions are distinct models, not points in one continuous scan. See the repository's [minimal framework](https://github.com/scherenhaenden/GHRT/blob/master/docs/02-mathematical-framework.md), [cosmology notes](https://github.com/scherenhaenden/GHRT/blob/master/docs/07-cosmology.md), [screening analysis](https://github.com/scherenhaenden/GHRT/blob/master/docs/05-screening.md) and [roadmap](https://github.com/scherenhaenden/GHRT/blob/master/docs/15-research-roadmap.md). Existing $\Lambda$CDM values are reference calibrations, not GHRT predictions.
+The current GHRT repository does not yet define a unique likelihood-ready action. Before inference, fix: (1) action and frame conventions, including matter-sector couplings; (2) explicit forms and parameters of $U_{\rm DE}(\chi)$, $A(\chi)$, $V_{\rm PT}(\varphi,\chi)$ and portal/derivative operators; (3) initial conditions, radiation/neutrino treatment, and transition/reheating history as applicable; (4) EFT domain, perturbation equations, nonlinear prescription and screening solution; (5) priors and discrete architecture choices. Distinct actions are distinct models, not points in one continuous scan. See the repository's [minimal framework](02-mathematical-framework.md), [cosmology notes](07-cosmology.md), [screening analysis](05-screening.md) and [roadmap](15-research-roadmap.md). Existing $\Lambda$CDM values are reference calibrations, not GHRT predictions.
 
 ## 2. Parameters and predicted observables
 
@@ -20,7 +20,7 @@ Publish one row per parameter: symbol, definition, units, prior, fixed/fitted st
 | --- | --- |
 | Gravity/standard cosmology | $M_{\rm Pl}$ convention; physical baryon/CDM densities; $H_0$ or equivalent present condition; neutrino masses/hierarchy and radiation; primordial amplitude and tilt. Avoid redundant parameterizations. |
 | GHRT background scalar | Explicit $U_{\rm DE}(\chi)$ and coefficients; explicit $A(\chi)$ and scales; present field value and initial value/velocity or a stated attractor/boundary condition. |
-| Transition sector | Whether $\varphi$ exists; $V_{\rm PT}$ coefficients/scales (including $a,f,E_*$ for VPT); cross-couplings; vacuum branch and nucleation/reheating assumptions. |
+| Transition sector | Whether $\varphi$ exists; $V_{\rm PT}$ coefficients/scales (including $a,f,E_{\ast}$ for VPT); cross-couplings; vacuum branch and nucleation/reheating assumptions. |
 | Perturbations/local gravity | Kinetic matrix and sound speeds implied by the action; environmental mass and scalar charge; screening/profile prescription; non-universal matter sensitivities. Derive these when fixed by the action rather than retuning them. |
 | Experimental nuisances | Calibration, foreground, bias, intrinsic-alignment, selection, and covariance parameters specified by each likelihood. Keep common nuisance assumptions equal in model comparisons. |
 
@@ -91,7 +91,7 @@ Before comparison, archive/freeze the action, priors, data versions, nuisance po
 
 Parameters fitted to one subset may generate a held-out prediction, but held-out data cannot be used to retune GHRT before scoring. A value chosen to reproduce $\Lambda$CDM is calibration, not an independent prediction. Exclusion of one action, prior range and initial-condition class does not exclude every GHRT architecture; a flexible good fit does not uniquely support GHRT.
 
-**Present status:** protocol only. No distinctive GHRT prediction or theme-19 fit has been established; the action and data-level calculations remain prerequisites.
+**Present status:** protocol only. No distinctive GHRT prediction or protocol fit has been established; the action and data-level calculations remain prerequisites.
 
 ## 7. Reproducibility record
 

@@ -1,10 +1,10 @@
-# 3. Fuente de traza para mezclas y especies térmicas
+# 3. Trace source for mixtures and thermal species
 
-**Estado:** derivación condicional al acoplamiento conforme universal de [01](01-single-action.md). Amplía los casos ideales de [02 — marco matemático](../02-mathematical-framework.md) y [04 — traza](../04-trace-coupling.md); no fija una ecuación de estado SM completa.
+**Status:** derivation conditional on the universal conformal coupling of [01](01-single-action.md). Extends the ideal cases of [02 — mathematical framework](../02-mathematical-framework.md) and [04 — trace](../04-trace-coupling.md); does not fix a complete SM equation of state.
 
-## Fuente escalar y momentos cinéticos
+## Scalar source and kinetic moments
 
-Con firma $(-,+,+,+)$ y $T_E=-\rho_E+3p_E$, la ecuación variada en [02](02-variation-conservation.md) contiene la fuente de materia $-\alpha T_E=+\alpha\Theta_E$, donde $\Theta_E=\rho_E-3p_E$. Para una especie isotrópica $i$, sea $q$ el momento físico local en el marco Einstein, $E_i=(q^2+m_i^2)^{1/2}$, $f_i(q)$ su ocupación y $g_i$ la degeneración. Del tensor cinético, $T^{00}=\int E_i,dn_i$ y la traza espacial es $\int q^2/E_i,dn_i$; dividir esta última por tres da presión. Con $dn_i=g_i q^2 f_i(q)dq/(2\pi^2)$,
+With signature $(-,+,+,+)$ and $T_E=-\rho_E+3p_E$, the varied equation in [02](02-variation-conservation.md) contains the matter source $-\alpha T_E=+\alpha\Theta_E$, where $\Theta_E=\rho_E-3p_E$. For an isotropic species $i$, let $q$ be the local physical momentum in the Einstein frame, $E_i=(q^2+m_i^2)^{1/2}$, $f_i(q)$ its occupation number, and $g_i$ the degeneracy. From the kinetic stress-energy tensor, $T^{00}=\int E_i\,dn_i$ and the spatial trace is $\int (q^2/E_i)\,dn_i$; dividing the latter by three gives the pressure. With $dn_i=g_i q^2 f_i(q)dq/(2\pi^2)$,
 
 $$
 \rho_{E,i}=\frac{g_i}{2\pi^2}\int_0^\infty dq\,q^2E_if_i,\qquad
@@ -16,40 +16,40 @@ $$
 =\frac{g_i}{2\pi^2}\int_0^\infty dq\,q^2\frac{m_i^2}{E_i}f_i.
 $$
 
-La última forma se obtiene restando los integrandos, pues $E_i-q^2/E_i=m_i^2/E_i$. Así se comprueba que la contribución cinética de una población masiva es no negativa y su fuente es $+\alpha\Theta_i$. Para una mezcla ideal se suman los momentos por especie, no se sustituye la traza por la densidad total. El cociente por especie
+The last form is obtained by subtracting the integrands, since $E_i-q^2/E_i=m_i^2/E_i$. This verifies that the kinetic contribution of a massive population is non-negative and its source is $+\alpha\Theta_i$. For an ideal mixture, one sums the moments per species rather than replacing the trace by the total energy density. The ratio per species
 
 $$\frac{\Theta_i}{\rho_{E,i}}=\frac{\int E_i\gamma_i^{-2}dn_i}{\int E_i dn_i},\qquad \gamma_i=E_i/m_i,$$
 
-es un promedio ponderado por energía.
+is an energy-weighted average.
 
-## Límites, comparación y ejemplo
+## Limits, comparison, and example
 
-Si $q\ll m_i$, la expansión $E_i\simeq m_i+q^2/(2m_i)$ muestra $\Theta_i\simeq\rho_{E,i}$ (correcciones según dispersión de velocidades): se recupera polvo. Si $m_i=0$, $\Theta_i=0$ para el gas cinético ideal. Para $q\gg m_i$, el peso de la traza cae como $m_i^2/E_i^2$.
+If $q\ll m_i$, expanding $E_i\simeq m_i+q^2/(2m_i)$ shows $\Theta_i\simeq\rho_{E,i}$ (with velocity-dispersion corrections): dust is recovered. If $m_i=0$, $\Theta_i=0$ for the ideal kinetic gas. For $q\gg m_i$, the trace weight drops as $m_i^2/E_i^2$.
 
-Ejemplo numérico: una mezcla con media densidad $\rho_0/2$ en polvo y media en partículas con $\gamma=10$ tiene $\Theta=\rho_0/2+\rho_0/(2\cdot100)=0.505\rho_0$. Al añadir una radiación sin masa de densidad $\rho_0$, la traza no cambia, pero la densidad total pasa a $2\rho_0$; su fracción de traza es $0.2525$. Es una comprobación transparente de que $\Theta\ne\rho_{\rm total}$ en general.
+Numerical example: a mixture with half of its density $\rho_0/2$ in dust and half in particles with $\gamma=10$ has $\Theta=\rho_0/2+\rho_0/(2\cdot100)=0.505\rho_0$. Adding massless radiation of density $\rho_0$ leaves the trace unchanged, while the total density becomes $2\rho_0$; its trace fraction is $0.2525$. This is a transparent check that $\Theta\ne\rho_{\rm total}$ in general.
 
-En el gas ideal relativista en equilibrio, $f=[\exp(E/\mathcal T_E)-s]^{-1}$ con $s=+1$ para bosones y $-1$ para fermiones. La expansión de la integral anterior da $\Theta_B=g m^2\mathcal T_E^2/12+o(m^2\mathcal T_E^2)$ y $\Theta_F=g m^2\mathcal T_E^2/24+o(m^2\mathcal T_E^2)$. Para Maxwell–Boltzmann, $\Theta/\rho=m^2/(6\mathcal T_E^2)+o(m^2/\mathcal T_E^2)$, en acuerdo con [04](../04-trace-coupling.md). Estos coeficientes son ejemplos ideales; masas térmicas, interacciones o potenciales químicos los cambian.
+In a relativistic ideal gas in equilibrium, $f=[\exp(E/\mathcal T_E)-s]^{-1}$ with $s=+1$ for bosons and $-1$ for fermions. Expanding the integral above gives $\Theta_B=g m^2\mathcal T_E^2/12+o(m^2\mathcal T_E^2)$ and $\Theta_F=g m^2\mathcal T_E^2/24+o(m^2\mathcal T_E^2)$. For Maxwell–Boltzmann, $\Theta/\rho=m^2/(6\mathcal T_E^2)+o(m^2/\mathcal T_E^2)$, in agreement with [04](../04-trace-coupling.md). These coefficients are ideal examples; thermal masses, interactions, or chemical potentials modify them.
 
-## Umbrales, termodinámica y marcos
+## Thresholds, thermodynamics, and frames
 
-La transición de relativista a no relativista aparece como cambio suave de la integral cinética, por ejemplo
+The transition from relativistic to non-relativistic appears as a smooth change of the kinetic integral, for instance
 
 $$
 \Theta_{i,\rm kin}(\mathcal T_E)=\frac{g_i}{2\pi^2}\int_0^\infty dq\,q^2
 \frac{m_i^2}{\sqrt{q^2+m_i^2}}f_i(q),
 $$
 
-no como un escalón universal en $\mathcal T_E=m_i$. Hay que especificar masas, contenido de especies y estado de equilibrio. Para el plasma interactuante, es preferible calcular la traza de la presión completa. A potencial químico cero,
+not as a universal step at $\mathcal T_E=m_i$. Masses, species content, and equilibrium state must be specified. For an interacting plasma, it is preferable to compute the trace from the full pressure. At zero chemical potential,
 
 $$
 \rho_E=\mathcal T_E\frac{dP}{d\mathcal T_E}-P,\qquad
 \Theta_{\rm eq}=\mathcal T_E\frac{dP}{d\mathcal T_E}-4P.
 $$
 
-Los efectos de interacción que ya estén en $P$ no se suman de nuevo como una contribución cinética. En lenguaje de operadores, la traza cuántica incluye operadores de masa y términos de funciones beta; sus valores necesitan contenido, esquema de renormalización y orden de aproximación fijados. No se presume coeficiente universal ni magnitud del “kick”.
+Interaction effects already included in $P$ must not be added again as a kinetic contribution. In operator language, the quantum trace includes mass operators and beta-function terms; their values require specifying the particle content, renormalization scheme, and order of approximation. No universal coefficient or “kick” magnitude is assumed.
 
-Si la masa Jordan es constante, la acción puntual $-m_J\int d\widetilde\tau=-m_J\int A d\tau_E$ implica $m_E=A m_J$ y $\partial_\chi\ln m_E=\alpha$. A momento Einstein y ocupación fijos, la derivada de $E=(q^2+m_E^2)^{1/2}$ reproduce $\partial_\chi\rho_{E,i}=\alpha\Theta_i$, una segunda verificación de la fuente variacional. Para fluidos, $\rho_E=A^4\widetilde\rho$, $p_E=A^4\widetilde p$ y $T_E=A^4\widetilde T$; la temperatura Einstein es $\mathcal T_E=A\widetilde{\mathcal T}$. Se deben mantener los marcos consistentes.
+If the Jordan-frame mass is constant, the point-particle action $-m_J\int d\widetilde\tau=-m_J\int A d\tau_E$ implies $m_E=A m_J$ and $\partial_\chi\ln m_E=\alpha$. At fixed Einstein-frame momentum and occupation number, differentiating $E=(q^2+m_E^2)^{1/2}$ reproduces $\partial_\chi\rho_{E,i}=\alpha\Theta_i$, a second check of the variational source. For fluids, $\rho_E=A^4\widetilde\rho$, $p_E=A^4\widetilde p$, and $T_E=A^4\widetilde T$; the Einstein-frame temperature is $\mathcal T_E=A\widetilde{\mathcal T}$. Frames must be kept consistent.
 
-## Qué comprueba y qué no
+## What this checks and what it does not
 
-La ruta es: derivar la presión desde la traza espacial del tensor; restar $\rho-3p$; verificar el integrando $m^2/E$; sumar especies; insertar el resultado en la ecuación escalar; y recuperar los límites de polvo y radiación sin masa. En equilibrio se contrasta con $\rho=\mathcal T\,dP/d\mathcal T-P$. Los momentos presuponen isotropía y cuasipartículas. Tensiones anisotrópicas, condensados, decaimientos, vacío y evolución fuera del equilibrio exigen el tensor real. No se calcula aquí una ecuación de estado SM, historia térmica, solución cosmológica ni observable. Cambiar a portales explícitos requiere volver a variar la acción.
+The path is: derive pressure from the spatial trace of the stress-energy tensor; subtract $\rho-3p$; verify the $m^2/E$ integrand; sum over species; insert the result into the scalar equation; and recover the dust and massless-radiation limits. In equilibrium this is cross-checked against $\rho=\mathcal T\,dP/d\mathcal T-P$. Kinetic moments presuppose isotropy and quasiparticles. Anisotropic stresses, condensates, decays, vacuum energy, and out-of-equilibrium evolution require the full stress-energy tensor. Neither an SM equation of state, nor a thermal history, cosmological solution, or observable is computed here. Switching to explicit portals requires re-varying the action.

@@ -1,10 +1,10 @@
-# Derivaciones fundacionales de GHRT
+# GHRT Foundational Derivations
 
-Estas tres notas avanzan, en el orden matemático que depende una de otra, los temas 1–3 de la lista de trabajo: acción única, variación/conservación y fuente de traza. La secuencia de comprobación es: (1) asignar cada sector una sola vez y verificar dimensiones; (2) variar la misma acción y comprobar los signos con la identidad de Bianchi y el balance FLRW; (3) calcular la traza desde el tensor cinético y contrastarla con la ecuación de estado térmica y sus límites.
+These notes develop, in their logical order of mathematical dependence, topics 1–3 of the work list: single action, variation/conservation, and trace source. The verification sequence is: (1) assign each sector once and check dimensions; (2) vary the same action and check the signs against the Bianchi identity and the FLRW energy balance; (3) compute the trace from the kinetic stress-energy tensor and compare it with the thermal equation of state and its limits.
 
-Todo el conjunto usa un benchmark condicional y compartido, no una arquitectura seleccionada como teoría GHRT final. Se conserva genérico $U_{\rm DE}$; no se fijan parámetros, historia cosmológica, ecuación de estado interactuante del SM, recalentamiento ni validez fenomenológica.
+The entire set uses a conditional, shared benchmark rather than a final selected GHRT theory architecture. $U_{\rm DE}$ is kept generic; no parameters, cosmological history, interacting SM equation of state, reheating mechanism, or phenomenological validity are fixed.
 
-1. [Acción única y contabilización de sectores](01-single-action.md)
-2. [Variación de campos y conservación](02-variation-conservation.md)
-3. [Fuente de traza para mezclas y especies térmicas](03-trace-source.md)
-4. [Resolución de la revisión: vacío, estabilidad, marco Jordan y plasma QED](04-review-completion.md)
+1. [Single action and sector accounting](01-single-action.md)
+2. [Field variation and conservation](02-variation-conservation.md)
+3. [Trace source for mixtures and thermal species](03-trace-source.md)
+4. [Review resolution: vacuum, stability, Jordan frame, and QED plasma](04-review-completion.md)

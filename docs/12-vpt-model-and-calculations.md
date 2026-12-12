@@ -81,7 +81,7 @@ $$
 B_{\rm obj} \approx 4\ln\!\left(\frac{E_{\ast}}{\hbar H_\infty}\right) - \ln(\varepsilon) \approx 285.749.
 $$
 
-Solving $B_{\rm TW}=B_{\rm obj}$ in the thin-wall approximation yields $f/E_*\simeq0.18337$, $f\simeq0.410822\,\mathrm{meV}$ and $R_{\rm TW}\simeq1.385\,\mathrm{mm}$. At the same $f$ and prefactor, the numerical flat-space bounce gives $B=332.564768$ and $\varepsilon=4.65747\times10^{-24}$. Fitting the numerical action to the original target instead gives $f=0.395531\,\mathrm{meV}$. The [rate comparison](topic9-flat-o4-bounce-scan.md#recalibración-a-densidad-nula) keeps $a$ and $E_*$ fixed. The thin-wall values are the inputs for the mass and environmental estimates below.
+Solving $B_{\rm TW}=B_{\rm obj}$ in the thin-wall approximation yields $f/E_{\ast}\simeq0.18337$, $f\simeq0.410822\,\mathrm{meV}$ and $R_{\rm TW}\simeq1.385\,\mathrm{mm}$. At the same $f$ and prefactor, the numerical flat-space bounce gives $B=332.564768$ and $\varepsilon=4.65747\times10^{-24}$. Fitting the numerical action to the original target instead gives $f=0.395531\,\mathrm{meV}$. The [rate comparison](topic9-flat-o4-bounce-scan.md#zero-density-recalibration) keeps $a$ and $E_{\ast}$ fixed. The thin-wall values are the inputs for the mass and environmental estimates below.
 
 The local scalar mass at $y = 0$ is $m_\chi = \sqrt{a}\,E_{\ast}^2/f \approx 5.183 \times 10^{-3}\text{ eV}$. By contrast, $\hbar H_\infty \approx 1.190 \times 10^{-33}\text{ eV}$; their ratio is $\approx 4.36 \times 10^{30}$. The parameter choice that facilitates nucleation in this example is not a field that slow-rolls on Hubble scales. This does not prove that a heavy field trapped in a false vacuum cannot sustain vacuum energy, but it prevents claiming both slow-roll and rapid-nucleation dynamics for **the same field in the same example**.
 
@@ -138,7 +138,7 @@ $$
 P_{\rm worldline}(t) \approx \exp\!\left(-\frac{4\pi\varepsilon}{3}Ht\right), \qquad \tau \approx \frac{3}{4\pi\varepsilon H}.
 $$
 
-With the target $\varepsilon=0.001$ and $H=H_\infty$, the asymptotic timescale is $\tau\simeq4.18\times10^{12}\,\mathrm{yr}$ and the finite-time survival is $P(10^{14}\,\mathrm{yr})\simeq4.21608\times10^{-11}$. Evaluating the numerical action at the original thin-wall value of $f$ instead gives $1-P(10^{14}\,\mathrm{yr})\simeq1.11265\times10^{-19}$. Both results use the same prescribed de Sitter background. [Finite-time derivation and rates](18-phase-survival.md#tasas-recalibradas-y-supervivencia-a-tiempo-finito).
+With the target $\varepsilon=0.001$ and $H=H_\infty$, the asymptotic timescale is $\tau\simeq4.18\times10^{12}\,\mathrm{yr}$ and the finite-time survival is $P(10^{14}\,\mathrm{yr})\simeq4.21608\times10^{-11}$. Evaluating the numerical action at the original thin-wall value of $f$ instead gives $1-P(10^{14}\,\mathrm{yr})\simeq1.11265\times10^{-19}$. Both results use the same prescribed de Sitter background. [Finite-time derivation and rates](18-phase-survival.md#recalibrated-rates-and-finite-time-survival).
 
 Future eternal inflation does not imply past geodesic completeness (Borde–Guth–Vilenkin under its hypotheses).
 
