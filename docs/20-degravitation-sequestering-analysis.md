@@ -152,9 +152,50 @@ for every protected species, and rederive (i) the metric equation, (ii) the $\ch
 7. **Check stability and initial-value structure.** Linearize the full chosen action about the background, solve lapse/shift/form constraints before counting propagating modes, and inspect kinetic eigenvalues and squared propagation speeds. For a nonlocal filter alternative, state the Green-function prescription and check its retarded support and spectral residues.
 8. **Report a falsifiable output.** Once the model is fixed, calculate at least one observable that depends on the residual constant or modified response (for example $H(z)$ or linear growth) and compare with the same background inputs in GR. Give equations, parameter values, numerical method, convergence/error estimate, and a result that could exclude the chosen parameter point.
 
-These are proposed verification steps, not results already obtained for GHRT. The algebraic shift and divergence checks above are complete for the cited sequestering equations; the frame-coupled GHRT extension, cosmological solutions, perturbations, and observational comparison are pending.
+## 6. Scalar-tensor embedding and a fixed-flux obstruction
 
-**Decision:** treat sequestering as a mathematically concrete candidate architecture for the vacuum-energy branch of GHRT, not a solved GHRT result. Fixed-branch GHRT four-form flux alone fails the constant-shift test. The naive covariant filter fails the conservation test. A sequestering embedding has a promising exact cancellation identity, but remains conditional on choosing the full matter action, global/boundary data, and verifying stability and phenomenology in that chosen model.
+**[DERIVATION]** Carry out the constant-shift test for one explicit Jordan branch. Let $K(x)$ have mass dimension two, $P(\chi)=\exp(-2b\chi/M)$ be dimensionless with constant $b$, and let $U=\tfrac12 m^2\chi^2$. Use $K P R/2$ in (3), a canonical Jordan scalar and one minimally coupled Jordan matter functional. The full action for this check is
+
+$$
+\int\sqrt{-g}\,d^4x\left[\frac{KP}2R-\frac12(\partial\chi)^2-U-\Lambda\right]
++S_m[g,\psi]+\int\sigma(\Lambda/\mu^4)F_4+\int\widehat\sigma(K/M^2)\widehat F_4 .
+$$
+
+Take fixed boundary data admitting the integrations by parts, finite nonzero four-volume $\mathcal V$ and specified fluxes $\mathcal F,\widehat{\mathcal F}$. Nonzero form-function derivatives give $dK=d\Lambda=0$. Varying the multipliers before setting them constant gives
+
+$$
+F_4=\frac{\mu^4}{\sigma'}\,{\rm vol}_g,\qquad
+\widehat F_4=-\frac{M^2}{2\widehat\sigma'}P R\,{\rm vol}_g.
+$$
+
+On this branch the remaining equations are
+
+$$
+K[P G_{\mu\nu}+(g_{\mu\nu}\Box-\nabla_\mu\nabla_\nu)P]
+=T^m_{\mu\nu}+T^\chi_{\mu\nu}-\Lambda g_{\mu\nu},\qquad
+\Box\chi-U_{,\chi}+\tfrac K2 P_{,\chi}R=0 .
+$$
+
+Here $T^\chi$ is the canonical scalar stress. The divergence of the left side is $-KR\,\partial_\nu P/2$, exactly the scalar divergence, while $\nabla_\mu T_m^{\mu\nu}=0$. Therefore dust and ideal radiation still dilute as $a_J^{-3}$ and $a_J^{-4}$. The flat Jordan background obeys $3K(PH_J^2+H_J\dot P)=\rho_m+\rho_r+\dot\chi^2/2+U+\Lambda$. These are local equations, subject to the two global flux constraints.
+
+Writing $T=T_m+T_\chi$ for the traces, the integrated equations imply
+
+$$
+\Lambda=\frac14\langle T\rangle-\frac{3K}{4}\langle\Box P\rangle
+-\frac{\mu^4 K\widehat\sigma'}{2M^2\sigma'}\frac{\widehat{\mathcal F}}{\mathcal F}.
+$$
+
+The surface term need not vanish for a finite spacetime region. On $K,P>0$ the Einstein metric is $g_E=KP\,g/M_{\rm Pl}^2$. The scalar kinetic coefficient $M_{\rm Pl}^2/(KP)+(3M_{\rm Pl}^2/2)(P_{,\chi}/P)^2$ is positive and matter sees $A^2=M_{\rm Pl}^2/(KP)$. The Einstein-frame trace exchange follows from [02](02-mathematical-framework.md) after canonical normalization. For $b=0$, $K=M_{\rm Pl}^2$ and $\chi=0$, the local equations reduce to GR with the residual constant, if the prescribed fluxes admit that solution.
+
+**Finite shift test.** Add a constant $C_v$ to the Jordan vacuum energy, keeping the geometry, fields, measured $K$, boundary data and fluxes unchanged. The local metric equation then requires $\Lambda_{\rm new}=\Lambda-C_v$, where the subscript labels a new value. The scalar equation is unchanged. The same cancellation occurs in the Einstein action because $A^4(V_J+\Lambda)$ and its first derivative are unchanged. However the first form constraint requires
+
+$$
+\sigma'((\Lambda-C_v)/\mu^4)=\sigma'(\Lambda/\mu^4)
+$$
+
+at fixed $\mathcal V$ and $\mathcal F$. For example, $\sigma(z)=e^z$ would require $\mathcal V_{\rm new}/\mathcal V=e^{-C_v/\mu^4}$ at fixed flux. Arbitrary continuous shifts with the same geometry demand constant $\sigma'$ over the shifted interval. Affine $\sigma$ instead fixes $\mathcal V$ directly by flux and sacrifices the generic freedom discussed by [Kaloper et al., footnote 4](https://arxiv.org/pdf/1505.01492#page=5). It is a restricted boundary choice. A spatially varying or phase-dependent energy change cannot in general be absorbed by a constant multiplier.
+
+This disproves exact invariance under the **simultaneous** fixed-data conditions for the exponential example. It does not refute radiative insensitivity of other prescriptions that allow global data to respond. Infinite-volume limits, regulator independence, selection of $K$ and the residual curvature, and quantum stability remain unresolved. The compact examples in [32](32-compact-cdl-and-continuation.md) use ordinary Einstein gravity and do not impose these flux constraints.
 
 ## References
 

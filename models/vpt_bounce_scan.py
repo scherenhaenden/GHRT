@@ -84,8 +84,8 @@ def shoot(a, x0, h, rmax):
     return Trajectory("truncated", kinetic, potential, radius, r, yt - x)
 
 
-def bounce(a, h=0.025, rmax=2500.0):
-    """Return B/(f/E*)^4 and the dimensionless radius where y=yt/2."""
+def bounce_with_offset(a, h=0.025, rmax=2500.0):
+    """Return action coefficient, radius and the validated central offset yt-y(0)."""
     if not 0.0 < a < DEGENERACY:
         raise ValueError("require 0<a<3/16")
     if not (math.isfinite(h) and math.isfinite(rmax) and 0.0 < h < rmax):
@@ -155,7 +155,13 @@ def bounce(a, h=0.025, rmax=2500.0):
         raise RuntimeError(f"false-vacuum tail unresolved: estimated tail/action={tail_ratio:.3g}")
     if virial_error > 1e-5:
         raise RuntimeError(f"4D scaling check failed: relative residual={virial_error:.3g}")
-    return action, under.radius
+    return action, under.radius, math.exp(hi)
+
+
+def bounce(a, h=0.025, rmax=2500.0):
+    """Return B/(f/E*)^4 and the dimensionless radius where y=yt/2."""
+    action, radius, _ = bounce_with_offset(a, h, rmax)
+    return action, radius
 
 
 def thin_wall_action(a):

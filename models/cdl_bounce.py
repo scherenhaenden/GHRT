@@ -9,7 +9,7 @@ catastrophic cancellation.
 
 Also provides Hawking-Moss (V_F > 0) action and S^4 negative-mode counting,
 plus the 2-field (chi, phi) Hessian mixing diagnostic from docs/23 §B.
-Note: a nonconstant 2-field gravitational CDL bounce and fluctuation determinant
+Note: the coupled gravitational fluctuation spectrum and determinant
 remain open.
 """
 from __future__ import annotations
@@ -23,8 +23,8 @@ DEGENERACY = 3.0 / 16.0
 SIGMA_DEG = 9.0 / (64.0 * math.sqrt(3.0))
 OPEN_LIMITATION_NOTE = (
     "Note: 1-field CDL and Hawking-Moss/2-field local Hessian diagnostics are "
-    "implemented; a nonconstant 2-field gravitational CDL bounce and "
-    "fluctuation determinant remain open."
+    "implemented. The physical negative modes and determinant for the nonconstant "
+    "gravitational branch remain open."
 )
 
 
@@ -124,7 +124,8 @@ def _constraint_residual(y: float, v: float, b: float, bp: float, a: float, eps_
     return abs(bp * bp - 1.0 - eps_g * b * b * (0.5 * v * v - w(y, a)))
 
 
-def shoot_cdl(a: float, eps_g: float, x0: float, h: float = 0.025, rmax: float = 2500.0) -> CDLTrajectory:
+def shoot_cdl(a: float, eps_g: float, x0: float, h: float = 0.025, rmax: float = 2500.0,
+              *, profile: list[tuple[float, float]] | None = None) -> CDLTrajectory:
     """Integrate O(4) gravitational CDL equations with x = y_t - y and RK4."""
     yb, yt = extrema(a)
     zb = yb * yb
@@ -166,6 +167,8 @@ def shoot_cdl(a: float, eps_g: float, x0: float, h: float = 0.025, rmax: float =
     grav_term = -math.pi**2 * (eps_g * w0 * w0 / 12.0) * r**6
 
     y = yt - x
+    if profile is not None:
+        profile[:] = [(0.0, y0), (r, y)]
     max_res = _constraint_residual(y, v, b, bp, a, eps_g)
     radius = math.nan
     target = 0.5 * yt
@@ -207,6 +210,8 @@ def shoot_cdl(a: float, eps_g: float, x0: float, h: float = 0.025, rmax: float =
         if r == old_r:
             raise RuntimeError("step too small to advance the radial coordinate")
 
+        if profile is not None:
+            profile.append((r, y))
         res = _constraint_residual(y, v, b, bp, a, eps_g)
         if res > max_res:
             max_res = res
@@ -230,7 +235,8 @@ def shoot_cdl(a: float, eps_g: float, x0: float, h: float = 0.025, rmax: float =
     return CDLTrajectory("truncated", action, kinetic, potential, grav_term, radius, r, y, b, bp, max_res)
 
 
-def cdl_bounce(a: float, eps_g: float = 0.0, h: float = 0.025, rmax: float = 2500.0) -> CDLBounceResult:
+def cdl_bounce(a: float, eps_g: float = 0.0, h: float = 0.025, rmax: float = 2500.0,
+               *, profile: list[tuple[float, float]] | None = None) -> CDLBounceResult:
     """Find the O(4) gravitational CDL bounce action B_CDL/(f/E*)^4 and radius R50."""
     if not 0.0 < a < DEGENERACY:
         raise ValueError("require 0 < a < 3/16")
@@ -299,6 +305,11 @@ def cdl_bounce(a: float, eps_g: float = 0.0, h: float = 0.025, rmax: float = 250
         if virial_error > 1e-5:
             raise RuntimeError(f"4D flat-space scaling check failed: relative residual={virial_error:.3g}")
 
+    if profile is not None:
+        # Reproduce the accepted shot in offset variables, even when yt - offset rounds to yt.
+        shot = shoot_cdl(a, eps_g, math.exp(hi), h, rmax, profile=profile)
+        if shot.status != "under" or shot.action != action:
+            raise RuntimeError("Could not reproduce the validated shooting profile")
     return CDLBounceResult(
         a=a,
         eps_g=eps_g,
@@ -385,6 +396,8 @@ def hawking_moss_diagnostic(
     b_hm = 24.0 * math.pi**2 * (m_pl**4) * (1.0 / v_false - 1.0 / v_barrier)
     h_b_sq = v_barrier / (3.0 * m_pl * m_pl)
 
+    if not math.isfinite(h_b_sq) or h_b_sq <= 0:
+        raise ValueError("Require finite positive barrier curvature scale")
     hess = two_field_hessian(m_chi_sq, m_phi_sq, mu_sq)
     eigvals = (hess.lambda_plus, hess.lambda_minus)
     branch_counts: list[int] = []
@@ -393,12 +406,13 @@ def hawking_moss_diagnostic(
         if mu_i_sq >= 0.0:
             branch_counts.append(0)
             continue
-        count = 0
-        ell = 0
-        while ell * (ell + 3) * h_b_sq + mu_i_sq < 0.0:
-            count += 1
-            total_mult += s4_harmonic_degeneracy(ell)
-            ell += 1
+        # Test ell*(ell+3) < |mu_i^2|/H^2 exactly for the supplied floats.
+        # Avoid iterating through ~10^30 harmonics at the meV benchmark.
+        mn, md = (-mu_i_sq).as_integer_ratio()
+        hn, hd = h_b_sq.as_integer_ratio()
+        largest = (mn * hd - 1) // (md * hn)
+        count = (math.isqrt(9 + 4 * largest) - 3) // 2 + 1
+        total_mult += count * (count + 1)**2 * (count + 2) // 12
         branch_counts.append(count)
 
     return HawkingMossResult(

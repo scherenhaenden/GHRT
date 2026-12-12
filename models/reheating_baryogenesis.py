@@ -7,8 +7,8 @@ Pure Python standard library implementation matching the conventions of:
 
 This module provides:
 1. ``solve_coupled_reheating``: RK4 integration of the coupled FRW reheating
-   system in e-folds N = ln(a / a_init) with exact local covariant energy
-   conservation monitoring, distinguishing T_max, T_RH (Gamma_phi = 3 H),
+   system in e-folds N = ln(a / a_init) with an integrated energy
+   balance diagnostic, distinguishing T_max, T_RH (Gamma_phi = 3 H),
    and T_budget.
 2. ``evaluate_bbn_energy_deficit``: reproduces the GHRT-VPT present dark-energy
    deficit relative to rho_R(5.96 MeV) (1.771318e38 and 6.24e40).
@@ -121,8 +121,8 @@ class BaryogenesisEDMResult:
 
 def radiation_temperature_gev(rho_r_gev4: float, g_star: float) -> float:
     """Convert radiation energy density [GeV^4] to temperature [GeV]."""
-    if rho_r_gev4 <= 0.0:
-        return 0.0
+    if not (0 <= rho_r_gev4 < math.inf and 0 < g_star < math.inf):
+        raise ValueError("Require finite nonnegative radiation and positive g_star")
     return (30.0 * rho_r_gev4 / (math.pi**2 * g_star)) ** 0.25
 
 
@@ -133,6 +133,8 @@ def evaluate_bbn_energy_deficit(
     delta_u_over_u_lambda: float = DELTA_U_OVER_U_LAMBDA,
 ) -> BBNDeficitResult:
     """Quantify the present dark-energy and VPT Delta_U deficit vs. 5.96 MeV."""
+    if not all(0 < v < math.inf for v in (e_star_mev, t_bbn_mev, g_star, delta_u_over_u_lambda)):
+        raise ValueError("Require finite positive scales, g_star and released fraction")
     ratio_u_lambda = (math.pi**2 / 30.0) * g_star * (t_bbn_mev / e_star_mev) ** 4
     ratio_delta_u = ratio_u_lambda / delta_u_over_u_lambda
     t_budget_u = (30.0 / (math.pi**2 * g_star)) ** 0.25 * e_star_mev
@@ -158,6 +160,7 @@ def solve_coupled_reheating(
     initial_rad_fraction: float = 0.0,
     max_e_folds: float = 60.0,
     max_steps: int = 20000,
+    step_limit: float = 0.01,
 ) -> ReheatingResult:
     """Integrate coupled reheating ODEs in N = ln(a / a_init) using RK4.
 
@@ -172,7 +175,11 @@ def solve_coupled_reheating(
     Covariant conservation nabla_mu T_total^{mu 0} = 0 requires:
         y_phi(N) + y_R(N) + W(N) = y_phi(0) + y_R(0) = 1.
     """
-    if v_parent_quarter_gev <= 0.0 or gamma_phi_gev <= 0.0:
+    if not (0 < step_limit <= 0.05 and 0 < max_e_folds < math.inf and max_steps > 0):
+        raise ValueError("Require positive integration limits and step_limit <= 0.05")
+    if not (-1 <= w_phi <= 1 and 0 < xi_budget <= 1 and 0 < g_star < math.inf):
+        raise ValueError("Require -1 <= w_phi <= 1, 0 < xi_budget <= 1 and positive g_star")
+    if not (0 < v_parent_quarter_gev < math.inf and 0 < gamma_phi_gev < math.inf):
         raise ValueError("v_parent_quarter_gev and gamma_phi_gev must be positive.")
     if not (0.0 <= initial_rad_fraction < 1.0):
         raise ValueError("initial_rad_fraction must lie in [0, 1).")
@@ -181,7 +188,7 @@ def solve_coupled_reheating(
     h_init = math.sqrt(rho_init / (3.0 * MPL_REDUCED_GEV**2))
     gamma = gamma_phi_gev / h_init
 
-    # Reference temperatures
+    # xi_budget labels a comparison budget only. All energy lost by phi enters radiation.
     t_budget = radiation_temperature_gev(xi_budget * rho_init, g_star)
     # Topic 13 convention: Gamma_phi = 3 H(T_RH)
     t_rh_3h = (10.0 * MPL_REDUCED_GEV**2 * gamma_phi_gev**2 / (math.pi**2 * g_star)) ** 0.25
@@ -224,8 +231,8 @@ def solve_coupled_reheating(
     n_cur = 0.0
     max_yr = state[1]
     max_cons_res = 0.0
-    n_eq = math.nan
-    t_eq_dyn = math.nan
+    n_eq = 0.0 if initial_rad_fraction == 0.5 else math.nan
+    t_eq_dyn = radiation_temperature_gev(state[1] * rho_init, g_star) if n_eq == 0 else math.nan
     prev_diff = state[1] - state[0]
 
     for _ in range(max_steps):
@@ -233,13 +240,14 @@ def solve_coupled_reheating(
         h = math.sqrt(max(yp + yr, 1.0e-300))
         # Adaptive step keeps gamma*dn/h small during stiff decay transition
         rate_ratio = gamma / h
-        dn = min(0.02, 0.05 / max(1.0, rate_ratio))
+        dn = min(step_limit, 0.05 / max(1.0, rate_ratio))
         if n_cur + dn > max_e_folds:
             dn = max_e_folds - n_cur
         if dn <= 0.0:
             break
 
-        next_state = rk4_step(state, dn)
+        previous = state
+        next_state = rk4_step(previous, dn)
         # Clamp tiny negative underflow after complete phi decay
         if next_state[0] < 0.0:
             next_state = (0.0, next_state[1], next_state[2], next_state[3])
@@ -257,16 +265,27 @@ def solve_coupled_reheating(
 
         diff = yr - yp
         if math.isnan(n_eq) and prev_diff < 0.0 and diff >= 0.0:
-            n_eq = n_cur
-            t_eq_dyn = radiation_temperature_gev(yr * rho_init, g_star)
+            # Resolve equality inside the step rather than using the next mesh point.
+            lo, hi = 0.0, dn
+            for _ in range(35):
+                mid = (lo + hi) / 2
+                at_eq = rk4_step(previous, mid)
+                if at_eq[1] >= at_eq[0]:
+                    hi = mid
+                else:
+                    lo = mid
+            n_eq = n_cur - dn + mid
+            t_eq_dyn = radiation_temperature_gev(at_eq[1] * rho_init, g_star)
         prev_diff = diff
 
         # Stop once phi has decayed to negligible fraction and crossover occurred
-        if yp <= 1.0e-18 * max(yr, 1.0e-300) and not math.isnan(n_eq) and n_cur > n_eq + 2.0:
+        if yp <= 1.0e-18 * max(yr, 1.0e-300):
             break
         if n_cur >= max_e_folds:
             break
 
+    else:
+        raise RuntimeError("Reheating integration exhausted max_steps")
     t_max = radiation_temperature_gev(max_yr * rho_init, g_star)
     return ReheatingResult(
         v_parent_quarter_gev=v_parent_quarter_gev,
@@ -287,7 +306,8 @@ def solve_coupled_reheating(
         final_y_phi=state[0],
         final_y_r=state[1],
         conservation_residual_max=max_cons_res,
-        passes_bbn_t_rh=(t_rh_3h > T_RH_BBN_MIN_GEV),
+        passes_bbn_t_rh=(gamma < 1 and math.isfinite(n_eq)
+                         and t_max >= t_rh_3h > T_RH_BBN_MIN_GEV),
         is_perturbative=(gamma < 1.0),
     )
 
@@ -296,17 +316,18 @@ def _barrzee_loop_g(z: float, n_grid: int = 400) -> float:
     """Compute Barr-Zee loop integral g(z) = (z/2) * int_0^1 dx ln(x(1-x)/z) / (x(1-x) - z)."""
     if z <= 0.0:
         raise ValueError("z must be positive.")
-    # Symmetric around x = 0.5; integrate on (0, 0.5) using midpoint rule
-    dx = 0.5 / n_grid
-    total = 0.0
-    for i in range(n_grid):
-        x = (i + 0.5) * dx
-        u = x * (1.0 - x)
-        if abs(u - z) < 1.0e-10:
-            total += 1.0 / z
-        else:
-            total += math.log(u / z) / (u - z)
-    return z * (total * dx)
+    # x = t^4/2 softens the endpoint logarithm. Symmetry supplies the other half.
+    if n_grid <= 0 or n_grid % 2:
+        raise ValueError("Simpson quadrature requires a positive even grid")
+    terms = []
+    for i in range(1, n_grid + 1):
+        t = i / n_grid
+        x = 0.5 * t**4
+        ratio = x * (1 - x) / z
+        integrand = math.log(ratio) / (ratio - 1) if ratio != 1 else 1.0
+        weight = 1 if i == n_grid else (4 if i % 2 else 2)
+        terms.append(weight * 2 * t**3 * integrand)
+    return math.fsum(terms) / (3 * n_grid)
 
 
 def evaluate_cp_baryogenesis_and_edm(
@@ -323,49 +344,40 @@ def evaluate_cp_baryogenesis_and_edm(
     kappa_ewbg: float = 0.02,
 ) -> BaryogenesisEDMResult:
     """Evaluate Benchmark A (sphaleron bias) and Benchmark B (C_tH + Barr-Zee EDM)."""
+    if not all(0 < scale < math.inf for scale in
+               (lambda_bl_gev, t_rh_a_gev, lambda_np_gev, wall_width_gev_inv)):
+        raise ValueError("Require positive finite scales, temperature and wall width")
+    if not 0 <= gamma_wash_over_h < math.inf:
+        raise ValueError("Require a finite, nonnegative washout rate")
     # --- Benchmark A ---
     mu_bl = phi_dot_gev2 / lambda_bl_gev
     s_entropy = (2.0 * math.pi**2 / 45.0) * G_STAR_EW * t_rh_a_gev**3
     y_b_a_est = kappa_sph * mu_bl * (t_rh_a_gev**2) / s_entropy
 
-    # Integrate Boltzmann washout ODE in dimensionless time u = H t in [0, 2]:
-    # dY_B/du = S_eff - (Gamma_wash / H) * Y_B, with S_eff calibrated to yield
-    # Y_B_est in the no-washout limit (Gamma_wash -> 0) over delta_u = 1.
-    y_b_ode = 0.0
-    n_steps = 200
-    du = 1.0 / n_steps
-    for _ in range(n_steps):
-        def f_ode(yb: float) -> float:
-            return y_b_a_est - gamma_wash_over_h * yb
-
-        k1 = f_ode(y_b_ode)
-        k2 = f_ode(y_b_ode + 0.5 * du * k1)
-        k3 = f_ode(y_b_ode + 0.5 * du * k2)
-        k4 = f_ode(y_b_ode + du * k3)
-        y_b_ode += (du / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4)
-
+    # Exact constant source and washout over one unit of u = H t.
+    wash = -math.expm1(-gamma_wash_over_h) / gamma_wash_over_h if gamma_wash_over_h else 1.0
+    y_b_ode = y_b_a_est * wash
     eta_b_a = S_OVER_N_GAMMA * y_b_ode
     reaches_a = (0.5 * ETA_B_OBS <= eta_b_a <= 2.0 * ETA_B_OBS)
 
     # --- Benchmark B ---
-    # Wall profile at z = 0: h(0) = v/2, h'(0) = v / (2 L_w)
-    h_0 = 0.5 * V_EW_GEV
-    h_prime_0 = 0.5 * V_EW_GEV / wall_width_gev_inv
-    d_arg_mt_dz_max = (im_c_th / (Y_TOP_SM * lambda_np_gev**2)) * h_0 * h_prime_0
+    # h=v(1+tanh(z/L))/2. |h h'| is maximal at tanh(z/L)=1/3.
+    d_arg_mt_dz_max = (abs(im_c_th) / (Y_TOP_SM * lambda_np_gev**2)
+                       * 8 * V_EW_GEV**2 / (27 * wall_width_gev_inv))
     delta_theta_t = (im_c_th * V_EW_GEV**2) / (2.0 * Y_TOP_SM * lambda_np_gev**2)
     tilde_kappa_t = (im_c_th * V_EW_GEV**2) / (Y_TOP_SM * lambda_np_gev**2)
 
-    # Standard EWBG transport scaling: eta_B ~ kappa_ewbg * delta_theta_t * 1e-6
+    # Assumed transport ansatz: eta_B ~ kappa_ewbg * delta_theta_t * 1e-6
     # (for kappa_ewbg ~ 0.02 and delta_theta_t ~ 0.03, eta_B ~ 6e-10)
     eta_b_b = kappa_ewbg * delta_theta_t * 1.0e-6
 
-    # Two-loop Barr-Zee electron EDM from CP-odd top Yukawa
+    # Photon-Higgs term, Brod et al. arXiv:1310.1385 (2.2)-(2.4), f1=2g.
     z_th = (M_TOP_GEV / M_HIGGS_GEV) ** 2
     g_bz = _barrzee_loop_g(z_th)
     q_t = 2.0 / 3.0
     n_c = 3.0
     d_e_gev_inv = (
-        (ALPHA_EM * (q_t**2) * n_c / (12.0 * math.pi**3))
+        (ALPHA_EM * (q_t**2) * n_c / (8.0 * math.pi**3))
         * (M_ELECTRON_GEV / (V_EW_GEV**2))
         * abs(tilde_kappa_t)
         * g_bz

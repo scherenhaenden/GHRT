@@ -1,5 +1,7 @@
 # 16 — Consolidated Mathematical Audit, Structural Corrections, and Unification Architectures
 
+> This audit records earlier hypotheses and design targets. See the [current evidence by gate](31-project-review.md), including the gradient counterexample and the test of dynamical matching. The current [postulates](01-postulates.md) run from P1 through P7.
+
 **Date:** 2026-11-21  
 **Status:** `[DERIVATION]` / `[AUDIT]` / `[GHRT HYPOTHESIS]` — Consolidated technical review of the GHRT / GHRT-VPT documentation (`docs/00`–`docs/15`, `models/vpt_benchmark.py`) and candidate theoretical architectures for next-stage formulation.
 
@@ -9,7 +11,7 @@
 
 1. **Algebraic, dimensional, and numerical integrity:** All equations, signs, frame transformations, and arithmetic benchmarks across `README.md`, `docs/00`–`docs/15`, and `models/vpt_benchmark.py` pass independent verification without sign errors, unit mismatches, or numerical bugs.
 2. **Exact flat-space $O(4)$ bounce check:** Independent numerical shooting of the flat-space $O(4)$ bounce ODE at $a = 0.180$ yields $B_{\rm exact,\,flat} \approx 2.944 \times 10^5\,(f/E_{\ast})^4$ (satisfying 4D Derrick's theorem $S_{\rm kin}/(-2S_{\rm pot}) = 0.9992$), compared to the thin-wall degenerate approximation $B_{\rm TW} = 2.527 \times 10^5\,(f/E_{\ast})^4$ ($+16.4\%$ in $B$, shifting calibrated $f$ by $-3.7\%$, from $0.411\text{ meV}$ to $0.396\text{ meV}$).
-3. **Structural corrections required at the hypothesis level:** Six conceptual conflicts in postulates `P1`–`P8` must be resolved before full numerical phenomenology: (i) conformal vs. Higgs-portal double-counting and WEP violation, (ii) sign of $\partial a/\partial\rho_{\ast}$ vs. cosmic voids, (iii) downward CDL decay (AdS crunch / cold bubble) vs. upward FGG child creation, (iv) radiation-era trace anomaly and mass-threshold kicks, (v) 4D covariance failure of spatial $G_{\rm eff}(\mathbf{k})$, and (vi) operational unification of Compton phase with $A(\chi)$.
+3. **Structural corrections required at the hypothesis level:** Six conceptual conflicts in postulates `P1`–`P7` must be resolved before full numerical phenomenology: (i) conformal vs. Higgs-portal double-counting and WEP violation, (ii) sign of $\partial a/\partial\rho_{\ast}$ vs. cosmic voids, (iii) downward CDL decay (AdS crunch / cold bubble) vs. upward FGG child creation, (iv) radiation-era trace anomaly and mass-threshold kicks, (v) 4D covariance failure of spatial $G_{\rm eff}(\mathbf{k})$, and (vi) operational unification of Compton phase with $A(\chi)$.
 4. **Candidate unification routes:** Four symmetry-driven coupling architectures are proposed below to resolve these conflicts cleanly and establish a falsifiable, parameter-tight research path.
 
 ---
@@ -74,7 +76,7 @@ For $U_{\rm eff}(y;\rho_{\ast}) = U_0 + E_{\ast}^4 W(y)$ with $y = \chi/f$ and $
 
 ---
 
-## 3. Six Structural Corrections to the Set of Hypotheses (`P1`–`P8`)
+## 3. Six Structural Corrections to the Set of Hypotheses (`P1`–`P7`)
 
 Beyond arithmetic checks, the current postulate architecture requires six structural corrections:
 

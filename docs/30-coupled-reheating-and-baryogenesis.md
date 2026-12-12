@@ -1,82 +1,59 @@
-# Coupled Dynamical Reheating, BBN $T_{\rm RH}$, and Baryogenesis/EDM Benchmarks
+# 30 — Coupled reheating, baryogenesis and the electron EDM
 
-## 1. Scope and Status
+**[DERIVATION] [BENCHMARK]** [reheating_baryogenesis.py](../models/reheating_baryogenesis.py) tests three independent assumptions. There is no computed transfer from the open interior of [32](32-compact-cdl-and-continuation.md) to either CP source. The energy inequality in [32, section 5](32-compact-cdl-and-continuation.md) rules out radiation domination at those three points even with internal transfer into ordinary positive-energy fluids. The reheating model here starts in a separate flat FRW patch with a prescribed energy reservoir and constant width.
 
-This note documents the numerical implementation in [reheating_baryogenesis.py](../models/reheating_baryogenesis.py) for:
+## 1. Expansion and decay
 
-1. **Coupled dynamical reheating** in an expanding FRW interior, building on [Topic 13](topic-13-reheating-and-thermal-history.md).
-2. **Present dark-energy vs. BBN deficit** ($T_{\rm RH} > 5.96\,\mathrm{MeV}$) and high-energy parent pocket benchmarks.
-3. **Baryogenesis and EDM transport benchmarks** (Benchmark A sphaleron bias and Benchmark B CP-odd top Yukawa $C_{tH}/\Lambda^2$), building on [Topic 15](topic-15-cp-baryogenesis-edm.md).
+For $\rho_i=E_i^4$, $H_i^2=\rho_i/(3 M_{\rm Pl}^2)$, define $y_j=\rho_j/\rho_i$, $h=H/H_i=\sqrt{y_\varphi+y_R}$, $\gamma=\Gamma_\varphi/H_i$, $N=\ln(a/a_i)$ and $\tau=H_i t$. The two-fluid approximation of [topic 13](topic-13-reheating-and-thermal-history.md) gives
 
-These benchmarks quantify the dynamical temperature hierarchy, covariant energy conservation, and the tension between $\eta_B \simeq 6.13 \times 10^{-10}$ and the HfF$^+$ electron EDM bound $|d_e| < 4.1 \times 10^{-30}\,e\,\mathrm{cm}$.
-
----
-
-## 2. Coupled Dynamical Reheating System
-
-Following [Topic 13](topic-13-reheating-and-thermal-history.md), the perturbative decay of an oscillating transition field $\varphi$ with effective equation of state $w_\varphi$ and decay width $\Gamma_\varphi$ into a relativistic radiation bath $\rho_R$ satisfies:
 $$
-\dot\rho_\varphi + 3H(1 + w_\varphi)\rho_\varphi = -\Gamma_\varphi \rho_\varphi,
-\qquad
-\dot\rho_R + 4H\rho_R = +\Gamma_\varphi \rho_\varphi,
-\qquad
-H^2 = \frac{\rho_\varphi + \rho_R}{3 M_{\rm Pl}^2}.
+y_\varphi'=-[3(1+w_\varphi)+\gamma/h]y_\varphi,\qquad
+y_R'=-4y_R+\gamma y_\varphi/h,\qquad \tau'=1/h.
 $$
-Defining dimensionless densities $y_\varphi = \rho_\varphi / \rho_{\rm init}$, $y_R = \rho_R / \rho_{\rm init}$, $h = H / H_{\rm init} = \sqrt{y_\varphi + y_R}$, and $\gamma = \Gamma_\varphi / H_{\rm init}$, the system is integrated via adaptive fourth-order Runge--Kutta (RK4) in e-folds $N = \ln(a / a_{\rm init})$:
+
+All decay energy enters radiation. The parameter `xi_budget` only labels the comparison $T_{\rm budget}=[30\xi\rho_i/(\pi^2g_{\ast})]^{1/4}$. It does not introduce an invisible sector. The integrated identity $y_\varphi+y_R+\int[3(1+w_\varphi)y_\varphi+4y_R]dN=1$ checks bookkeeping. Since RK4 updates the work variable with the same stages, a small residual alone says little about accuracy.
+
+**Independent solution.** At $w_\varphi=1/3$ and initial radiation fraction $r_i$, the total dilutes as $e^{-4N}$, $\tau=(e^{2N}-1)/2$ and $y_\varphi=(1-r_i)e^{-4N-\gamma\tau}$. For $r_i\le1/2$ the equality event is
+
 $$
-\frac{dy_\varphi}{dN} = -3(1 + w_\varphi)y_\varphi - \frac{\gamma}{h} y_\varphi,
-\qquad
-\frac{dy_R}{dN} = -4 y_R + \frac{\gamma}{h} y_\varphi,
-\qquad
-\frac{d\tau}{dN} = \frac{1}{h},
+N_{\rm eq}=\frac12\ln\!\left[1+\frac{2}{\gamma}\ln(2(1-r_i))\right],
+\quad T_{\rm eq}=\left(\frac{15\rho_i}{\pi^2g_{\ast}}\right)^{1/4}e^{-N_{\rm eq}} .
 $$
-where $\tau = H_{\rm init} t$. Local covariant energy conservation $\nabla_\mu T_{\rm total}^{\mu 0} = 0$ is verified at every step by tracking the integrated expansion work $W(N) = \int_0^N [3(1 + w_\varphi)y_\varphi + 4 y_R]\,dN'$ and checking $|y_\varphi(N) + y_R(N) + W(N) - 1| < 10^{-11}$.
 
-### Temperature Conventions
+The code resolves a crossing within a step by bisection. The [tests](../tests/test_reheating_baryogenesis.py) exercise three initial fractions and reject a claimed temperature pass when equality was never reached.
 
-During gradual transfer ($\Gamma_\varphi \ll H_{\rm init}$), three distinct temperatures appear:
+## 2. Temperature diagnostics
 
-- **$T_{\rm budget}$**: Ideal instantaneous conversion of $\xi\,\rho_{\rm init}$ without Hubble dilution,
-  $$T_{\rm budget} = \left(\frac{30\,\xi\,\rho_{\rm init}}{\pi^2 g_\ast}\right)^{1/4}.$$
-- **$T_{\max}$**: Maximum plasma temperature reached dynamically during gradual decay ($\propto (\Gamma_\varphi H_{\rm init} M_{\rm Pl}^2)^{1/4}$).
-- **$T_{\rm RH}$**: Conventional radiation-domination temperature defined by $\Gamma_\varphi = 3 H(T_{\rm RH})$,
-  $$T_{\rm RH} = \left(\frac{10 M_{\rm Pl}^2 \Gamma_\varphi^2}{\pi^2 g_\ast}\right)^{1/4},$$
-  compared against the $95\%$ CL bound $T_{\rm RH} > 5.96\,\mathrm{MeV}$ from Barbieri et al. (2025). (For reference, `solve_coupled_reheating` also reports the $\Gamma_\varphi = H$ convention $T_{\rm RH}^{(H)} = 3^{1/2} T_{\rm RH}$ and the dynamical equality temperature $T_{\rm eq}$ where $\rho_R = \rho_\varphi$.)
+The peak follows the largest sampled $y_R$. The conventional radiation-dominated temperature for $\Gamma_\varphi=3H$ is $T_{\rm RH}=[10M_{\rm Pl}^2\Gamma_\varphi^2/(\pi^2 g_{\ast})]^{1/4}$. The $\Gamma_\varphi=H$ convention increases this by $\sqrt3$. The reference $T_{\rm RH}>5.96$ MeV is scenario-dependent, from [Barbieri et al.](https://arxiv.org/abs/2501.01369). `passes_bbn_t_rh` tests a temperature threshold for $\gamma<1$ with a resolved equality and a sufficient sampled peak. Neutrino distributions and nuclear abundances have not been computed.
 
-For perturbative decay ($\Gamma_\varphi < H_{\rm init}$), the hierarchy $T_{\rm budget} > T_{\max} \ge T_{\rm RH}$ holds universally.
+For $w_\varphi=0$, $r_i=0$, $\xi=1$ and fixed $g_{\ast}=10.75$ throughout, the following are numerical checks. The fixed degree count is especially unrealistic at the peak.
 
----
+| $E_i$ in GeV | $\Gamma_\varphi$ in GeV | $T_{\max}$ in GeV | $T_{\rm RH}$ in MeV | $T_{\rm eq}$ in MeV |
+|---:|---:|---:|---:|---:|
+| $10^9$ | $10^{-20}$ | 6378.3 | 86.461 | 95.913 |
+| $10^4$ | $10^{-21}$ | 11.342 | 27.342 | 30.330 |
 
-## 3. Present Dark-Energy Deficit vs. High-Energy Pocket
+For the first row reducing the maximum step from 0.01 to 0.005 changes $T_{\rm eq}$ by $2.2\times10^{-6}$ MeV. The historical $a=0.180$ case still needs $\rho_R(5.96\,{\rm MeV})/u_\Lambda=1.771318\times10^{38}$, or $6.236848\times10^{40}$ times the available $\Delta U$. The high-scale rows assume an independent reservoir.
 
-With $E_\ast = u_\Lambda^{1/4} = 2.240365323\,\mathrm{meV}$, $g_\ast = 10.75$, and $\Delta U / u_\Lambda = 0.002840086$:
+## 3. CP sources and an analytic exclusion within the assumed scaling
+
+[Topic 15](topic-15-cp-baryogenesis-edm.md) defines the operators. Benchmark A assumes $Y_{\rm est}=\kappa_{\rm sph}\dot\varphi T^2/(\Lambda_{B+L}s)$. With a constant dimensionless source and washout $g=\Gamma_{\rm wash}/H$ for one unit of $Ht$, the exact solution for zero initial asymmetry is $Y=Y_{\rm est}(1-e^{-g})/g$, continuous at zero. This returns $\eta_B=7.04Y=6.22\times10^{-10}$ for the chosen inputs. The source and duration were supplied.
+
+Benchmark B uses $h=v(1+\tanh(z/L_w))/2$. Maximizing $hh'$ gives $\tanh(z/L_w)=1/3$ and $\max hh'=8v^2/(27L_w)$. To leading order $\widetilde\kappa_t={\rm Im}(C_{tH})v^2/(y_t\Lambda^2)=2\Delta\theta_t$. Assume $\eta_B=10^{-6}\kappa_{\rm EWBG}\Delta\theta_t$ for this sensitivity exercise.
+
+For a Standard Model electron Yukawa, keeping only the photon–Higgs term of [Brod, Haisch & Zupan, Eqs. (2.2)–(2.4)](https://arxiv.org/pdf/1310.1385#page=4), use
+
 $$
-\frac{\rho_R(5.96\,\mathrm{MeV})}{u_\Lambda} = 1.771318 \times 10^{38},
-\qquad
-\frac{\rho_R(5.96\,\mathrm{MeV})}{\Delta U} = 6.236848 \times 10^{40} \simeq 6.24 \times 10^{40}.
+g(z)=\frac{z}{2}\int_0^1\frac{\ln[x(1-x)/z]}{x(1-x)-z}dx,\qquad
+\frac{|d_e|}{e}=\frac{\alpha_{\rm em} Q_t^2 N_c}{8\pi^3}
+\frac{m_e}{v^2}|\widetilde\kappa_t|g(m_t^2/m_h^2).
 $$
-Present dark energy alone cannot supply a BBN-compatible hot phase. By contrast, a high-energy parent pocket (for example $V_{\rm parent}^{1/4} = 10^9\,\mathrm{GeV}$ with $\Gamma_\varphi = 10^{-20}\,\mathrm{GeV}$, or $V_{\rm parent}^{1/4} = 10\,\mathrm{TeV}$ with $\Gamma_\varphi = 10^{-21}\,\mathrm{GeV}$) dynamically achieves $T_{\rm RH} > 5.96\,\mathrm{MeV}$ and $T_{\rm eq} > 5.96\,\mathrm{MeV}$ with perturbative $\Gamma_\varphi / H_{\rm init} \ll 1$.
 
----
+Their $f_1=2g$ gives 2.764 at their comparison masses. With the repository masses the coefficient is $d_0=9.357\times10^{-27}\,e\,{\rm cm}$ per unit $|\widetilde\kappa_t|$. The earlier $12\pi^3$ denominator understated the magnitude. For $\operatorname{Im}(C_{tH})=1$, $\Lambda=1$ TeV and $\kappa_{\rm EWBG}=0.02$, $\eta_B=6.11\times10^{-10}$ and $|d_e|=5.72\times10^{-28}\,e\,{\rm cm}$.
 
-## 4. Baryogenesis and Barr--Zee EDM Benchmarks
-
-In `evaluate_cp_baryogenesis_and_edm`, two conditional EFT benchmarks from [Topic 15](topic-15-cp-baryogenesis-edm.md) are evaluated against $\eta_B \simeq 6.13 \times 10^{-10}$ ($Y_B = \eta_B / 7.04 \simeq 8.71 \times 10^{-11}$) and $|d_e| < 4.1 \times 10^{-30}\,e\,\mathrm{cm}$:
-
-1. **Benchmark A (derivative sphaleron bias)**: $\mathcal{L}_{\rm CP}^{(A)} = (\partial_\mu \varphi / \Lambda_{B+L}) J_{B+L}^\mu$ gives chemical bias $\mu_{B+L} = \dot\varphi / \Lambda_{B+L}$ and yield $Y_B \sim \kappa_{\rm sph} \mu_{B+L} T_{\rm RH}^2 / s$, evolved through the Boltzmann washout ODE $\dot n_B + 3 H n_B = S_{\rm CP} - \Gamma_{\rm wash} n_B$.
-2. **Benchmark B (CP-odd top Yukawa)**: $\mathcal{L} \supset -(C_{tH}/\Lambda^2)(H^\dagger H)\bar Q_3 \widetilde H t_R + \mathrm{h.c.}$ induces a wall phase gradient
-   $$\partial_z \arg m_t \simeq \frac{\operatorname{Im} C_{tH}}{y_t \Lambda^2} h h',$$
-   and a two-loop Barr--Zee electron EDM proportional to $\tilde\kappa_t = \operatorname{Im} C_{tH}\, v^2 / (y_t \Lambda^2)$:
-   $$|d_e^{\rm BZ}| = \frac{e\,\alpha_{\rm em} Q_t^2 N_c}{12\pi^3} \frac{m_e}{v^2} |\tilde\kappa_t|\, g\!\left(\frac{m_t^2}{m_h^2}\right).$$
-   At $\Lambda = 1\,\mathrm{TeV}$ and $\operatorname{Im} C_{tH} = 1.0$, Benchmark B reaches $\eta_B \simeq 6.11 \times 10^{-10}$ under standard EWBG transport efficiency, but yields $|d_e^{\rm BZ}| \simeq 3.81 \times 10^{-28}\,e\,\mathrm{cm}$, exceeding the HfF$^+$ limit by nearly two orders of magnitude. Suppressing $\operatorname{Im} C_{tH}$ (or raising $\Lambda$) satisfies the EDM bound, requiring enhanced wall transport or a separate baryogenesis sector to remain jointly viable.
-
----
-
-## 5. Reproduction
-
-Run the CLI and unit tests from the repository root:
+Eliminating the Wilson coefficient gives $|\eta_B|<10^{-6}|\kappa_{\rm EWBG}|d_{\rm lim}/(2d_0)$. With the [HfF$^+$ reference limit](https://doi.org/10.1126/science.adg4084) $d_{\rm lim}=4.1\times10^{-30}\,e\,{\rm cm}$, this is **$4.38\times10^{-12}$** at the chosen efficiency. Changing only the coefficient or cutoff cannot reach the target in this ansatz. Cancellations, other operators, running and a physical transport calculation could change that conclusion.
 
 ```bash
 python3 -B models/reheating_baryogenesis.py
-python3 -B -m unittest tests/test_reheating_baryogenesis.py -v
+python3 -B -m unittest discover -s tests -p test_reheating_baryogenesis.py -v
 ```

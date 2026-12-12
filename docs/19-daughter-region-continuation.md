@@ -1,6 +1,6 @@
 # 19 — Lorentzian Continuation and Bubble Interior
 
-**Status:** conditional geometric derivation; see [26 — Two-Field Gravitational CDL Bounce and Open-FLRW Interior](26-two-field-cdl-and-lorentzian-interior.md) and [models/two_field_cdl.py](../models/two_field_cdl.py) for the numerical $k=-1$ open-FLRW interior integrator from CDL pole data $(x_0, u_0)$. Compact de Sitter ($V_F > 0$) two-field CDL bounces and hot-reheating transport remain open. This note explains what is obtained if a regular ($O(4)$) bounce exists, and what additional calculations would be needed to call its interior a "daughter universe" or a "hot Big Bang."
+**Status:** conditional geometric derivation; see [26 — Two-Field Gravitational CDL Bounce and Open-FLRW Interior](26-two-field-cdl-and-lorentzian-interior.md) and [models/two_field_cdl.py](../models/two_field_cdl.py) for the numerical $k=-1$ open-FLRW interior integrator from CDL pole data $(x_0, u_0)$. [32](32-compact-cdl-and-continuation.md) supplies a compact $V_F>0$ branch and finite-time continuation. The coupled physical spectrum, prefactor and hot history remain open. This note explains what is obtained if a regular ($O(4)$) bounce exists, and what additional calculations would be needed to call its interior a "daughter universe" or a "hot Big Bang."
 
 ## 1. Starting point and conventions
 
@@ -127,7 +127,7 @@ The problem of creating from a low-energy space a high-energy bubble that inflat
 
 The full potential $V(\chi,\varphi)$, its parent false vacuum, and its parameters must be fixed before finding the bounce. Next, one must solve the Euclidean equations, check regularity and the gravitational constraint, subtract the background action with the same boundary conditions, and study physical fluctuations. Only an accepted solution determines $(\chi_0,\varphi_0)$ for the continuation. One must then integrate the interior cosmology with any chosen matter coupling, demonstrate inflation/reheating if claimed, and confront its observables.
 
-In this repository, candidate Euclidean equations and a one-dimensional flat benchmark exist, but not a two-field gravitational CDL solution for GHRT. Therefore, the expressions in this note are a verifiable conditional recipe and not a prediction of a rate, thermal history, or daughter universe.
+Two-field classical examples now exist for both zero and positive parent energy. The positive-energy runs count accelerated intervals after the scalar density exceeds open curvature. The global energy bound in [32, section 5](32-compact-cdl-and-continuation.md) excludes radiation domination for those three interiors as long as their potential and closed energy budget are maintained. The [reheating fluid model](30-coupled-reheating-and-baryogenesis.md) has independent initial data.
 
 ## References
 

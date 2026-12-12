@@ -132,9 +132,46 @@ class GrowthCurve:
 
     @property
     def fs8_ratio_0(self) -> float:
+        """Legacy alias for a single-mode ratio, without sigma8 smoothing."""
+        return self.fd_ratio_0
+
+    @property
+    def fd_ratio_0(self) -> float:
         s = self.samples[-1]
         l = self.lcdm_samples[-1]
         return (s.f_g * s.delta) / (l.f_g * l.delta)
+
+
+def smoothed_growth(modes: Sequence[tuple[float, float, float, float]],
+                    radius_mpc: float) -> tuple[float, float]:
+    """Return sigma_R and d sigma_R / d ln a_J at one shared epoch.
+
+    Rows are increasing (k [1/Mpc], initial dimensionless power, D(k), f_J(k)).
+    Integrate over the supplied log-k range. The caller must test both tails.
+    """
+    if not 0 < radius_mpc < math.inf or len(modes) < 2:
+        raise ValueError("Require a finite positive radius and at least two modes")
+    previous = None
+    variance = weighted = 0.0
+    for k, power, growth, rate in modes:
+        if not (all(map(math.isfinite, (k, power, growth, rate))) and k > 0 and power >= 0):
+            raise ValueError("Require finite modes, positive k and nonnegative power")
+        x = k * radius_mpc
+        window = (1 - x**2 / 10 + x**4 / 280 if x < 1e-2
+                  else 3 * (math.sin(x) - x * math.cos(x)) / x**3)
+        weight = power * (growth * window)**2
+        if previous is not None:
+            k0, w0, rate0 = previous
+            if k <= k0:
+                raise ValueError("Require strictly increasing k")
+            interval = math.log(k / k0) / 2
+            variance += interval * (w0 + weight)
+            weighted += interval * (rate0 * w0 + rate * weight)
+        previous = k, weight, rate
+    if variance <= 0:
+        raise ValueError("Zero smoothed power")
+    sigma = math.sqrt(variance)
+    return sigma, weighted / sigma
 
 
 def _hermite_grid_eval(
@@ -348,7 +385,7 @@ def main() -> None:
           f"(m_phys/H_ref={math.sqrt(m_phys2):.4g}, m_aux/H_ref={math.sqrt(m_aux2):.4g})")
     print()
     print(f"{'k [Mpc^-1]':>12s} {'k/(a*m_b)':>11s} {'G_eff/G_N(0)':>13s} "
-          f"{'f_g(0,k)':>11s} {'fs8/fs8_LCDM':>14s} {'regime':>16s}")
+          f"{'f_g(0,k)':>11s} {'fD/fD_LCDM':>14s} {'regime':>16s}")
 
     curves = solve_growth_spectrum(bg, mass_def=args.mass_def)
     for curve in curves:
@@ -362,7 +399,7 @@ def main() -> None:
             regime = "Compton trans."
         print(
             f"{k:12.4e} {ratio_k:11.4e} {curve.geff_gn0:13.8f} "
-            f"{curve.f_g0:11.8f} {curve.fs8_ratio_0:14.8f} {regime:>16s}"
+            f"{curve.f_g0:11.8f} {curve.fd_ratio_0:14.8f} {regime:>16s}"
         )
 
 

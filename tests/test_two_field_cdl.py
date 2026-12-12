@@ -15,6 +15,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestTwoFieldCDLBounce(unittest.TestCase):
+    def test_thin_wall_default_preserves_shooting_offset(self):
+        # The central offset is smaller than the spacing of floats near the minimum.
+        p = TwoFieldParams(eps_g=0.005)
+        res = solve_two_field_cdl(p, r_max=120.0)
+        self.assertAlmostEqual(res.action, 65075.96, delta=0.3)
+        self.assertAlmostEqual(res.radius_x50, 53.1692, delta=0.001)
+        self.assertLess(res.max_constraint_residual, 2e-5)
+        self.assertLess(res.tail_indicator, 1e-8)
+        with self.assertRaisesRegex(RuntimeError, "outside the domain"):
+            solve_two_field_cdl(p, r_max=30)
+
     def test_decoupled_kappa_zero_matches_1d_cdl(self) -> None:
         p = TwoFieldParams(a_high=0.05, kappa=0.0, u_f=0.0, eps_g=0.01)
         res_1d = cdl_bounce(0.05, eps_g=0.01, h=0.025)
@@ -44,18 +55,22 @@ class TestOpenFLRWContinuation(unittest.TestCase):
         p = TwoFieldParams(a_high=0.18, kappa=0.0, u_f=0.0, w0=0.25, eps_g=0.1)
         h0 = math.sqrt(p.eps_g * p.w0)
         flrw = evolve_open_flrw(0.0, 0.0, p, t_start=1.0e-3, t_max=15.0, dt=5.0e-3, n_output=50)
-        self.assertEqual(flrw.outcome, "INFLATING_INTERIOR")
-        self.assertGreater(flrw.e_folds_accelerated, 1.0)
+        self.assertEqual(flrw.outcome, "ACCELERATING_AT_END")
+        self.assertAlmostEqual(flrw.e_folds_accelerated, math.log(flrw.a_final / flrw.samples[0].a), places=9)
+        self.assertAlmostEqual(flrw.e_folds_after_curvature, math.log(h0 * flrw.a_final), places=6)
+        early = evolve_open_flrw(0.0, 0.0, p, t_max=0.1)
+        self.assertGreater(early.e_folds_accelerated, 1)
+        self.assertEqual(early.e_folds_after_curvature, 0)
         self.assertLess(flrw.max_constraint_residual, 1.0e-10)
         last = flrw.samples[-1]
         a_exact = math.sinh(h0 * last.t) / h0
         self.assertLess(abs(last.a - a_exact) / a_exact, 1.0e-8)
 
-    def test_ads_interior_triggers_big_crunch(self) -> None:
-        # False vacuum at w0=0, interior near true vacuum where W < 0 => AdS Big Crunch
+    def test_negative_potential_reaches_turnaround(self) -> None:
+        # False vacuum at w0=0, interior near true vacuum where W < 0 => turnaround only
         p = TwoFieldParams(a_high=0.05, kappa=0.0, u_f=0.0, eps_g=0.05)
         flrw = evolve_open_flrw(0.95, 0.0, p, t_start=1.0e-3, t_max=30.0, dt=5.0e-3, n_output=60)
-        self.assertEqual(flrw.outcome, "ADS_BIG_CRUNCH")
+        self.assertEqual(flrw.outcome, "TURNAROUND")
         self.assertLess(flrw.max_constraint_residual, 1.0e-8)
 
     def test_end_to_end_cdl_to_open_flrw(self) -> None:

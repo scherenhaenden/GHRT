@@ -1,6 +1,6 @@
-# 29 — NFW Halos, Dwarf Galaxies, and Nonlinear Halo Screening in $P(k)$
+# 29 — NFW halos, scalar forces and scale-dependent growth
 
-**Status:** `[DERIVATION]` + `[BENCHMARK]` — extends the uniform-sphere screening diagnostics in [05-screening.md](05-screening.md) and the linear perturbation baseline in [topic7-linear-perturbations.md](topic7-linear-perturbations.md) to Navarro-Frenk-White (NFW) dark-matter halos and nonlinear halo-model structure growth, implemented in [nfw_and_halos.py](../models/screening/nfw_and_halos.py).
+**[DERIVATION] [BENCHMARK]** Sections 1 and 2 compare illustrative shell prescriptions in [nfw_and_halos.py](../models/screening/nfw_and_halos.py). Section 3 solves the nonlinear boundary-value problem independently. Section 4 tests how much the inferred growth depends on the weighting and explains the connection to the smoothed variance.
 
 ## 1. NFW Halo Potential and Thin-Shell Screening Radius
 
@@ -12,22 +12,22 @@ M(<r) = 4\pi \rho_s r_s^3 f_{\rm NFW}(r/r_s), \qquad
 f_{\rm NFW}(x) = \ln(1 + x) - \frac{x}{1 + x}.
 $$
 
-The exact dimensionless Newtonian gravitational potential depth $|\Phi_N(r)|/c^2$ (with $\Phi_N(\infty)=0$) is
+For an NFW profile extended to infinity, the dimensionless Newtonian potential depth $|\Phi_N(r)|/c_{\rm light}^2$ (with $\Phi_N(\infty)=0$) is
 
 $$
-\Phi_{\rm NFW}(r) = \frac{4\pi G \rho_s r_s^2}{c^2} \frac{\ln(1 + r/r_s)}{r/r_s} = \Phi_s \, g_{\rm NFW}(r/r_s), \qquad
-\Phi_s = \frac{G M_{200}}{c^2 R_{200}} \frac{c}{f_{\rm NFW}(c)},
+\Phi_{\rm NFW}(r) = \frac{4\pi G \rho_s r_s^2}{c_{\rm light}^2} \frac{\ln(1 + r/r_s)}{r/r_s} = \Phi_s \, g_{\rm NFW}(r/r_s), \qquad
+\Phi_s = \frac{G M_{200}}{c_{\rm light}^2 R_{200}} \frac{c}{f_{\rm NFW}(c)},
 $$
 
 where $g_{\rm NFW}(x) = \ln(1 + x)/x$ decreases monotonically from $g_{\rm NFW}(0) = 1$ to $0$ as $x \to \infty$.
 
-In the Khoury-Weltman / Hinterbichler symmetron thin-shell approximation, a halo transitions from its symmetry-restored ($\chi \approx 0$) core to the symmetry-broken ($\chi \approx \chi_b$) exterior at the screening radius $r_{\rm scr}$ defined by
+An illustrative potential threshold estimates where a halo transitions from its symmetry-restored ($\chi \approx 0$) core to the symmetry-broken ($\chi \approx \chi_b$) exterior at the screening radius $r_{\rm scr}$ defined by
 
 $$
 \Phi_{\rm NFW}(r_{\rm scr}) = \Phi_{\rm crit} \equiv \frac{1}{2}\left(\frac{M}{M_{\rm Pl}}\right)^2.
 $$
 
-If $\Phi_{\rm crit} \ge \Phi_s$, then $\Phi_{\rm NFW}(r) < \Phi_{\rm crit}$ everywhere and the halo is completely unscreened ($r_{\rm scr} = 0$, $Q_{\rm NFW} = 1$). Otherwise, the unscreened outer mass fraction within $R_{200}$ is
+If $\Phi_{\rm crit} \ge \Phi_s$, then $\Phi_{\rm NFW}(r) \le \Phi_{\rm crit}$ everywhere and the proxy labels the halo unscreened ($r_{\rm scr} = 0$, $Q_{\rm NFW} = 1$). Otherwise, the unscreened outer mass fraction within $R_{200}$ is
 
 $$
 Q_{\rm NFW} = 1 - \frac{M(<\min(r_{\rm scr}, R_{200}))}{M_{200}} = \max\!\left(0,\; 1 - \frac{f_{\rm NFW}(\min(r_{\rm scr}/r_s, c))}{f_{\rm NFW}(c)}\right).
@@ -57,40 +57,75 @@ yields the following contrast against the uniform-sphere thin-shell estimate $Q_
 | Ultra-Faint Dwarf | $1.0\times 10^{-5}$ | $5.00\times 10^{-11}$ | $20.67$ | $4.54$ | $0.0000$ | $0.4762$ | Core screened past $R_{200}$ |
 | Ultra-Faint Dwarf | $\ge 5.0\times 10^{-5}$ | $\ge 1.25\times 10^{-9}$ | $0.00$ | $0.000$ | $1.0000$ | $1.0000$ | Unscreened |
 
-Key physical differences from the uniform-sphere idealization:
+Interpretation within these two prescriptions only
 
 1. **Cusp-induced partial screening in classical dwarfs:** At $M/M_{\rm Pl} = 10^{-4}$ and $1.4\times 10^{-4}$, a uniform sphere predicts $\Phi_{\rm vir} < \Phi_{\rm crit}$ ($Q_{\rm uni,TS} = 1$), whereas the NFW $1/r$ cusp deepens the central potential to $\Phi_s \approx 8.2\,\Phi_{\rm vir}$, screening the inner $55\%$ ($15\%$) of $R_{200}$ and leaving an unscreened outer envelope with $Q_{\rm NFW} = 0.28$ ($0.74$).
-2. **Persistence of unscreened ultra-faint dwarfs:** For $M/M_{\rm Pl} \ge 5\times 10^{-5}$, even the NFW cusp of a $10^7\,M_\odot$ UFD has $\Phi_s = 1.00\times 10^{-9} < \Phi_{\rm crit}$, so UFDs remain completely unscreened unless $M \lesssim 10^{-5} M_{\rm Pl}$.
-3. **Milky Way envelope:** Because $\Phi_{\rm NFW}(R_{200}) = 4.55\times 10^{-7} > \Phi_{\rm crit}$ across the entire $M/M_{\rm Pl} \le 3\times 10^{-4}$ range, the Milky Way is screened throughout $r \le R_{200}$.
+2. **Persistence of unscreened ultra-faint dwarfs:** For $M/M_{\rm Pl} \ge 5\times 10^{-5}$, even the NFW cusp of a $10^7\,M_\odot$ UFD has $\Phi_s = 1.00\times 10^{-9} < \Phi_{\rm crit}$, so the proxy gives unit charge for these inputs.
+3. **Milky Way envelope:** Because $\Phi_{\rm NFW}(R_{200}) = 4.55\times 10^{-7} > \Phi_{\rm crit}$ across the entire $M/M_{\rm Pl} \le 3\times 10^{-4}$ range, the proxy assigns zero charge throughout $r \le R_{200}$.
 
-## 3. Nonlinear Halo-Model Suppression of $G_{\rm eff}(k)$ and $P(k)$
+## 3. Nonlinear boundary-value solution for the isolated halo
 
-In linear perturbation theory ([topic7-linear-perturbations.md](topic7-linear-perturbations.md)), the quasi-static effective Newton constant is
+**[DERIVATION] [BENCHMARK]** [nfw_profile.py](../models/screening/nfw_profile.py) solves for the force directly. Specify an NFW excess in conserved auxiliary density inside $R=R_{200}$ and zero excess outside. The homogeneous exterior is at its static positive minimum. The untruncated Newtonian depth above is a different boundary assumption. The proxy $Q_{\rm NFW}$ counts mass, whereas $F_\chi/F_N$ is the local acceleration ratio for an unscreened test particle.
 
-$$
-\frac{G_{\rm eff,lin}(k, a)}{G_N} = 1 + 2\beta_b^2(a)\,\frac{k^2}{k^2 + a^2 m_b^2(a)}.
-$$
-
-For $M/M_{\rm Pl} = 10^{-4}$ ($\beta_v = 1$, $a_{\ast} = 0.25$), the present-day comoving Compton scale is $a m_b(z=0) = 24.53\,\mathrm{Mpc}^{-1}$, where linear theory predicts $G_{\rm eff,lin}/G_N = 1.984$ and a $2.37\times$ enhancement in $f\sigma_8$ (with dynamical background roll; $2.55\times$ in the instantaneous quasi-static minimum).
-
-In the nonlinear regime, virialized halos suppress the scalar fifth force via
+Write $x=r/R$, $t=\ln x$, $u=\chi/v$, $m=M/M_{\rm Pl}$, $b=(\beta_v m)^2$, $A=e^{bu^2/2}$ and $f(u)=u(u^2-1+a_{\ast}^3 A)$. Normalize the NFW shape to the enclosed excess mass and let $\Phi_{\rm vir}=GM_{200}/(Rc_{\rm light}^2)$. The spherical equation of [the uniform calculation](ghrt-aspects-4-5-6-derivations.md) becomes
 
 $$
-\frac{G_{\rm eff,NL}(k, a)}{G_N} = 1 + 2\beta_b^2(a)\,Q_{\rm eff,halo}^2(k)\,\frac{k^2}{k^2 + a^2 m_b^2(a)}.
+u_{tt}+u_t=k_R^2 x^2[f(u)-f(u_b)]
++\mathbf{1}_{x<1}\frac{J x}{(1+c x)^2}uA,\qquad
+J=\frac{2\Phi_{\rm vir} c^2}{m^2 f_{\rm NFW}(c)},\quad
+k_R^2=\left(\frac{R H_{\rm ref}}{c_{\rm light}}\right)^2\frac{3\Omega_m}{a_{\ast}^3 m^2}.
 $$
 
-We compare two prescriptions in `nonlinear_halo_growth_factor()` ([nfw_and_halos.py](../models/screening/nfw_and_halos.py)):
+Here $c$ is concentration. Integrating the excess coefficient over $0<x<1$ in the radial flux equation gives $2\Phi_{\rm vir}/m^2$, just as for a uniform sphere of equal mass. A cusp has $u_x(0^+)=J u(0) A(u(0))/2$ by matching $1/x$ terms. The solver imposes its leading small-$x$ expansion at $10^{-8}$, matches $u,u_t$ at $x=1$ and sets $u_t=-(1+m_b R x)(u-u_b)$ at $x_{\max}=\max(2.5,1+18/(m_b R))$, with $m_b R=k_R\sqrt{f'(u_b)}$.
 
-1. **Single-scale virialized halo ($Q_{\rm 1sc}$):** Associating wavenumber $k$ with $M_h(k) = \frac{4\pi}{3}\bar\rho_m (\pi/k)^3$ and $Q_{\rm 1sc}(k) = \min(1, \Phi_{\rm crit}/\Phi_{\rm vir}(M_h))$ transitions at $k_{\rm unscreen} \approx 11.62\,\mathrm{Mpc}^{-1}$ for $M = 10^{-4} M_{\rm Pl}$. Scales $k \le 5\,\mathrm{Mpc}^{-1}$ are strongly screened ($G_{\rm eff,1sc}/G_N \le 1.003$), while isolated $3.5\times 10^8\,M_\odot$ halos at $k = 24.53\,\mathrm{Mpc}^{-1}$ would still have $\Phi_{\rm vir} = 1.12\times 10^{-9} < \Phi_{\rm crit}$.
-2. **NFW halo-model mass-weighted charge ($Q_{\rm HM}$):** Weighting $Q_{\rm NFW}(M_h)$ by the halo mass function and $|u_{\rm NFW}(k|M_h)|^2$ across $M_h \in [10^7, 10^{15}]\,M_\odot$ accounts for the fact that nonlinear $P(k)$ at $k \sim 24.5\,\mathrm{Mpc}^{-1}$ is dominated by the inner NFW structure of massive halos ($10^{11}\text{--}10^{14}\,M_\odot$). At $k = 24.53\,\mathrm{Mpc}^{-1}$, this yields $Q_{\rm HM} = 1.5\times 10^{-3}$, suppressing $G_{\rm eff,NL}/G_N$ from $1.984$ down to $1.0000$ and $f\sigma_8/(f\sigma_8)_{\Lambda\mathrm{CDM}}$ from $2.55$ ($2.37$ dynamical) down to $1.0000$.
+For $x\ge1$ the force ratio is $b x u u_t/\Phi_{\rm vir}$. With the same cosmological parameters as above, $m=10^{-4}$ and $\beta_v=1$, the numerical solutions give
 
-| $k\,[\mathrm{Mpc}^{-1}]$ | $M_h(k)\,[M_\odot]$ | $Q_{\rm 1sc}$ | $Q_{\rm HM}$ | $G_{\rm eff,lin}/G_N$ | $G_{\rm eff,1sc}/G_N$ | $G_{\rm eff,HM}/G_N$ | $(f\sigma_8)_{\rm lin}$ | $(f\sigma_8)_{\rm 1sc}$ | $(f\sigma_8)_{\rm HM}$ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| $0.10$ | $5.16\times 10^{15}$ | $0.0001$ | $0.0000$ | $1.0000$ | $1.0000$ | $1.0000$ | $1.0002$ | $1.0000$ | $1.0000$ |
-| $1.00$ | $5.16\times 10^{12}$ | $0.0074$ | $0.0000$ | $1.0033$ | $1.0000$ | $1.0000$ | $1.0162$ | $1.0000$ | $1.0000$ |
-| $5.00$ | $4.13\times 10^{10}$ | $0.1851$ | $0.0001$ | $1.0785$ | $1.0027$ | $1.0000$ | $1.2762$ | $1.0090$ | $1.0000$ |
-| $10.00$ | $5.16\times 10^9$ | $0.7404$ | $0.0002$ | $1.2805$ | $1.1538$ | $1.0000$ | $1.7073$ | $1.3663$ | $1.0000$ |
-| $24.53$ | $3.49\times 10^8$ | $1.0000$ | $0.0015$ | $1.9844$ | $1.9844$ | $1.0000$ | $2.5451$ | $2.5451$ | $1.0000$ |
-| $50.00$ | $4.13\times 10^7$ | $1.0000$ | $0.0073$ | $2.5868$ | $2.5868$ | $1.0001$ | $2.9983$ | $2.9983$ | $1.0001$ |
+| Halo | $m_b R$ | $u(10^{-8})$ | $u(1)$ | $F_\chi/F_N$ at $R$ | At $2R$ |
+|---|---:|---:|---:|---:|---:|
+| Milky Way | 5.397 | below absolute tolerance | 0.53931 | 0.04534 | 0.001040 |
+| Classical dwarf | 0.519 | 0.09024 | 0.84054 | 0.84080 | 0.77452 |
+| Ultra-faint dwarf | 0.112 | 0.82570 | 0.97463 | 1.80790 | 1.79739 |
 
-Thus, nonlinear halo screening resolves the apparent linear $2.37\times$ $f\sigma_8$ peak at $k \approx 24.5\,\mathrm{Mpc}^{-1}$ in $P(k)$, while leaving isolated ultra-faint dwarf galaxies ($M_{200} \sim 10^7\,M_\odot$) unscreened for $M \gtrsim 5\times 10^{-5} M_{\rm Pl}$ as the primary small-scale astrophysical discriminator.
+Increasing the initial mesh from 401 to 801 nodes, changing the inner radius to $10^{-9}$, extending the tail to 24 lengths and tightening tolerance from $10^{-7}$ to $10^{-9}$ changes the $2R$ ratios by less than $10^{-7}$ absolute. The [test](../tests/test_scientific_bounces.py) also integrates the interior source and compares the surface flux $x^2u_x$ independently. These results neglect host environments, disks, self-screening of tracers and time dependence. No galaxy has been fitted.
+
+## 4. Per-mode growth and smoothing
+
+The quasistatic response in [topic 7](topic7-linear-perturbations.md) is
+
+$$
+G_{\rm eff}/G_N=1+2\beta_b^2 Q^2 k^2/(k^2+a^2m_b^2).
+$$
+
+For $Q=1$ it increases monotonically with $k$ at fixed mass. The Compton wavenumber marks **half the asymptotic enhancement**. In the [halo diagnostic](../models/screening/nfw_and_halos.py) a single-scale prescription uses $M_h=(4\pi/3)\bar\rho_m(\pi/k)^3$ and $Q=\min(1,\Phi_{\rm crit}/\Phi_{\rm vir})$. The alternative uses a weighted mean of the shell proxies in section 1. It holds the resulting charge fixed across the growth history. The integration uses 160 equal log-mass bins from $10^7$ to $10^{15} M_\odot$ with relative weights
+
+$$
+w(M,k)=\nu e^{-\nu^2/2}(M/M_0)|u_{\rm NFW}(k|M)|^2,\quad
+\nu=(M/M_0)^{0.22},\quad M_0=3\times10^{12} M_\odot .
+$$
+
+Here $u_{\rm NFW}$ is the mass-normalized spherical Fourier transform truncated at $R_{200}$. The assumed concentration is $10(M/10^{12}M_\odot)^{-0.1}$ clipped to $[3.5,25]$. The former additive weight floor has been removed. This is a sensitivity test. It does not derive $Q(k,a)$ from the nonlinear field solutions in section 3.
+
+| $k$ in inverse Mpc | $Q_{\rm single}$ | $Q_{\rm weighted}$ | Linear $G_{\rm eff}/G_N$ | Linear $fD$ ratio | Single $fD$ ratio | Weighted $fD$ ratio |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0.0074 | 1.44e−6 | 1.0033 | 1.0162 | 1.0000 | 1.0000 |
+| 5 | 0.1851 | 5.31e−6 | 1.0785 | 1.2762 | 1.0090 | 1.0000 |
+| 10 | 0.7404 | 1.75e−5 | 1.2805 | 1.7073 | 1.3663 | 1.0000 |
+| 24.5324 | 1.0000 | 1.12e−4 | 1.9844 | 2.5451 | 2.5451 | 1.0000 |
+| 50 | 1.0000 | 5.86e−4 | 2.5868 | 2.9983 | 2.9983 | 1.0000 |
+
+Ratios compare $f(k)D(k)$ to the same mode in the reference cosmology, with the same initial normalization. These numbers depend strongly on the prescription. They cannot establish agreement with a measured nonlinear $P(k)$ or $f\sigma_8$. Legacy `fs8_ratio` fields expose this per-mode diagnostic.
+
+For scale-dependent growth at a **common Jordan epoch**, use $f=\partial\ln D/\partial\ln a_J$, initial dimensionless power $\mathcal P_i=k^3P_i/(2\pi^2)$ and $W_R=3(\sin z-z\cos z)/z^3$, $z=kR$. Then
+
+$$
+\sigma_R^2=\int d\ln k\,\mathcal P_i D^2 W_R^2,\quad
+\frac{d\sigma_R}{d\ln a_J}=\frac{1}{\sigma_R}\int d\ln k\,\mathcal P_i D^2 f W_R^2 .
+$$
+
+[smoothed_growth](../models/perturbations/linear_growth.py) implements both integrals on a supplied grid. For scale-independent $f$ the second reduces to $f\sigma_R$. At $R=8h^{-1}$ Mpc a physical result requires a normalized input spectrum, converged integration tails and validated transfer functions. Interpreting a redshift-space survey requires its window and bias model as well.
+
+```bash
+python3 -B models/screening/nfw_and_halos.py
+python3 -B -m models.screening.nfw_profile
+python3 -B -m unittest discover -s tests -p test_scientific_bounces.py -v
+```

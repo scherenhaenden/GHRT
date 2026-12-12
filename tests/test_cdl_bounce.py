@@ -72,6 +72,12 @@ class TestCDLBounce(unittest.TestCase):
         self.assertLess(neg.lambda_minus, 0.0)
         self.assertTrue(neg.has_negative_mode)
 
+    def test_harmonic_cutoff_excludes_zero_and_handles_large_hierarchies(self):
+        for n in (1, 2, 20, 10**6):
+            hm = hawking_moss_diagnostic(1.0, 3.0, 1.0, -float(n * (n + 3)), 0.0, 0.0)
+            self.assertEqual(hm.negative_branch_counts, (0, n))
+            self.assertEqual(hm.negative_mode_multiplicity, n * (n + 1)**2 * (n + 2) // 12)
+
     def test_hawking_moss_and_negative_mode_count(self) -> None:
         # S^4 spherical harmonic degeneracies: l=0 -> 1, l=1 -> 5, l=2 -> 14
         self.assertEqual(s4_harmonic_degeneracy(0), 1)

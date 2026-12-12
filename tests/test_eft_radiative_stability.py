@@ -13,6 +13,7 @@ from models.eft.radiative_stability import (
     MPL_REDUCED_EV,
     STATUS_EFT_BROKEN,
     STATUS_EXCLUDED_CASSINI,
+    STATUS_OPEN,
     STATUS_PASS_NATURAL,
     STATUS_VALID_EFT_TUNED,
     T_RH_MIN_EV,
@@ -64,8 +65,8 @@ class HiggsDilatonTests(unittest.TestCase):
         self.assertTrue(audit.passes_cassini)
         self.assertLessEqual(audit.beta_dil, HIGGS_DILATON_BETA_PASS_MAX)
         self.assertLessEqual(audit.abs_gamma_ppn_minus_1, CASSINI_GAMMA_BOUND)
-        self.assertEqual(audit.status, STATUS_PASS_NATURAL)
-        self.assertEqual(audit.delta_ft, 0.0)
+        self.assertEqual(audit.status, STATUS_OPEN)
+        self.assertIsNone(audit.delta_ft)
 
     def test_cassini_excluded_above_threshold(self):
         for xi in (5.76e-6, 1.0e-4, 1.0):
@@ -89,7 +90,7 @@ class PngbDisformalTests(unittest.TestCase):
         self.assertAlmostEqual(audit.lorentzian_delta, 1.0, places=12)
         self.assertAlmostEqual(audit.m_chi_ev, (2.24e-3 ** 2) / MPL_REDUCED_EV)
         self.assertEqual(audit.status, STATUS_PASS_NATURAL)
-        self.assertEqual(audit.delta_ft, 1.0)
+        self.assertIsNone(audit.delta_ft)
 
     def test_lorentzian_violation_breaks_eft(self):
         audit = pngb_disformal_audit(
@@ -101,7 +102,7 @@ class PngbDisformalTests(unittest.TestCase):
         self.assertFalse(audit.lorentzian_ok)
         self.assertEqual(audit.status, STATUS_EFT_BROKEN)
 
-    def test_collider_bbn_bound(self):
+    def test_illustrative_disformal_scale_cut(self):
         audit = pngb_disformal_audit(
             f_a_ev=MPL_REDUCED_EV,
             m_dis_ev=50.0 * GEV_TO_EV,  # below 100 GeV
@@ -113,7 +114,7 @@ class PngbDisformalTests(unittest.TestCase):
 
 
 class ClockSwitchCrossLoopTests(unittest.TestCase):
-    def test_ultralight_chi_tuned_against_trh_bound(self):
+    def test_ultralight_chi_tuned_with_mass_ceiling_below_reference(self):
         audit = clock_switch_cross_loop_audit(
             m_chi_ev=1.0e-33,
             m_phi_ev=1.0e7,  # 10 MeV
@@ -127,7 +128,12 @@ class ClockSwitchCrossLoopTests(unittest.TestCase):
         self.assertFalse(audit.passes_trh_bound)
         self.assertEqual(audit.status, STATUS_VALID_EFT_TUNED)
 
-    def test_heavy_chi_passes_trh_bound_naturally(self):
+    def test_small_mass_ceiling_does_not_make_a_lighter_switch_tuned(self):
+        audit = clock_switch_cross_loop_audit(1e-33, 1e-6, 1e-3 * MPL_REDUCED_EV, 1)
+        self.assertFalse(audit.passes_trh_bound)
+        self.assertEqual(audit.status, STATUS_PASS_NATURAL)
+
+    def test_heavy_chi_mass_ceiling_above_reference(self):
         audit = clock_switch_cross_loop_audit(
             m_chi_ev=1.0e-5,
             m_phi_ev=1.0e7,  # 10 MeV
@@ -157,7 +163,7 @@ class UnifiedGateG3AndCliTests(unittest.TestCase):
 
     def test_evaluate_g3_status_dispatch(self):
         g3 = evaluate_g3_status(architecture="higgs_dilaton", xi=5.75e-6)
-        self.assertEqual(g3.status, STATUS_PASS_NATURAL)
+        self.assertEqual(g3.status, STATUS_OPEN)
         self.assertEqual(g3.architecture, "higgs_dilaton")
 
     def test_cli_smoke(self):

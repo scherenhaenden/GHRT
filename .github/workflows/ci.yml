@@ -2,9 +2,9 @@ name: GHRT CI
 
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [master, main, "feat/**", "feature/**"]
   pull_request:
-    branches: [main]
+    branches: [master, main]
 
 jobs:
   stdlib-tests:
@@ -60,5 +60,10 @@ jobs:
           python3 -m pip install --upgrade pip
           pip install -r research/expansion-screening-2026-12-12/requirements.txt
 
-      - name: Run expansion-screening package tests
-        run: python3 -B -m unittest tests/test_expansion_screening_package.py -v
+      - name: Run scientific tests and independent CLI benchmarks
+        run: |
+          python3 -B -m unittest discover -s tests -p test_expansion_screening_package.py -v
+          python3 -B -m unittest discover -s tests -p test_scientific_bounces.py -v
+          python3 -B -m models.compact_cdl
+          python3 -B -m models.eft.singlet_bounce
+          python3 -B -m models.screening.nfw_profile

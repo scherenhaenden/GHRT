@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Unified Action (U-GHRT): Sector A (Scale-Invariant Higgs-Dilaton Clock) +
-Sector B (EFT-Valid Thick-Wall Sextic Switch + Heavy Singlet + Optional Disformal Term).
+"""Candidate U-GHRT diagnostics: conformal clock, sextic switch and disformal matter.
 
 Conventions:
   - Signature: (-, +, +, +)
@@ -15,17 +14,18 @@ from dataclasses import dataclass
 import math
 from typing import Tuple
 
+if __package__:
+    from .eft.radiative_stability import sm_1loop_symmetron_audit, sm_supertrace_m4_gev4
+else:
+    from pathlib import Path
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from models.eft.radiative_stability import sm_1loop_symmetron_audit, sm_supertrace_m4_gev4
+
 
 # Physical constants in GeV / meV
 M_PL_GEV: float = 2.435e18
 E_STAR_MEV: float = 2.2404
-# Standard Model pole masses in GeV (top, W, Z, Higgs)
-SM_MASSES_GEV = {
-    "top": 172.7,
-    "W": 80.4,
-    "Z": 91.2,
-    "H": 125.1,
-}
 # Cassini PPN bound on |gamma_PPN - 1| and corresponding xi_max
 CASSINI_GAMMA_BOUND: float = 2.3e-5
 XI_CASSINI_MAX: float = 5.75e-6
@@ -37,7 +37,6 @@ VPT_F_OVER_E_BENCHMARK: float = 1.469
 # Pure Z2 symmetron cosmological reference parameters
 SYMMETRON_BARE_L: float = 0.685
 SYMMETRON_Q0_NO_L: float = 0.50
-SYMMETRON_MU_GEV: float = 1.0e-37  # ~ 1e-28 eV
 
 
 @dataclass(frozen=True)
@@ -48,9 +47,14 @@ class KineticStabilityResult:
     no_ghost: bool
     delta: float
     lorentzian: bool
-    c_s_squared: float
+    matter_cone_squared: float
     m_star: float
     beta_dil: float
+
+    @property
+    def c_s_squared(self) -> float:
+        """Legacy name for the matter cone only. See disformal_flrw for clock stability."""
+        return self.matter_cone_squared
 
 
 @dataclass(frozen=True)
@@ -121,7 +125,7 @@ def kinetic_matrix_eigenvalues(
     c_conf: float = 1.0,
 ) -> KineticStabilityResult:
     """Compute Einstein-frame field-space kinetic matrix K^E_{AB} eigenvalues and
-    disformal Lorentzian determinant Delta = 1 - 2 D X / C and c_s^2.
+    disformal Lorentzian determinant Delta = 1 - 2 D X / C on a homogeneous background.
 
     For F(chi) = xi * chi^2 and G_{AB} = delta_{AB}, the conformal transformation
     g_{mu nu} = (F / M_Pl^2) * tilde_g_{mu nu} yields:
@@ -133,9 +137,11 @@ def kinetic_matrix_eigenvalues(
     For the disformal matter metric tilde_g_{mu nu} = C g_{mu nu} + D d_mu sigma d_nu sigma
     with X = -(1/2) g^{mu nu} d_mu sigma d_nu sigma:
         Delta = 1 - 2 D X / C
-        c_s^2 = Delta / (1 + 2 D X / C)
+        matter cone squared = Delta. No clock speed follows from the metric alone.
     Lorentzian signature continuously connected to C g_{mu nu} requires Delta > 0.
     """
+    if x_kin < 0 or not all(map(math.isfinite, (xi, chi_val, m_pl, d_disformal, x_kin, c_conf))):
+        raise ValueError("Require finite parameters and homogeneous X >= 0")
     if xi <= 0.0:
         raise ValueError("xi must be > 0 for positive Einstein-frame kinetic eigenvalues.")
     if chi_val == 0.0:
@@ -153,23 +159,66 @@ def kinetic_matrix_eigenvalues(
     u_dis = (2.0 * d_disformal * x_kin) / c_conf
     delta = 1.0 - u_dis
     lorentzian = delta > 0.0
-    # Regularize denominator only if 1 + u_dis == 0; physically u_dis >= 0 for D >= 0, X >= 0
-    denom = 1.0 + u_dis
-    c_s_squared = (delta / denom) if denom != 0.0 else math.copysign(math.inf, delta)
-
     m_star = dilaton_scale_m_star(xi, m_pl)
     beta_dil = m_pl / m_star  # sqrt(xi / (1 + 6*xi))
-    no_ghost = (lambda_chi > 0.0) and (lambda_phi > 0.0) and lorentzian and (c_s_squared > 0.0)
+    no_ghost = (lambda_chi > 0.0) and (lambda_phi > 0.0) and lorentzian
 
     return KineticStabilityResult(
         eigenvalues=eigenvalues,
         no_ghost=no_ghost,
         delta=delta,
         lorentzian=lorentzian,
-        c_s_squared=c_s_squared,
+        matter_cone_squared=delta,
         m_star=m_star,
         beta_dil=beta_dil,
     )
+
+
+@dataclass(frozen=True)
+class DisformalResult:
+    """Einstein-frame homogeneous transfer and canonical matter principal parts."""
+
+    delta: float
+    source: float
+    sigma_ddot: float
+    rho_dot: float
+    residual: float
+    clock_kinetic: float
+    clock_gradient: float
+    clock_speed_squared: float
+
+
+def disformal_flrw(*, alpha: float, c: float, d: float, velocity: float,
+                    rho: float, pressure: float, hubble: float, slope: float) -> DisformalResult:
+    """Constant D=d, C=c, alpha=C'/(2C). rho and pressure are Einstein-frame values.
+
+    The exchange law assumes a conserved Jordan fluid. The principal coefficients
+    describe a canonical clock and one disformally coupled canonical matter scalar.
+    """
+    if not all(map(math.isfinite, (alpha, c, d, velocity, rho, pressure, hubble, slope))):
+        raise ValueError("Require finite local FLRW data")
+    if c <= 0 or rho < 0:
+        raise ValueError("Require C > 0 and nonnegative density")
+    ratio = d / c
+    delta = 1 - ratio * velocity**2
+    if delta <= 0 or delta + ratio * rho <= 0:
+        raise ValueError("Degenerate matter metric or nonpositive clock kinetic term")
+    kinetic = 1 + ratio * rho / delta
+    gradient = 1 - ratio * pressure / delta
+    source = (alpha * (3 * pressure - rho) + ratio * (
+        3 * hubble * velocity * (rho + pressure) + rho * (slope + 2 * alpha * velocity**2)
+    )) / (delta + ratio * rho)
+    acceleration = source - 3 * hubble * velocity - slope
+
+    # Differentiate rho=C^2 rho_J/sqrt(Delta) using Jordan continuity.
+    # This route is independent of substituting -Q * velocity for the transfer.
+    delta_dot = -2 * ratio * velocity * (acceleration - alpha * velocity**2)
+    rho_dot = (4 * alpha * velocity - 0.5 * delta_dot / delta) * rho - (
+        3 * (hubble + alpha * velocity) * (rho + pressure / delta)
+    )
+    residual = rho_dot + 3 * hubble * (rho + pressure) + velocity * source
+    return DisformalResult(delta, source, acceleration, rho_dot, residual, kinetic,
+                            gradient, gradient / kinetic)
 
 
 def eom_phi_ddot(
@@ -203,7 +252,7 @@ def bianchi_exchange_residual(
     div_t_sm = -alpha * t_sm * phi_dot
     total_residual = div_t_scal + div_t_sm
     inner_scale = max(abs(phi_ddot), abs(3.0 * hubble * phi_dot), abs(v_phi), abs(alpha * t_sm))
-    scale = max(1.0, abs(div_t_scal), abs(div_t_sm), abs(phi_dot) * inner_scale)
+    scale = max(abs(div_t_scal), abs(div_t_sm), abs(phi_dot) * inner_scale)
     conserved = abs(total_residual) <= tol * scale
     return BianchiResidualResult(
         div_t_scal=div_t_scal,
@@ -213,31 +262,49 @@ def bianchi_exchange_residual(
     )
 
 
-def sm_supertrace_m4_gev4() -> float:
-    """SM 1-loop supertrace STr(m_SM^4) = -12 m_t^4 + 6 m_W^4 + 3 m_Z^4 + m_h^4 [GeV^4]."""
-    mt = SM_MASSES_GEV["top"]
-    mw = SM_MASSES_GEV["W"]
-    mz = SM_MASSES_GEV["Z"]
-    mh = SM_MASSES_GEV["H"]
-    return -12.0 * (mt ** 4) + 6.0 * (mw ** 4) + 3.0 * (mz ** 4) + (mh ** 4)
+@dataclass(frozen=True)
+class PortalResponse:
+    """Higgs-generated fermion mass response on the broken Jordan branch."""
+
+    vev: float
+    dlog_mass: float
+    coupling_for_cancellation: float
+    max_untuned_coupling: float
+
+
+def portal_response(*, chi: float, scale: float, portal: float, scalar_mass: float,
+                    vev0: float = 246.0, higgs_mass: float = 125.1) -> PortalResponse:
+    """Mass derivative in inverse GeV with chi, scale and masses in GeV.
+
+    A = exp(chi^2/(2 scale^2)). The last two couplings refer to the leading
+    response at chi = 0 and to the direct tree-level shift at that point.
+    """
+    if not all(map(math.isfinite, (chi, scale, portal, scalar_mass, vev0, higgs_mass))):
+        raise ValueError("Require finite portal parameters")
+    if min(scale, scalar_mass, vev0, higgs_mass) <= 0:
+        raise ValueError("Require positive scales and masses")
+    mu2 = 0.5 * higgs_mass**2
+    broken = mu2 - 0.5 * portal * chi**2
+    if broken <= 0:
+        raise ValueError("Outside the broken branch")
+    return PortalResponse(vev0 * math.sqrt(broken / mu2),
+                          chi * (1 / scale**2 - portal / (2 * broken)),
+                          2 * mu2 / scale**2, 2 * (scalar_mass / vev0)**2)
 
 
 def compare_symmetron_vs_unified(m_over_mpl: float = 1e-4) -> SymmetronVsUnifiedResult:
     """Contrast pure Z2 symmetron vs U-GHRT:
-    - Pure Z2 symmetron requires bare L = 0.685 (q0 = +0.50 at L = 0) and suffers
+    - The reference Z2 model adopts L=0.685. The dust-only q0=0.5 is a comparison.
+      Use the shared transition-epoch calibration to compute the
       SM 1-loop trace-anomaly radiative shift Delta_FT ~ 10^52 (VALID_EFT_TUNED).
-    - U-GHRT protects the clock sector via scale/shift symmetry (xi <= 5.75e-6)
-      and places the VPT switch in the thick-wall EFT_VALID window (a_eff = 0.020,
-      F / E_F = 1.469, PASS_NATURAL).
+    - The reference U-GHRT point passes a static sextic hierarchy test.
+      PPN and a field-dependent subtraction scale cannot establish naturalness.
     """
     if m_over_mpl <= 0.0:
         raise ValueError("m_over_mpl must be > 0.")
 
-    m_sym_gev = m_over_mpl * M_PL_GEV
-    str_m4 = abs(sm_supertrace_m4_gev4())
-    delta_m2_anom_gev2 = str_m4 / (32.0 * (math.pi ** 2) * (m_sym_gev ** 2))
-    delta_m_anom_ev = math.sqrt(delta_m2_anom_gev2) * 1e9
-    delta_ft = delta_m2_anom_gev2 / (SYMMETRON_MU_GEV ** 2)
+    audit = sm_1loop_symmetron_audit(m_over_mpl)
+    delta_m_anom_ev = math.sqrt(audit.delta_m_chi2_anom_ev2)
 
     xi = XI_CASSINI_MAX
     m_star_over_mpl = math.sqrt(6.0 + 1.0 / xi)
@@ -255,8 +322,8 @@ def compare_symmetron_vs_unified(m_over_mpl: float = 1e-4) -> SymmetronVsUnified
         symmetron_bare_l=SYMMETRON_BARE_L,
         symmetron_q0_at_l0=SYMMETRON_Q0_NO_L,
         symmetron_delta_m_anom_ev=delta_m_anom_ev,
-        symmetron_delta_ft=delta_ft,
-        symmetron_status="VALID_EFT_TUNED",
+        symmetron_delta_ft=audit.delta_ft,
+        symmetron_status=audit.status,
         unified_xi_max=xi,
         unified_m_star_over_mpl=m_star_over_mpl,
         unified_beta_dil=beta_dil,
@@ -264,7 +331,7 @@ def compare_symmetron_vs_unified(m_over_mpl: float = 1e-4) -> SymmetronVsUnified
         unified_f_over_ef=f_over_ef,
         unified_lambda4=lambda4,
         unified_m_true_over_lambda6=m_true_over_lambda6,
-        unified_status="PASS_NATURAL + EFT_VALID",
+        unified_status="NATURALNESS_OPEN + STATIC_EFT_VALID",
     )
 
 
@@ -301,12 +368,21 @@ def main() -> int:
     comp = compare_symmetron_vs_unified(m_over_mpl=args.m_over_mpl)
 
     print("=== U-GHRT Unified Action Diagnostic ===")
-    print(f"Sector A (Dilaton): xi = {args.xi:.3e} (<= {XI_CASSINI_MAX:.2e}), M_* = {kin.m_star:.4e} GeV, beta_dil = {kin.beta_dil:.4e}")
-    print(f"Kinetic eigenvalues K^E: ({kin.eigenvalues[0]:.6e}, {kin.eigenvalues[1]:.6e}), no_ghost={kin.no_ghost}")
-    print(f"Disformal signature: Delta={kin.delta:.6f}, Lorentzian={kin.lorentzian}, c_s^2={kin.c_s_squared:.6f}")
-    print(f"Bianchi FLRW check: div_T_scal={bianchi.div_t_scal:.6e}, div_T_SM={bianchi.div_t_sm:.6e}, residual={bianchi.total_residual:.3e}, conserved={bianchi.conserved}")
+    print(f"Sector A (Dilaton): xi = {args.xi:.3e} (reference {XI_CASSINI_MAX:.2e}), M_* = {kin.m_star:.4e} GeV, beta_dil = {kin.beta_dil:.4e}")
+    print(f"Conformal kinetic sector only K^E: ({kin.eigenvalues[0]:.6e}, {kin.eigenvalues[1]:.6e}), no_ghost={kin.no_ghost}")
+    print(f"Disformal signature: Delta={kin.delta:.6f}, Lorentzian={kin.lorentzian}, matter_cone^2={kin.matter_cone_squared:.6f}")
+    print(f"Conformal Bianchi FLRW check (D=0): div_T_scal={bianchi.div_t_scal:.6e}, div_T_SM={bianchi.div_t_sm:.6e}, residual={bianchi.total_residual:.3e}, conserved={bianchi.conserved}")
+    example = disformal_flrw(alpha=0.1, c=1, d=1, velocity=0.5, rho=2, pressure=1,
+                              hubble=0.7, slope=0.25)
+    print(f"Disformal counterexample (fixed units): Delta={example.delta:.4g} "
+          f"clock_speed^2={example.clock_speed_squared:.6g} residual={example.residual:.3g}")
+    audit = sm_1loop_symmetron_audit(args.m_over_mpl)
+    portal = portal_response(chi=0, scale=audit.m_gev, portal=0, scalar_mass=audit.mu_ev * 1e-9)
+    print(f"Jordan Higgs portal near zero: cancellation={portal.coupling_for_cancellation:.5g} "
+          f"tree limit={portal.max_untuned_coupling:.5g} "
+          f"ratio={portal.max_untuned_coupling / portal.coupling_for_cancellation:.5g}")
     print("--- Symmetron vs U-GHRT ---")
-    print(f"Pure Z2 Symmetron (M/M_Pl={comp.m_over_mpl:.1e}): bare L={comp.symmetron_bare_l}, q0(L=0)=+{comp.symmetron_q0_at_l0:.2f}, dm_anom={comp.symmetron_delta_m_anom_ev:.3e} eV, Delta_FT={comp.symmetron_delta_ft:.3e} [{comp.symmetron_status}]")
+    print(f"Pure Z2 Symmetron (M/M_Pl={comp.m_over_mpl:.1e}): reference L={comp.symmetron_bare_l}, dust q0=+{comp.symmetron_q0_at_l0:.2f}, dm_anom={comp.symmetron_delta_m_anom_ev:.3e} eV, Delta_FT={comp.symmetron_delta_ft:.3e} [{comp.symmetron_status}]")
     print(f"U-GHRT: a_eff={comp.unified_a_eff:.3f}, F/E_F={comp.unified_f_over_ef:.3f}, lambda_4={comp.unified_lambda4:.3f}, m_true/Lambda_6={comp.unified_m_true_over_lambda6:.3f} [{comp.unified_status}]")
     return 0
 

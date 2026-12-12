@@ -1,25 +1,9 @@
 #!/usr/bin/env python3
-"""NFW halo screening, dwarf galaxy contrast, and nonlinear halo-model P(k) suppression (pure stdlib).
+"""NFW potential thresholds and illustrative per-mode growth responses.
 
-Extends the uniform-sphere symmetron diagnostics in ``models/screening/symmetron_sphere.py``
-to realistic Navarro-Frenk-White (NFW) dark-matter halos and nonlinear structure growth:
-
-1. **NFW Halo Potential & Screening Radius** (``nfw_screening_analysis``):
-   Computes the exact NFW density profile ``rho_NFW(r) = rho_s / [(r/r_s)(1 + r/r_s)^2]``
-   and enclosed gravitational potential ``Phi_NFW(r) = 4*pi*G*rho_s*r_s^2 * ln(1 + r/r_s)/(r/r_s)``,
-   solves the Khoury-Weltman / Hinterbichler symmetron screening radius condition
-   ``Phi_NFW(r_scr) = (1/2) * (M / M_Pl)^2``, and evaluates the unscreened outer mass
-   fraction ``Q_NFW = 1 - M(<min(r_scr, R_200)) / M_200`` for the Milky Way, a classical
-   dwarf, and an ultra-faint dwarf across ``M / M_Pl in [1e-5, 3e-4]``, contrasting
-   against the uniform-sphere idealization.
-
-2. **Nonlinear Halo-Model Suppression of G_eff(k) and f*sigma8** (``nonlinear_halo_growth_factor``):
-   Distinguishes the linear-theory scale-dependent coupling
-   ``G_eff,lin(k)/G_N = 1 + 2*beta_b^2 * k^2 / (k^2 + a^2 m_b^2)`` (which peaks around
-   ``k ~ a*m_b ~ 24.5 Mpc^-1`` with ``~2.37x`` ``f*sigma8`` enhancement for ``M = 1e-4 M_Pl``)
-   from halo-screened ``G_eff,NL(k)/G_N = 1 + 2*beta_b^2 * Q_eff,halo^2(k) * k^2/(k^2 + a^2 m_b^2)``,
-   evaluating both the single-scale virialized-halo screening ``M_h(k) = (4*pi/3) rho_m (pi/k)^3``
-   and the NFW halo-model mass-weighted screening across the halo mass function.
+The shell proxy uses an extended NFW potential, with the mass fraction counted
+inside R200. For a field solution with a truncated excess use models.screening.nfw_profile.
+No power spectrum, smoothing window or survey likelihood enters the halo proxy.
 """
 from __future__ import annotations
 
@@ -113,7 +97,7 @@ class NFWScreeningResult:
 
 @dataclass(frozen=True)
 class HaloGrowthPoint:
-    """Comparison of linear vs. halo-screened G_eff(k) and f*sigma8 at one wavenumber."""
+    """Comparison of linear vs. halo-screened G_eff(k) and f(k)D(k) at one wavenumber."""
 
     k_mpc_inv: float
     k_over_amb: float
@@ -124,6 +108,7 @@ class HaloGrowthPoint:
     geff_gn_lin: float
     geff_gn_nl_1scale: float
     geff_gn_nl_hm: float
+    # Legacy fs8 names hold per-mode fD ratios, without a power spectrum or window.
     fs8_ratio_lin: float
     fs8_ratio_nl_1scale: float
     fs8_ratio_nl_hm: float
@@ -400,23 +385,21 @@ def halo_mass_for_wavenumber(
 
 def _nfw_fourier_profile(k_mpc_inv: float, rs_mpc: float, c: float) -> float:
     """Normalized NFW Fourier transform u(k|M) = M^-1 int_0^R200 4*pi*r^2 rho(r) sin(kr)/(kr) dr."""
-    # Exact analytical NFW Fourier transform via sine/cosine integrals approximated cleanly
-    # or 24-point Gauss-Legendre / midpoint quadrature in x in [0, c], which is exact & fast.
-    if k_mpc_inv <= 0.0:
+    if k_mpc_inv == 0:
         return 1.0
+    if k_mpc_inv < 0 or rs_mpc <= 0 or c <= 0:
+        raise ValueError("Require k >= 0 and positive NFW scales")
     kr_s = k_mpc_inv * rs_mpc
-    if kr_s * c < 1.0e-3:
-        return 1.0
-    n_pts = 32
-    dx = c / n_pts
-    f_c = nfw_f(c)
-    total = 0.0
-    for i in range(n_pts):
-        x = (i + 0.5) * dx
-        arg = kr_s * x
-        sinc = 1.0 if arg < 1.0e-6 else math.sin(arg) / arg
-        total += (x / ((1.0 + x) ** 2)) * sinc
-    return (total * dx) / f_c
+    # Composite Simpson. Resolve both the central scale and the Fourier oscillations.
+    panels = 2 * math.ceil(max(32 * c, 5 * kr_s * c))
+    dx = c / panels
+
+    def term(i):
+        x = i * dx
+        return math.sin(kr_s * x) / (kr_s * (1 + x)**2)
+
+    total = term(panels) + math.fsum((4 if i % 2 else 2) * term(i) for i in range(1, panels))
+    return total * dx / (3 * nfw_f(c))
 
 
 def _halo_model_effective_charge(
@@ -428,15 +411,15 @@ def _halo_model_effective_charge(
 ) -> float:
     """Compute mass-weighted NFW halo-model effective charge Q_eff,HM(k) across M_h in [1e7, 1e15] M_sun.
 
-    Uses a Press-Schechter / Sheth-Tormen mass-fraction weighting
-    df/d(ln M) ~ nu * exp(-nu^2 / 2) with nu(M) = (M / M_*)^0.25 (M_* = 3e12 M_sun)
-    and Dutton-Maccio concentration c(M) = 10 * (M / 1e12)^(-0.1), weighted by
+    Uses a toy mass-fraction weighting
+    df/d(ln M) ~ nu * exp(-nu^2 / 2) with nu(M) = (M / M_*)^0.22 (M_* = 3e12 M_sun)
+    and assumed concentration c(M) = 10 * (M / 1e12)^(-0.1), weighted by
     |u_NFW(k | M)|^2 so that high-k nonlinear power reflects the inner NFW structure
     of virialized halos.
     """
     log10_m_min = 7.0
     log10_m_max = 15.0
-    n_mass = 40
+    n_mass = 160
     dlogm = (log10_m_max - log10_m_min) / n_mass
     m_star = 3.0e12
 
@@ -461,11 +444,13 @@ def _halo_model_effective_charge(
         nu = (m_h / m_star) ** 0.22
         df_dlnm = nu * math.exp(-0.5 * nu * nu)
         u_k = _nfw_fourier_profile(k_mpc_inv, rs_mpc=rs_kpc * 1.0e-3, c=c_h)
-        weight = df_dlnm * (m_h / m_star) * (u_k * u_k) + 1.0e-3 * df_dlnm
+        weight = df_dlnm * (m_h / m_star) * (u_k * u_k)
         num += weight * q_h
         den += weight
 
-    return num / den if den > 0.0 else 1.0
+    if den <= 0:
+        raise ValueError("Halo weights vanished")
+    return num / den
 
 
 def _solve_growth_ode(
@@ -558,7 +543,7 @@ def nonlinear_halo_growth_factor(
     omega_m: float = OMEGA_M_REF,
     h_ref_km_s_mpc: float = H_REF_KM_S_MPC,
 ) -> NonlinearHaloGrowthResult:
-    """Compare linear vs. nonlinear halo-screened G_eff(k) and f*sigma8 across k."""
+    """Compare linear vs. nonlinear halo-screened G_eff(k) and f(k)D(k) across k."""
     a_mb_z0, u_b_z0, beta_b_z0 = compton_scale_at_a(
         a_e=1.0,
         M_over_Mpl=M_over_Mpl,
@@ -589,7 +574,7 @@ def nonlinear_halo_growth_factor(
         omega_m=omega_m,
         h_ref_km_s_mpc=h_ref_km_s_mpc,
     )
-    fs8_lcdm = d_lcdm * f_lcdm
+    fd_lcdm = d_lcdm * f_lcdm
 
     points: list[HaloGrowthPoint] = []
     for k_val in k_values:
@@ -654,9 +639,9 @@ def nonlinear_halo_growth_factor(
                 geff_gn_lin=geff_lin,
                 geff_gn_nl_1scale=geff_nl_1scale,
                 geff_gn_nl_hm=geff_nl_hm,
-                fs8_ratio_lin=(d_lin * f_lin) / fs8_lcdm,
-                fs8_ratio_nl_1scale=(d_1s * f_1s) / fs8_lcdm,
-                fs8_ratio_nl_hm=(d_hm * f_hm) / fs8_lcdm,
+                fs8_ratio_lin=(d_lin * f_lin) / fd_lcdm,
+                fs8_ratio_nl_1scale=(d_1s * f_1s) / fd_lcdm,
+                fs8_ratio_nl_hm=(d_hm * f_hm) / fd_lcdm,
             )
         )
 
@@ -675,7 +660,7 @@ def nonlinear_halo_growth_factor(
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="GHRT NFW halo screening, dwarf galaxy contrast, and nonlinear P(k) suppression."
+        description="GHRT NFW halo screening, dwarf galaxy contrast, and a heuristic growth response."
     )
     parser.add_argument(
         "--mass",
@@ -705,7 +690,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"{r.q_uniform_thin_shell:9.4f} {bvp_str}  {r.regime}"
         )
 
-    print("\n=== 2. Linear vs. Nonlinear Halo-Screened G_eff(k) and f*sigma8 ===")
+    print("\n=== 2. Linear vs. Nonlinear Halo-Screened G_eff(k) and f(k)D(k) ===")
     growth = nonlinear_halo_growth_factor(M_over_Mpl=args.mass)
     print(
         f"M/M_Pl={growth.M_over_Mpl:.2e}, u_b(0)={growth.u_b_z0:.6f}, "
@@ -715,7 +700,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     g_header = (
         f"{'k[Mpc^-1]':>10} {'M_h[Msun]':>10} {'Q_1sc':>7} {'Q_HM':>7} "
         f"{'Geff_lin':>9} {'Geff_1sc':>9} {'Geff_HM':>9} "
-        f"{'fs8_lin':>8} {'fs8_1sc':>8} {'fs8_HM':>8}"
+        f"{'fD_lin':>8} {'fD_1sc':>8} {'fD_HM':>8}"
     )
     print(g_header)
     for p in growth.points:

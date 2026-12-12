@@ -1,97 +1,88 @@
-# 28 — Unified Action (U-GHRT), Kinetic/Gradient Stability & DE–VPT Bridge
+# 28 — Candidate action, disformal exchange and stability
 
-**Status:** `[DERIVATION]` `[BENCHMARK]` `[AUDIT]` — Formulates the candidate **Unified GHRT Action (U-GHRT)** joining the scale-invariant Higgs–dilaton dark-energy clock (Sector A) and the EFT-valid thick-wall sextic Vacuum Phase Transition switch with heavy-singlet UV completion and optional disformal coupling (Sector B), and verifies ghost freedom, Lorentzian signature, and exact Bianchi conservation in [models/unified_action.py](../models/unified_action.py).
+**[DERIVATION] [BENCHMARK]** The diagnostics in [unified_action.py](../models/unified_action.py) refer to specified sectors. A positive bare kinetic metric and a Lorentzian matter metric do not suffice to determine the characteristic speeds. Section 3 gives an explicit unstable example.
 
----
+## 1. Which action is being varied?
 
-## 1. Conventions and Candidate Unified Action (U-GHRT) `[DERIVATION]`
+In Einstein variables take $(-,+,+,+)$ and
 
-Following [foundations/01-single-action.md](foundations/01-single-action.md) and [23 — Comparative Tests for Candidate Unification Architectures](23-unification-architectures-comparison.md), we use $c = \hbar = 1$, metric signature $(-,+,+,+)$, reduced Planck mass $M_{\rm Pl} = (8\pi G)^{-1/2} \simeq 2.435 \times 10^{18}\,\mathrm{GeV}$, Einstein-frame metric $g_{\mu\nu}$, and Jordan-frame Standard Model (SM) matter metric $\widetilde{g}_{\mu\nu}$.
-
-In the Jordan frame, Sector A introduces a scale-invariant nonminimal coupling $F(\chi) = \xi \chi^2$ ($\xi > 0$, $\chi \neq 0$) with canonical Jordan kinetic term and no explicit mass parameters. Transforming to the Einstein frame via $g_{\mu\nu} = \frac{F(\chi)}{M_{\rm Pl}^2} \widetilde{g}_{\mu\nu}$ defines the canonical Einstein-frame dilaton $\sigma$ and conformal coupling factor $A(\sigma)$:
 $$
-A(\sigma) = \exp\!\left(\frac{\sigma}{M_{\ast}}\right), \qquad M_{\ast} = M_{\rm Pl}\sqrt{6 + \frac{1}{\xi}}, \qquad \beta_{\rm dil}(\xi) \equiv \frac{M_{\rm Pl}}{M_{\ast}} = \sqrt{\frac{\xi}{1 + 6\xi}}.
-$$
-
-The complete **U-GHRT Einstein-frame action** combines Sector A (the clock $\sigma$), Sector B (the thick-wall transition switch $\varphi$ + heavy singlet $S$ UV completion), and the universal SM functional:
-$$
-S_{\rm U-GHRT} = \int d^4x \sqrt{-g} \left[ \frac{M_{\rm Pl}^2}{2} R - \frac{1}{2}(\partial \sigma)^2 - \frac{1}{2}(\partial \varphi)^2 - U_{\rm DE}(\sigma) - V_{\rm PT}(\varphi, \sigma) \right] + S_{\rm SM}[\widetilde{g}_{\mu\nu}, \Psi_{\rm SM}],
-$$
-where the universal SM matter metric (with optional disformal term $D = M_{\rm dis}^{-4}$) is
-$$
-\widetilde{g}_{\mu\nu} = C(\sigma)\,g_{\mu\nu} + D\,\partial_\mu\sigma\partial_\nu\sigma, \qquad C(\sigma) = A^2(\sigma) > 0.
+S=\int\sqrt{-g}\,d^4x\left[
+\frac{M_{\rm Pl}^2}{2}R-\frac12(\partial\sigma)^2-\frac12(\partial\varphi)^2-
+V(\sigma,\varphi)\right]+S_m[\widetilde g,\Psi],
+\quad \widetilde g_{\mu\nu}=C(\sigma)g_{\mu\nu}+D\partial_\mu\sigma\partial_\nu\sigma .
 $$
 
-### 1.1 Elimination of Double-Counting (`S1`) and Exact Compton Scaling (`S6`)
+Here $C=A^2>0$, $A=\exp(\sigma/M_{\ast})$, $\alpha=1/M_{\ast}$, $D$ is constant with dimension mass$^{-4}$, and $V=U_{\rm DE}(\sigma)+E_{\ast}^4 W(\varphi/F;a_{\rm eff}(\sigma))$ uses the sextic of [25](25-eft-cutoff-and-radiative-stability-resolution.md). The Higgs occurs once inside $S_m$. This candidate leaves $U_{\rm DE}$ and $a_{\rm eff}$ free. It omits the independent Higgs portal required by [P3](01-postulates.md) and has no decay width or CP source. [32](32-compact-cdl-and-continuation.md) fixes a vacuum subproblem. Replacing the sextic by the heavy singlet gives a different action with a third propagating scalar, as tested in [33](33-heavy-singlet-dynamical-matching.md).
 
-- **No Higgs/conformal double-counting (`S1`):** All SM fields, including the Higgs doublet, appear once inside $S_{\rm SM}[\widetilde{g}_{\mu\nu}, \Psi_{\rm SM}]$. No redundant $\chi^2 |H|^2$ portal or second matter action is added on top of $\widetilde{g}_{\mu\nu}$.
-- **Exact Compton phase scaling (`S6`):** Transforming SM masses to the Einstein frame rescales every particle mass uniformly as $m_E(\sigma) = A(\sigma)\,m_{{\rm SM},J}$. Consequently, Compton frequencies $\omega_C = m_E / \hbar$ scale universally with $A(\sigma)$, while dimensionless mass ratios remain $\sigma$-independent.
+A Jordan gravitational function $\mathcal F=\xi\chi^2$ on the $\chi>0$ branch motivates $M_{\ast}=M_{\rm Pl}\sqrt{6+1/\xi}$, with $\sigma=-M_{\ast}\ln(\chi/\chi_0)$ and $\chi_0=M_{\rm Pl}/\sqrt\xi$. For a canonical **Jordan** pair $(\chi,\varphi)$ the conformal transformation instead gives
 
-### 1.2 Sector B: EFT-Valid Sextic Switch & Heavy-Singlet UV Completion
-
-In the thick-wall `EFT_VALID` window of [25 — EFT Cutoff & Radiative Stability Resolution](25-eft-cutoff-and-radiative-stability-resolution.md), the transition potential triggered by $\sigma$ is
 $$
-V_{\rm PT}(\varphi, \sigma) = E_{\ast}^4 \left[ \frac{a_{\rm eff}(\sigma)}{2}\left(\frac{\varphi}{F}\right)^2 - \frac{1}{4}\left(\frac{\varphi}{F}\right)^4 + \frac{1}{6}\left(\frac{\varphi}{F}\right)^6 \right],
-$$
-with reference thick-wall benchmark $a_{\rm eff}(\sigma_{\rm crit}) \approx 0.020$, $F / E_F \approx 1.469$ ($E_F \equiv E_{\ast} \simeq 2.2404\,\mathrm{meV}$), $\lambda_4 = (E_F/F)^4 \simeq 0.215 \ll 4\pi$, and $m_{\rm true}/\Lambda_6 \simeq 0.120 \ll 1$. At UV energies $M_S \gg m_{\rm true}$, the negative quartic and positive sextic stabilizer arise at tree level by integrating out a heavy real singlet $S$:
-$$
-V_{\rm UV}(\varphi, S) = \frac{1}{2}m_0^2\varphi^2 + \frac{\lambda_0}{4}\varphi^4 + \frac{1}{2}M_S^2 S^2 + \mu_{S\varphi} S\varphi^2 + \frac{1}{2}\lambda_{S\varphi} S^2\varphi^2.
+K_{AB}^{E}=\frac{M_{\rm Pl}^2}{\xi\chi^2}\operatorname{diag}(1+6\xi,1).
 $$
 
----
+Both entries are positive for $\xi>0$. Canonicalizing $\chi$ alone leaves $K_{\varphi\varphi}=A^2$. The canonical Einstein switch used above would require a Jordan switch kinetic coefficient $\mathcal F/M_{\rm Pl}^2$ in the conformal case. The `kinetic_matrix_eigenvalues` function tests the Jordan-pair example. Its `no_ghost` flag describes only that bare sector with an admissible metric. A disformal interaction is an extra operator.
 
-## 2. Kinetic/Gradient Stability & Disformal Lorentzian Domain `[DERIVATION]`
+## 2. Source and Bianchi identity for constant $D$
 
-### 2.1 Einstein-Frame Field-Space Kinetic Matrix $K^E_{AB}$
+Define $T^{\mu\nu}=2(\delta S_m/\delta g_{\mu\nu})/\sqrt{-g}$, $d=D/C$, and $Q=(\delta S_m/\delta\sigma)/\sqrt{-g}$. Varying both gradients in $\widetilde g$ and integrating by parts gives
 
-Starting from the Jordan-frame scalar kinetic metric $G_{AB} = \delta_{AB}$ for $(\chi, \varphi)$ and $F(\chi) = \xi\chi^2$, the conformal transformation yields the Einstein-frame kinetic matrix (see [23 — Comparative Tests](23-unification-architectures-comparison.md)):
 $$
-K^E_{AB} = \frac{M_{\rm Pl}^2}{F} G_{AB} + \frac{3M_{\rm Pl}^2}{2F^2} F_{,A} F_{,B} = \operatorname{diag}\!\left(\frac{M_{\rm Pl}^2}{\xi\chi^2}(1 + 6\xi),\; \frac{M_{\rm Pl}^2}{\xi\chi^2}\right).
+Q=\alpha T-\nabla_\mu(d\,T^{\mu\nu}\partial_\nu\sigma),\qquad
+\Box\sigma=V_{,\sigma}-Q,\qquad
+\Box\varphi=V_{,\varphi},\qquad
+\nabla_\mu T^{\mu\nu}=Q\nabla^\nu\sigma.
 $$
-Both eigenvalues $\lambda_1 = \frac{M_{\rm Pl}^2(1 + 6\xi)}{\xi\chi^2}$ and $\lambda_2 = \frac{M_{\rm Pl}^2}{\xi\chi^2}$ are strictly positive on the branch $\xi > 0$, $\chi \neq 0$, establishing classical no-ghost stability in the scalar kinetic sector.
 
-### 2.2 Disformal Determinant $\Delta > 0$ and Sound Speed $c_s^2$
+The last relation follows from matter diffeomorphism invariance on its equations of motion. In FLRW set $v=\dot\sigma$, $\Delta=1-dv^2$, and use Einstein-frame $\rho,p$. Thus $\dot\rho+3H(\rho+p)=-vQ$ and $\dot v+3Hv+V_{,\sigma}=Q$. Expanding $a^{-3}\partial_t(a^3 d\rho v)$ with $\dot d=-2\alpha d v$ and eliminating both derivatives gives
 
-For the disformal matter metric $\widetilde{g}_{\mu\nu} = C g_{\mu\nu} + D \partial_\mu\sigma \partial_\nu\sigma$ with $X = -\frac{1}{2} g^{\mu\nu}\partial_\mu\sigma\partial_\nu\sigma$ ($X = \frac{1}{2}\dot{\sigma}^2 \ge 0$ in homogeneous FLRW), the matrix determinant lemma gives
 $$
-\det \widetilde{g} = C^4 \Delta \det g, \qquad \Delta = 1 - \frac{2 D X}{C}.
+(\Delta+d\rho)Q=\alpha(3p-\rho)+d\left[3Hv(\rho+p)+\rho(V_{,\sigma}+2\alpha v^2)\right].
 $$
-Preserving the Lorentzian signature continuously connected to $C g_{\mu\nu}$ requires $\Delta > 0$ (the metric degenerates at $\Delta = 0$ and flips signature for $\Delta < 0$). The disformally dressed sound-speed squared
+
+For $D=0$ this returns the trace coupling. For dust it agrees with [van de Bruck & Morrice, Eqs. (2.5)–(2.7)](https://arxiv.org/pdf/1501.03073#page=5) in cosmic time. A nonzero $D$ can source the clock even for $T=0$. A varying $D$ would add its own derivative terms.
+
+An independent check follows from $\sqrt{-\widetilde g}/\sqrt{-g}=C^2\sqrt\Delta$ and $T^{\mu\nu}=C^3\sqrt\Delta\,\widetilde T^{\mu\nu}$. In the homogeneous rest frame,
+
 $$
-c_s^2 = \frac{\Delta}{1 + 2 D X / C}
+\rho=C^2\widetilde\rho/\sqrt\Delta,\quad p=C^2\sqrt\Delta\,\widetilde p,\quad
+\dot{\widetilde\rho}=-3(H+\alpha v)(\widetilde\rho+\widetilde p).
 $$
-satisfies $0 < c_s^2 \le \Delta \le 1$ whenever $D \ge 0$, $X \ge 0$, and $\Delta > 0$, ensuring both subluminal propagation and absence of gradient instabilities.
 
----
+The dot uses Einstein time throughout. `disformal_flrw` obtains $\dot\rho$ by differentiating these relations, with $\dot\Delta=-2dv(\dot v-\alpha v^2)$. The resulting residual $\dot\rho+3H(\rho+p)+vQ$ tests the source independently. The older `bianchi_exchange_residual` is the conformal limit only.
 
-## 3. Homogeneous FLRW Bianchi Exchange Identity `[DERIVATION]`
+## 3. Principal part with a canonical matter scalar
 
-In homogeneous FLRW spacetime ($ds^2 = -dt^2 + a^2 d\mathbf{x}^2$), varying $S_{\rm U-GHRT}$ with respect to $\sigma$ gives the scalar equation of motion $\ddot{\sigma} + 3H\dot{\sigma} + V_{,\sigma} = \alpha T_{\rm SM}$, where $\alpha = d\ln A/d\sigma = 1/M_{\ast}$ and $T_{\rm SM} = g^{\mu\nu} T^{\rm SM}_{\mu\nu}$. The divergences of the scalar and SM stress-energy tensors are
+Replace the matter sector for this check by a Jordan scalar $\psi$ with canonical kinetic term and potential $U_m$. In a local Einstein orthonormal frame set $w=\dot\psi$. The matter Lagrangian per Einstein volume is
+
 $$
-\nabla_\mu T_{\rm scal}^{\mu 0} = \dot{\sigma}\left(\ddot{\sigma} + 3H\dot{\sigma} + V_{,\sigma}\right) = +\alpha T_{\rm SM}\dot{\sigma}, \qquad \nabla_\mu T_{\rm SM}^{\mu 0} = -\alpha T_{\rm SM}\dot{\sigma},
+-\frac{C\sqrt\Delta}{2}(\partial\psi)^2+
+\frac{D}{2\sqrt\Delta}(\partial\sigma\cdot\partial\psi)^2-C^2\sqrt\Delta U_m,\qquad
+\Delta=1+d(\partial\sigma)^2 .
 $$
-so total energy-momentum conservation $\nabla_\mu (T_{\rm scal}^{\mu\nu} + T_{\rm SM}^{\mu\nu}) = 0$ holds identically.
 
----
+Expand to second order in field derivatives about a homogeneous point and complete squares. For $q=\delta\psi+(d v w/\Delta)\delta\sigma$, the highest-derivative terms are
 
-## 4. Pure $\mathbb{Z}_2$ Symmetron vs. U-GHRT Comparison `[AUDIT]`
+$$
+2\mathcal L_{\rm pr}^{(2)}=
+\left(1+\frac{d\rho}{\Delta}\right)\delta\dot\sigma^2
+-\left(1-\frac{dp}{\Delta}\right)|\nabla\delta\sigma|^2
++\frac{C}{\sqrt\Delta}\left[\dot q^2-\Delta|\nabla q|^2\right].
+$$
 
-| Criterion | Pure $\mathbb{Z}_2$ Symmetron | U-GHRT (Scale-Invariant Clock + Thick-Wall VPT) |
-|---|---|---|
-| Late-time acceleration | Requires bare $L = 0.685$ ($q_0 = +0.50$ at $L = 0$) | Driven by $U_{\rm DE}(\sigma)$ + VPT sector |
-| SM 1-loop trace anomaly | $\delta m_{\chi,\rm anom} \simeq 2.31 \times 10^{-2}\,\mathrm{eV}$, $\Delta_{\rm FT} \sim 10^{52}$ | Protected by scale/shift symmetry ($\mu_E \propto A(\sigma)$) |
-| Solar-system PPN bound | Screened by $\chi \to 0$ in dense matter | Cassini bound $|\gamma_{\rm PPN} - 1| \le 2.3 \times 10^{-5} \implies \xi \le 5.75 \times 10^{-6}$ |
-| VPT EFT control | Decoupled from DE sector | Thick-wall `EFT_VALID` ($a_{\rm eff} \approx 0.020$, $F/E_F \approx 1.469$, $m_{\rm true}/\Lambda_6 \approx 0.120$) |
-| Status | `VALID_EFT_TUNED` | `PASS_NATURAL + EFT_VALID` |
+The canonical switch adds a luminal principal part. Thus $c_q^2=\Delta$ and $c_\sigma^2=(\Delta-dp)/(\Delta+d\rho)$, consistent with [van de Bruck, Koivisto & Longden, Eqs. (3.3)–(3.5)](https://arxiv.org/pdf/1510.01650#page=11). Positivity requires $\Delta>0$, $\Delta+d\rho>0$ and $\Delta-dp>0$. At a zero coefficient, the regular high-frequency analysis breaks down.
 
----
+In fixed units take $C=D=1$, $v=1/2$, $\rho=2$, $p=1$. Then $\Delta=3/4$, $K_\sigma=11/3$ and $G_\sigma=-1/3$, giving **$c_\sigma^2=-1/11$**. A canonical Jordan scalar realizes this point with $\widetilde\rho=\sqrt3$, $\widetilde p=2/\sqrt3$. This counterexample concerns the classical equations. At densities of order the disformal scale to the fourth power, omitted operators may also matter. The [tests](../tests/test_unified_action.py) independently calculate directional second derivatives of the local action. Standard Model perturbations, gravity constraints on finite wavelengths and radiative stability need their own checks.
 
-## 5. Reproducible Verification Commands `[BENCHMARK]`
+## 4. Physical clocks, survival and the vacuum term
+
+For homogeneous $\sigma$ one has $dt_J=A\sqrt\Delta\,dt$, $a_J=Aa$ and $H_J=(H+\alpha v)/(A\sqrt\Delta)$. A comoving rest phase is $-m_J\int A\sqrt\Delta\,dt$. This modifies the time conversion used in [21](21-compton-phase-clock-observables.md). Universal co-located ratios still cancel the common lapse. A point moving with Einstein-frame physical speed $v_p$ has $d\tau_J=A\sqrt{\Delta-v_p^2}\,dt$. A single conformal mass replacement cannot capture that dependence.
+
+For a prescribed invariant event count, $\Gamma_J=\Gamma_E/(A^4\sqrt\Delta)$, hence $\Gamma_J/H_J^4=(\Gamma_E/H^4)\Delta^{3/2}/(1+\alpha v/H)^4$ where both rates of expansion are nonzero. A wall with physical speed $v_J$ has $dr/dt=v_J\sqrt\Delta/a$ in flat comoving space. Using that same trajectory and four-volume gives the same survival integral in either frame. Its actual dynamics need separate justification. For $D=0$ this reduces to [18](18-phase-survival.md).
+
+A constant Jordan energy induces $A^4\sqrt\Delta\,V_J$ in the Einstein action. Even at $D=0$, a subtraction scale proportional to $A$ removes field dependence from the logarithm alone. The local curvature of $A^4 V_J$ equals $16 A^4 V_J/M_{\ast}^2$. The [radiative audit](25-eft-cutoff-and-radiative-stability-resolution.md) therefore keeps naturalness open for fixed Jordan masses. The scalar-tensor flux test in [20](20-degravitation-sequestering-analysis.md) specifies how a constant shift acts.
 
 ```bash
-# Run U-GHRT stability, Bianchi conservation, and symmetron comparison checks
 python3 -B models/unified_action.py
-
-# Run unit tests (kinetic eigenvalues, disformal Delta > 0, Bianchi < 1e-14, CLI)
-python3 -B -m unittest tests/test_unified_action.py -v
+python3 -B -m unittest discover -s tests -p test_unified_action.py -v
 ```

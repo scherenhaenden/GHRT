@@ -1,10 +1,10 @@
-# 25 — EFT Cutoff & Radiative Stability Resolution
+# 25 — EFT scales and radiative stability
 
-**Status:** `[AUDIT]` / `[DERIVATION]` — Resolves the P0 Effective Field Theory (EFT) cutoff breakdown in the sextic Vacuum Phase Transition (VPT) benchmark and the Standard Model (SM) 1-loop radiative naturalness failure of the $\mathbb{Z}_2$ symmetron, identifying the EFT-valid thick-wall VPT window, a renormalizable heavy-singlet UV completion, and two symmetry-protected natural architectures (`PASS_NATURAL`).
+**[AUDIT] [DERIVATION]** This note distinguishes mass hierarchies, static matching, tunnelling accuracy and radiative protection. The flags classify specific diagnostics. See [33](33-heavy-singlet-dynamical-matching.md) for a dynamical test and [28](28-unified-action-and-ghost-stability.md) for a perturbative stability counterexample.
 
 ---
 
-## 1. Sextic VPT EFT Cutoff & Thick-Wall Resolution `[DERIVATION]` `[BENCHMARK]` `[AUDIT]`
+## 1. Sextic VPT and its characteristic suppression scale
 
 ### 1.1 Sextic VPT Potential and EFT Cutoff $\Lambda_6$ `[DERIVATION]`
 
@@ -16,11 +16,11 @@ where $E_{\ast} \simeq 2.2404\,\mathrm{meV}$ is the dark-energy scale ($E_{\ast}
 $$
 V(\varphi) = \frac{1}{2}m_{\rm false}^2\varphi^2 - \frac{\lambda_4}{4}\varphi^4 + \frac{\varphi^6}{\Lambda_6^2},
 $$
-from which we read off the false-vacuum mass, dimensionless quartic coupling, and dimension-6 EFT cutoff $\Lambda_6$:
+from which we read off the false-vacuum mass, dimensionless quartic coupling, and dimension-6 suppression scale $\Lambda_6$:
 $$
 m_{\rm false} = \sqrt{a}\,\frac{E_{\ast}^2}{f}, \qquad \lambda_4 \equiv \left(\frac{E_{\ast}}{f}\right)^4, \qquad \Lambda_6 = \sqrt{6}\,\frac{f^3}{E_{\ast}^2}.
 $$
-Taking the ratio $m_{\rm false} / \Lambda_6$ yields the exact EFT validity relation:
+Taking the ratio $m_{\rm false} / \Lambda_6$ yields the exact mass-ratio identity:
 $$
 \frac{m_{\rm false}}{\Lambda_6} = \frac{\sqrt{a}\,E_{\ast}^2 / f}{\sqrt{6}\,f^3 / E_{\ast}^2} = \sqrt{\frac{a}{6}}\left(\frac{E_{\ast}}{f}\right)^4 = \sqrt{\frac{a}{6}}\,\lambda_4.
 $$
@@ -39,20 +39,30 @@ In the historical thin-wall benchmark (`a = 0.180`, `f = 0.411 meV`, see [24 —
 
 Thus $m_{\rm false} / \Lambda_6 \simeq 153.2 \gg 1$ ($\Lambda_6 = 0.0338\,\mathrm{meV} < m_{\rm false}$). The dimension-6 operator $\varphi^6/\Lambda_6^2$ dominates at energies far below the particle mass itself, and higher-dimension operators $\varphi^{2n}/\Lambda_6^{2n-4}$ cannot be neglected. This benchmark is strictly **`EFT_BROKEN`**.
 
-### 1.3 Thick-Wall EFT-Valid Window ($a \in [0.01, 0.08]$) `[BENCHMARK]`
+### 1.3 Thick-wall calibration and its limits `[BENCHMARK]`
 
 The flat $O(4)$ Euclidean bounce action scales as $B(a, f) = C(a)\,(f/E_{\ast})^4$, where $C(a)$ is computed numerically by `models/vpt_bounce_scan.py`. Requiring a target nucleation rate $\varepsilon = \Gamma / H_{\infty}^4 = 10^{-3}$ with $\mathcal{A} = E_{\ast}^4$ fixes $B_{\rm target} \simeq 285.75$, which determines $f/E_{\ast} = (B_{\rm target}/C(a))^{1/4}$ and $\lambda_4 = C(a)/B_{\rm target}$.
 
-Moving from the thin-wall limit ($a \to 3/16$) into the **thick-wall regime** $a \in [0.01, 0.08]$ reduces $C(a)$ by four orders of magnitude, raising $f > E_{\ast}$ and restoring both perturbativity and EFT scale separation:
+For example, the numerical coefficient falls from $294129.16$ at $a=0.18$ to $61.3386$ at $a=0.02$. The mass hierarchy improves.
+
 - **Reference thick-wall benchmark ($a = 0.020$):**
   - $C = B / (f/E_{\ast})^4 = 61.3386$ (from `models/vpt_bounce_scan.py`, compared to thin-wall $B_{\rm TW}/(f/E_{\ast})^4 = 14.620$);
   - $f / E_{\ast} = (285.75 / 61.3386)^{1/4} = 1.469$ ($f \simeq 3.29\,\mathrm{meV}$);
   - $\lambda_4 = (E_{\ast}/f)^4 = 0.215 \ll 4\pi$;
   - $\Lambda_6 = 17.40\,\mathrm{meV}$, $m_{\rm false} = 0.216\,\mathrm{meV}$ ($m_{\rm false}/\Lambda_6 = 0.0124 \ll 1$), and $m_{\rm true} = 2.09\,\mathrm{meV}$, giving
     $$
-    \frac{m_{\rm true}}{\Lambda_6} = 0.121 \ll 1.
+    \frac{m_{\rm true}}{\Lambda_6} = 0.12013 .
     $$
-This thick-wall window ($a \in [0.01, 0.08]$) is perturbative and under full EFT control (`EFT_VALID`).
+
+The [diagnostic](../models/eft/sextic_uv_completion.py) uses $\lambda_4<8\pi^2/3$, $\sqrt{\lambda_4}<4\pi$ and $y_{\rm true}<1$. With these checks passed, the larger of the two mass ratios must be below 0.3 for `EFT_VALID` or below 1 for `EFT_MARGINAL`. The thresholds are operational choices. They give no bound on derivative operators or the error of the action and do not establish scattering unitarity.
+
+| $a$ | $f/E_{\ast}$ | $m_{\rm true}/\Lambda_6$ | Static flag |
+|---:|---:|---:|---|
+| 0.020 | 1.469138 | 0.120131 | `EFT_VALID` |
+| 0.050 | 1.248031 | 0.219045 | `EFT_VALID` |
+| 0.080 | 1.054561 | 0.404903 | `EFT_MARGINAL` |
+
+Bisecting $m_{\rm true}/\Lambda_6-0.30$ on $[0.05,0.08]$ for 14 iterations using `calibrate_eft_valid_window([a], h=h)` brackets a crossing at $[0.06587890,0.06588074]$ for both $h=0.025$ and $0.0125$. The previously quoted upper endpoint $0.08$ fails the stricter check. The interval depends on holding the assumed prefactor fixed. See [27](27-one-loop-bounce-prefactor.md) for the separate one-loop calculation.
 
 ### 1.4 Renormalizable Heavy-Singlet ($S$–$\varphi$) UV Completion `[DERIVATION]`
 
@@ -76,13 +86,15 @@ Matching to the sextic VPT potential identifies:
 $$
 m_0^2 = m_{\rm false}^2, \qquad \frac{2\mu_{S\varphi}^2}{M_S^2} - \lambda_0 = \lambda_4, \qquad \frac{\mu_{S\varphi}^2\lambda_{S\varphi}}{2M_S^4} = \frac{1}{\Lambda_6^2}.
 $$
-Parameterizing the quartic cancellation ratio by $c_{\rm quart} \equiv \frac{2\mu_{S\varphi}^2}{\lambda_4 M_S^2} > 1$ (so $\lambda_0 = (c_{\rm quart} - 1)\lambda_4$), we have $\frac{\lambda_{S\varphi}}{M_S^2} = \frac{4}{c_{\rm quart}\lambda_4\Lambda_6^2}$. At the true vacuum $\varphi_{\rm true} = y_{\rm true} f$, the relative $\varphi^8$ truncation error is
+Parameterizing the quartic cancellation ratio by $c_{\rm quart} \equiv \frac{2\mu_{S\varphi}^2}{\lambda_4 M_S^2} > 1$ (so $\lambda_0 = (c_{\rm quart} - 1)\lambda_4$), we have $\frac{\lambda_{S\varphi}}{M_S^2} = \frac{4}{c_{\rm quart}\lambda_4\Lambda_6^2}$. At the true vacuum $\varphi_{\rm true} = y_{\rm true} f$, the magnitude of the $\varphi^8$ term relative to the sextic term is
 $$
 \epsilon_{\rm trunc} = \frac{\lambda_{S\varphi}\varphi_{\rm true}^2}{M_S^2} = \frac{2y_{\rm true}^2}{3 c_{\rm quart}}.
 $$
-For $a = 0.020$ ($y_{\rm true}^2 \simeq 0.9796$, $\lambda_4 = 0.215$), choosing $c_{\rm quart} \ge 14$ (e.g., $c_{\rm quart} = 15$, which keeps $\lambda_0 \simeq 3.01 < 4\pi$ perturbative) guarantees $\epsilon_{\rm trunc} < 0.05$ ($< 5\%$ truncation error) across the entire bounce trajectory $0 \le \varphi \le \varphi_{\rm true}$.
+For $a = 0.020$ ($y_{\rm true}^2 \simeq 0.9796$, $\lambda_4 = 0.215$), choosing $c_{\rm quart} \ge 14$ (e.g., $c_{\rm quart} = 15$, which keeps $\lambda_0 \simeq 3.01 < 4\pi$ perturbative) guarantees $\epsilon_{\rm trunc} < 0.05$ on the field interval $0 \le \varphi \le \varphi_{\rm true}$.
 
 ---
+
+The code uses $\mu_S=2\mu_{S\varphi}$ and $\lambda_p=2\lambda_{S\varphi}$. A small series ratio alone cannot bound the relative total potential near cancellations. In addition, the valley induces $Z=1+(dS/d\varphi)^2$. [Solving the coupled bounce](33-heavy-singlet-dynamical-matching.md) gives $\Delta B=34.229$ for the code's reference matching.
 
 ## 2. SM 1-Loop Coleman-Weinberg & Trace Anomaly on $A(\chi)$ `[DERIVATION]` `[AUDIT]`
 
@@ -104,7 +116,7 @@ For the $\mathbb{Z}_2$ symmetron, $A(\chi) = 1 + \frac{\chi^2}{2M^2} + \mathcal{
 $$
 A^4(\chi) = 1 + \frac{2\chi^2}{M^2} + \cdots, \qquad A^4(\chi)\ln A(\chi) = \frac{\chi^2}{2M^2} + \cdots.
 $$
-Even if $v_J^{\rm total}$ is sequestered or tuned to zero, the trace-anomaly term induces an irreducible radiative mass-squared shift:
+Even if $v_J^{\rm total}$ is sequestered or tuned to zero, the remaining logarithm at fixed Einstein subtraction scale contributes the following curvature before any additional mass counterterm:
 $$
 \delta m_{\chi,\rm anom}^2 = \frac{\operatorname{STr}(m_{\rm SM}^4)}{32\pi^2 M^2}.
 $$
@@ -116,13 +128,13 @@ Comparing against the cosmological symmetron tachyonic mass $\mu \sim 10^{-28}\,
 $$
 \Delta_{\rm FT} \equiv \frac{|\delta m_{\chi,\rm anom}^2|}{\mu^2} \sim 10^{52}.
 $$
-Because $\chi \to -\chi$ permits the $\chi^2/(2M^2)$ coupling in $A(\chi)$, the $\mathbb{Z}_2$ symmetron cannot avoid this radiative shift: its classical EFT expansion is valid ($\chi/M \ll 1$, $\Lambda_{\rm EFT} = M$), but it is severely fine-tuned (**`VALID_EFT_TUNED`**).
+The symmetry $\chi\to-\chi$ allows a mass counterterm. The ratio measures sensitivity in the stated prescription, and finite matching and the cosmological counterterm matter. There is no scheme-independent prediction for a nonzero physical mass from this term alone. The code reports `VALID_EFT_TUNED` for the reference model, with $\Delta_{\rm FT}=4.265\times10^{52}$. Along this particular scan both the correction and $\mu^2\propto M^{-2}$ scale together. Increasing $M$ while holding the transition epoch fixed leaves this tuning ratio unchanged.
 
 ---
 
-## 3. Symmetry-Protected Natural Windows (`PASS_NATURAL`) `[DERIVATION]` `[GHRT HYPOTHESIS]`
+## 3. Candidate symmetries and their assumptions
 
-Avoiding $\Delta_{\rm FT} \sim 10^{52}$ requires a symmetry that forbids or suppresses $\chi$-dependent mass thresholds in $\Delta V_{\rm 1-loop}^{\rm SM}$. Two architectures from [23 — Comparative Tests for Candidate Unification Architectures](23-unification-architectures-comparison.md) achieve `PASS_NATURAL`.
+The [architectures](23-unification-architectures-comparison.md) have different matter sectors. Their constraints must be evaluated using the physical masses of the chosen action.
 
 ### 3.1 Scale-Invariant Higgs–Dilaton (`docs/23` Architecture 1) `[DERIVATION]` `[GHRT HYPOTHESIS]`
 
@@ -134,11 +146,19 @@ Since $A(\chi) = M_{\rm Pl}/\sqrt{F(\chi)} = M_{\rm Pl}/(\sqrt{\xi}\chi)$, the d
 $$
 \beta_{\rm dil}(\xi) \equiv M_{\rm Pl}\left|\frac{d\ln A}{d\tilde{\chi}}\right| = \sqrt{\frac{\xi}{1+6\xi}}.
 $$
-- **Radiative protection:** In a scale-invariant renormalization prescription (where the UV subtraction scale is dynamically tied to $\chi$, $\mu_E \propto A(\tilde{\chi})$), the ratio $m_E(\tilde{\chi})/\mu_E(\tilde{\chi})$ is $\tilde{\chi}$-independent, so $\Delta V_{\rm 1-loop}^{\rm SM}$ preserves the shift symmetry $\tilde{\chi} \to \tilde{\chi} + c$ of the dilaton flat direction (`PASS_NATURAL` up to explicit scale-breaking spurions).
-- **Cassini PPN window:** For a light dilaton with constant coupling $\beta_{\rm dil}(\xi)$, the solar-system PPN bound $|\gamma_{\rm PPN} - 1| = \frac{4\beta_{\rm dil}^2}{1 + 2\beta_{\rm dil}^2} \le 2.3 \times 10^{-5}$ (Cassini) requires $\beta_{\rm dil}^2 \le 5.75 \times 10^{-6}$, i.e.,
-  $$
-  \xi \le 5.75 \times 10^{-6}.
-  $$
+
+For **fixed Jordan masses** and a light unscreened scalar the PPN diagnostic is
+
+$$
+|\gamma-1|=\frac{4\beta_{\rm dil}^2}{1+2\beta_{\rm dil}^2}
+=\frac{4\xi}{1+8\xi}\le\epsilon
+\quad\Longrightarrow\quad
+\xi\le\frac{\epsilon}{4-8\epsilon}=5.7502645\times10^{-6}
+$$
+
+for the adopted Cassini reference $\epsilon=2.3\times10^{-5}$. This is a benchmark precision cut. Choosing $\mu_E\propto A$ fixes the logarithm but leaves $m_E^4=A^4m_J^4$ field dependent. A pass of this cut gives `NATURALNESS_OPEN`.
+
+On an exactly scale-invariant ray with $m_J\propto\chi$, the product $A m_J$ is constant. Then the physical derivative $M_{\rm Pl}\partial_{\tilde\chi}\ln(A m_J)$ vanishes in that sector, so the preceding nonzero force cannot be borrowed unchanged. A full model must specify explicit breaking, threshold anomalies, the Higgs direction and the subtraction prescription.
 
 ### 3.2 Shift-Symmetric pNGB + Pure Disformal Coupling (`docs/23` Architecture 4) `[DERIVATION]` `[GHRT HYPOTHESIS]`
 
@@ -150,7 +170,7 @@ On a cosmological background with $X = -\frac{1}{2}g^{\mu\nu}\partial_\mu\chi\pa
 $$
 \Delta = 1 - \frac{2DX}{C} = 1 - \frac{\dot{\chi}^2}{M_{\rm dis}^4} > 0.
 $$
-Because the disformal coupling depends strictly on $\partial_\mu\chi$, it preserves the continuous shift symmetry $\chi \to \chi + c$ to all loop orders. SM loops can only renormalize derivative operators ($\partial\chi$, $(\partial\chi)^4$, etc.) and cannot generate a non-derivative mass term $\delta m_\chi^2$. The tiny curvature of $U(\chi)$ ($m_\chi \sim \Lambda_{\rm DE}^2 / f_a$) is protected by the soft-breaking spurion $\Lambda_{\rm DE}^4$ itself, with radiative corrections $\delta m_\chi^2 / m_\chi^2 \sim \Lambda_{\rm DE}^4/(16\pi^2 f_a^4) \ll 1$ (`PASS_NATURAL`).
+With a shift-preserving regulator and **only** derivative matter couplings, constant shifts of $\chi$ leave the matter functional unchanged. In the zero-spurion limit matter loops cannot generate a potential. The specified cosine breaks this symmetry softly. `PASS_NATURAL` in the [isolated diagnostic](../models/eft/radiative_stability.py) assumes this protection and a separate illustrative $100\,{\rm GeV}$ scale cut. No numeric tuning ratio is assigned. It does not evaluate a UV completion, the P3 Higgs portal, or the nonderivative trigger in section 4. Those operators require their own symmetry argument. Even $\Delta>0$ permits a gradient instability in the presence of matter, as shown in [28](28-unified-action-and-ghost-stability.md).
 
 ---
 
@@ -168,6 +188,8 @@ $$
 $$
 up to the $\mathcal{O}(1)$ logarithm $|\ln(m_\varphi^2/\mu^2) - 1|$. Thus, even in a hidden clock–switch sector decoupled from the SM, naturalness requires $\frac{\kappa}{a_{\rm high}}\frac{m_\varphi^4}{16\pi^2\chi_c^2} \lesssim m_\chi^2$, bounding the trigger scale $\chi_c$ from below for a given $m_\varphi$.
 
+Equivalently, taking the logarithmic factor to be unity yields $m_{\varphi,\max}=(16\pi^2 a_{\rm high} m_\chi^2\chi_c^2/\kappa)^{1/4}$ for $\kappa>0$. This constrains a particle mass. Computing a plasma temperature requires the released energy and interaction rates in [30](30-coupled-reheating-and-baryogenesis.md).
+
 ### 4.2 Frame Invariance of EFT Cutoffs `[DERIVATION]` `[AUDIT]`
 
 Under the conformal transformation $\widetilde{g}_{\mu\nu} = A^2(\chi)\,g_{\mu\nu}$, proper lengths scale as $ds_J = A\,ds_E$, so all physical energies, masses, and momentum cutoffs transform inversely with $A(\chi)$:
@@ -184,11 +206,11 @@ A frame transformation cannot rescue an `EFT_BROKEN` benchmark or alter a radiat
 
 ## 5. Reproducible Verification Commands `[BENCHMARK]`
 
-All numerical checks, thick-wall EFT scans, heavy-singlet UV-completion residuals, SM 1-loop trace-anomaly shifts, and natural-window bounds are implemented in pure Python stdlib and can be reproduced from the repository root with:
+Run the static checks from the repository root. The independent dynamical calculation in [33](33-heavy-singlet-dynamical-matching.md) uses SciPy.
 
 ```bash
 # Sextic VPT EFT cutoff audit, thick-wall window, and heavy-singlet UV completion
-python3 -B models/eft/sextic_uv_completion.py
+python3 -B models/eft/sextic_uv_completion.py --a 0.02 0.05 0.08 0.18
 
 # SM 1-loop trace anomaly, symmetron fine-tuning, natural windows, and clock-switch cross-loop
 python3 -B models/eft/radiative_stability.py

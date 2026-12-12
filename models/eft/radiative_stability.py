@@ -6,7 +6,7 @@ Stdlib-only implementation covering:
    and sweep over research/expansion-screening-2026-12-12/conjunto.csv.
 2. Architecture 1: Scale-invariant Higgs-dilaton window vs. Cassini PPN bound.
 3. Architecture 4: Shift-symmetric pNGB + pure disformal coupling.
-4. Two-field clock-switch cross-loop naturalness bound vs. T_RH > 5.96 MeV.
+4. Two-field clock-switch cross-loop mass bound with a reference energy of 5.96 MeV.
 5. Unified Gate G3 evaluator.
 """
 from __future__ import annotations
@@ -42,6 +42,7 @@ SM_SPECTRUM_GEV: tuple[tuple[str, float, int], ...] = (
 )
 
 # Gate G3 statuses
+STATUS_OPEN = "NATURALNESS_OPEN"
 STATUS_PASS_NATURAL = "PASS_NATURAL"
 STATUS_VALID_EFT_TUNED = "VALID_EFT_TUNED"
 STATUS_EFT_BROKEN = "EFT_BROKEN"
@@ -49,6 +50,7 @@ STATUS_EXCLUDED_CASSINI = "EXCLUDED_CASSINI"
 
 VALID_G3_STATUSES = frozenset(
     {
+        STATUS_OPEN,
         STATUS_PASS_NATURAL,
         STATUS_VALID_EFT_TUNED,
         STATUS_EFT_BROKEN,
@@ -58,8 +60,8 @@ VALID_G3_STATUSES = frozenset(
 
 # Experimental / EFT thresholds
 CASSINI_GAMMA_BOUND = 2.3e-5
-HIGGS_DILATON_XI_PASS_MAX = 5.75e-6
-HIGGS_DILATON_BETA_PASS_MAX = 2.398e-3
+HIGGS_DILATON_XI_PASS_MAX = CASSINI_GAMMA_BOUND / (4 - 8 * CASSINI_GAMMA_BOUND)
+HIGGS_DILATON_BETA_PASS_MAX = math.sqrt(CASSINI_GAMMA_BOUND / (4 - 2 * CASSINI_GAMMA_BOUND))
 M_DIS_COLLIDER_MIN_EV = 100.0 * GEV_TO_EV  # 100 GeV in eV
 T_RH_MIN_EV = 5.96 * MEV_TO_EV  # 5.96 MeV in eV
 
@@ -76,7 +78,7 @@ class GateG3Result:
     """Unified Gate G3 evaluation result."""
 
     status: str
-    delta_ft: float
+    delta_ft: float | None
     rationale: str
     architecture: str = "generic"
 
@@ -105,7 +107,7 @@ class HiggsDilatonAudit:
     abs_gamma_ppn_minus_1: float
     cassini_bound: float
     passes_cassini: bool
-    delta_ft: float
+    delta_ft: float | None
     status: str
     rationale: str
 
@@ -121,8 +123,8 @@ class PngbDisformalAudit:
     m_chi_ev: float
     lorentzian_delta: float
     lorentzian_ok: bool
-    collider_bbn_safe: bool
-    delta_ft: float
+    collider_bbn_safe: bool  # Legacy name for the illustrative scale cut
+    delta_ft: float | None
     status: str
     rationale: str
 
@@ -138,9 +140,9 @@ class ClockSwitchCrossLoopAudit:
     delta_m_chi2_phi_loop_ev2: float
     delta_ft: float
     m_phi_max_natural_ev: float
-    t_rh_max_natural_ev: float
+    t_rh_max_natural_ev: float  # Legacy mass proxy, no temperature calculation
     t_rh_min_required_ev: float
-    passes_trh_bound: bool
+    passes_trh_bound: bool  # Only compares the mass ceiling to a reference energy
     status: str
     rationale: str
 
@@ -251,32 +253,26 @@ def higgs_dilaton_audit(xi: float) -> HiggsDilatonAudit:
     Computes beta_dil(xi) = sqrt(xi / (1 + 6*xi)) and
     |gamma_PPN - 1| = 4*beta_dil^2 / (1 + 2*beta_dil^2).
     """
-    if xi < 0.0:
+    if not math.isfinite(xi) or xi < 0.0:
         raise ValueError("xi must be non-negative")
 
     beta_dil = math.sqrt(xi / (1.0 + 6.0 * xi))
     beta2 = beta_dil ** 2
     abs_gamma_minus_1 = (4.0 * beta2) / (1.0 + 2.0 * beta2)
-    passes_cassini = (
-        abs_gamma_minus_1 <= CASSINI_GAMMA_BOUND
-        and xi <= HIGGS_DILATON_XI_PASS_MAX
-    )
+    passes_cassini = xi <= HIGGS_DILATON_XI_PASS_MAX
 
-    # Shift symmetry sigma -> sigma + c protects m_sigma against radiative shifts.
-    delta_ft = 0.0
-
+    # Even if the logarithm is constant, A^4 times a vacuum term has curvature.
+    delta_ft = None
     if passes_cassini:
-        status = STATUS_PASS_NATURAL
+        status = STATUS_OPEN
         rationale = (
-            f"xi={xi:.4e} <= {HIGGS_DILATON_XI_PASS_MAX:.2e} "
-            f"(beta_dil={beta_dil:.4e} <= {HIGGS_DILATON_BETA_PASS_MAX:.3e}), "
-            f"|gamma_PPN-1|={abs_gamma_minus_1:.4e} <= {CASSINI_GAMMA_BOUND:.1e}; "
-            "shift symmetry sigma -> sigma + c protects m_sigma."
+            f"|gamma_PPN-1|={abs_gamma_minus_1:.6e} meets the chosen PPN threshold. "
+            "Fixed Jordan masses leave A^4 vacuum sensitivity. Shift protection unproved."
         )
     else:
         status = STATUS_EXCLUDED_CASSINI
         rationale = (
-            f"xi={xi:.4e} > {HIGGS_DILATON_XI_PASS_MAX:.2e} yields "
+            f"xi={xi:.8g} > {HIGGS_DILATON_XI_PASS_MAX:.8g} yields "
             f"|gamma_PPN-1|={abs_gamma_minus_1:.4e} > Cassini bound {CASSINI_GAMMA_BOUND:.1e}."
         )
 
@@ -302,9 +298,11 @@ def pngb_disformal_audit(
 
     Checks:
     - Lorentzian domain: Delta = 1 - chi_dot^2 / M_dis^4 > 0
-    - Technical naturalness of U(chi) = Lambda_DE^4 [1 - cos(chi/f_a)] (m_chi = Lambda_DE^2/f_a, Delta_FT ~ 1)
-    - Collider/BBN safety: M_dis >= 100 GeV (1e11 eV)
+    - Assume a shift-preserving regulator and no other nonderivative operators.
+    - Illustrative scale cut: M_dis >= 100 GeV (1e11 eV)
     """
+    if not all(math.isfinite(v) for v in (f_a_ev, m_dis_ev, lambda_de_ev, chi_dot_ev2)):
+        raise ValueError("Require finite pNGB parameters")
     if f_a_ev <= 0.0 or m_dis_ev <= 0.0 or lambda_de_ev <= 0.0:
         raise ValueError("f_a_ev, m_dis_ev, and lambda_de_ev must be positive")
 
@@ -314,8 +312,8 @@ def pngb_disformal_audit(
     collider_bbn_safe = m_dis_ev >= M_DIS_COLLIDER_MIN_EV
     eft_hierarchy_ok = f_a_ev >= lambda_de_ev and m_chi_ev < m_dis_ev
 
-    # Softly broken shift symmetry chi -> chi + 2*pi*f_a keeps U(chi) technically natural.
-    delta_ft = 1.0
+    # The derivative-only matter action assumes a shift symmetry. No loop ratio was computed.
+    delta_ft = None
 
     if not lorentzian_ok:
         status = STATUS_EFT_BROKEN
@@ -333,13 +331,13 @@ def pngb_disformal_audit(
         status = STATUS_EFT_BROKEN
         rationale = (
             f"Disformal scale M_dis={m_dis_ev / GEV_TO_EV:.3e} GeV < 100 GeV "
-            "violates collider/BBN safety bound."
+            "falls below the illustrative scale cut."
         )
     else:
         status = STATUS_PASS_NATURAL
         rationale = (
             f"Lorentzian Delta={lorentzian_delta:.6f} > 0, M_dis={m_dis_ev / GEV_TO_EV:.3e} GeV >= 100 GeV, "
-            f"m_chi={m_chi_ev:.3e} eV protected by pNGB shift symmetry (Delta_FT ~ {delta_ft:.1f})."
+            f"m_chi={m_chi_ev:.3e} eV with derivative-only matter couplings assumed. No numerical tuning estimate."
         )
 
     return PngbDisformalAudit(
@@ -366,8 +364,10 @@ def clock_switch_cross_loop_audit(
     """Audit two-field clock-switch cross-loop naturalness bound.
 
     Computes |delta m_chi^2|_{phi-loop} = (kappa / a_high) * m_phi^4 / (16 * pi^2 * chi_c^2)
-    and compares the maximum natural m_phi / T_RH for Delta_FT <= 1 against T_RH > 5.96 MeV.
+    and compares the mass ceiling to a reference energy. No temperature is computed.
     """
+    if not all(math.isfinite(v) for v in (m_chi_ev, m_phi_ev, chi_c_ev, kappa_over_ahigh)):
+        raise ValueError("Require finite clock and switch parameters")
     if m_chi_ev <= 0.0 or chi_c_ev <= 0.0:
         raise ValueError("m_chi_ev and chi_c_ev must be positive")
     if m_phi_ev < 0.0 or kappa_over_ahigh < 0.0:
@@ -388,18 +388,18 @@ def clock_switch_cross_loop_audit(
 
     passes_trh_bound = m_phi_max > T_RH_MIN_EV
 
-    if delta_ft <= 1.0 and passes_trh_bound:
+    if delta_ft <= 1.0:
         status = STATUS_PASS_NATURAL
         rationale = (
-            f"Cross-loop Delta_FT={delta_ft:.3e} <= 1 and naturalness ceiling "
-            f"T_RH,max ~ m_phi,max = {m_phi_max / MEV_TO_EV:.3e} MeV > 5.96 MeV."
+            f"Cross-loop Delta_FT={delta_ft:.3e} <= 1. Natural mass ceiling "
+            f"m_phi,max = {m_phi_max / MEV_TO_EV:.3e} MeV. Thermal history unspecified."
         )
     else:
         status = STATUS_VALID_EFT_TUNED
         rationale = (
             f"Cross-loop Delta_FT={delta_ft:.3e}; naturalness ceiling "
-            f"T_RH,max ~ m_phi,max = {m_phi_max / MEV_TO_EV:.3e} MeV "
-            f"vs. required T_RH > {T_RH_MIN_EV / MEV_TO_EV:.2f} MeV."
+            f"m_phi,max = {m_phi_max / MEV_TO_EV:.3e} MeV "
+            "with no temperature inferred."
         )
 
     return ClockSwitchCrossLoopAudit(
@@ -463,7 +463,7 @@ def evaluate_g3_status(
 
     if delta_ft is None:
         raise ValueError("Provide either audit_result, architecture+kwargs, or delta_ft")
-    if delta_ft < 0.0:
+    if not math.isfinite(delta_ft) or delta_ft < 0.0:
         raise ValueError("delta_ft must be non-negative")
 
     if not eft_valid:
@@ -522,7 +522,7 @@ def _format_report(conjunto_path: Path, xi: float) -> str:
     g3_pngb = evaluate_g3_status(pngb)
     lines.append(
         f"  f_a={pngb.f_a_ev:.3e} eV  M_dis={pngb.m_dis_ev / GEV_TO_EV:.1f} GeV  "
-        f"Delta={pngb.lorentzian_delta:.6f}  m_chi={pngb.m_chi_ev:.3e} eV  [{g3_pngb.status}]"
+        f"Delta={pngb.lorentzian_delta:.6f}  m_chi={pngb.m_chi_ev:.3e} eV  [{g3_pngb.status}, derivative-only symmetry assumed]"
     )
     lines.append("")
 
@@ -536,8 +536,8 @@ def _format_report(conjunto_path: Path, xi: float) -> str:
     g3_cs = evaluate_g3_status(cs)
     lines.append(
         f"  Delta_FT^(chi-phi)={g3_cs.delta_ft:.3e}  "
-        f"T_RH,max={cs.t_rh_max_natural_ev / MEV_TO_EV:.3e} MeV  "
-        f"passes_TRH={cs.passes_trh_bound}  [{g3_cs.status}]"
+        f"m_phi,max={cs.m_phi_max_natural_ev / MEV_TO_EV:.3e} MeV  "
+        f"mass_ceiling_above_reference={cs.passes_trh_bound}  [{g3_cs.status}]"
     )
     return "\n".join(lines)
 

@@ -1,0 +1,66 @@
+# 31 — GHRT project review and decisions
+
+**2026-12-12 · Baseline `master` at `487711dd427abf66eff2a63dcf991b2111ff0c26` · [Reproduction](../README.md#5-quickstart--reproduction)**
+
+**Conclusion.** The conformal core has a consistent conditional source law. The transition model now has numerical examples with positive parent energy. A [global energy inequality](32-compact-cdl-and-continuation.md) excludes a radiation-dominated epoch for all three examples if their potential and energy budget are retained. The bound holds even if the scalars transfer energy to ordinary fluids. **No single specified GHRT action has passed all of the relevant tests.** The percentages in [the earlier ledger](24-audit-consensus-and-verification-2026-12-12.md) lack defined weights or a statistical meaning. This review records what each calculation establishes and what would change the decision.
+
+## 1. Decisions by physical test
+
+The [seven tests](10-falsification-tests.md) and [postulates](01-postulates.md) have different scopes. G7 applies only to the speculative continuity claim. Failure of an optional transition or continuity mechanism does not exclude every conformal scalar.
+
+| Test | Evidence at this revision | Decision and missing evidence |
+|---|---|---|
+| G1. Dimensions, frames, conservation | [Foundations](foundations/README.md) derive the conformal variation. [28](28-unified-action-and-ghost-stability.md) checks constant disformal coupling against independent Jordan transport. [03](03-higgs-vacuum-sector.md) places the explicit portal once. | **Conditional.** Adding direct Higgs dependence changes the matter variation. Use the same species masses in the force, clock and continuity equations. |
+| G2. Existence of solutions | [Sphere](ghrt-aspects-4-5-6-derivations.md), [halo profiles](29-nfw-dwarfs-and-nonlinear-halos.md), [noncompact](26-two-field-cdl-and-lorentzian-interior.md) and [compact](32-compact-cdl-and-continuation.md) solutions have specified boundary conditions and numerical checks. | **Examples found.** A dominant physical gravitational decay saddle and rate remain open. No uniqueness theorem or exhaustive branch search. |
+| G3. Stability and EFT | [25](25-eft-cutoff-and-radiative-stability-resolution.md) tests hierarchy and loops. [28](28-unified-action-and-ghost-stability.md) finds an unstable clock despite a Lorentzian metric. [33](33-heavy-singlet-dynamical-matching.md) tests dynamical matching. | **Several proposals fail.** The original thin-wall calibration fails the scale test. A small static error does not control the exponent. The fixed-mass dilaton lacks demonstrated protection. |
+| G4. Local gravity | [Screening](05-screening.md) and [29](29-nfw-dwarfs-and-nonlinear-halos.md) give conditional source and test-particle forces. [21](21-compton-phase-clock-observables.md) distinguishes universal lapse from clock ratios. | **Open.** Require the host environment, screened tracer and source, composition dependence, actual trajectories and appropriate observational uncertainties. |
+| G5. Thermal history | [30](30-coupled-reheating-and-baryogenesis.md) solves a two-fluid example and checks an analytic limit. The CP source in benchmark B violates the adopted EDM limit at the reference efficiency. | **Both the low-energy reservoir and the three compact interiors fail as hot histories under their stated assumptions.** Separate high-energy examples need a derived decay channel, thermalization, neutrinos, abundances, CP transport and primordial spectra. |
+| G6. Cosmological data | [Joint expansion and screening study](../research/expansion-screening-2026-12-12/README.md), [linear equations](topic7-linear-perturbations.md) and [variance integral](29-nfw-dwarfs-and-nonlinear-halos.md) supply diagnostics. | **Open.** A specified action, normalized spectrum, transfer functions, survey windows and a common likelihood with a reference cosmology are required by [22](22-parameter-fitting-falsifiability.md). |
+| G7. Entropy and causality | [13](13-intelligence-and-cosmic-continuity.md) bounds hypothetical information processing. [19](19-daughter-region-continuation.md) specifies the interior chart. | **Speculative.** A chart and a finite expansion do not define a state-transfer channel. No recovery protocol, global causal construction or entropy budget has been demonstrated. |
+
+## 2. Which results can be combined?
+
+**[DERIVATION]** For the minimal [Einstein-frame action](02-mathematical-framework.md), at fixed conserved dust number the mass rescaling gives $\rho_E=A\rho_{\ast}$, $\rho_{\ast}\propto a_E^{-3}$. Its derivative is $+\alpha\rho_E$ in the effective potential, consistent with $T_E=-\rho_E$ in $\Box\chi=U_{,\chi}-\alpha T_E$. The [trace analysis](04-trace-coupling.md) distinguishes ideal radiation from mass thresholds and anomalies. There is no microscopic friction coefficient in that equation. The [phase](08-time-compton-phase.md) of a single species cannot establish an anomaly in a dimensionless clock ratio.
+
+The following results use **different actions or initial data**. Transferring a number between rows would require matching the operators, normalization, state and approximation.
+
+| Calculation | Independent input | Result that can be used |
+|---|---|---|
+| Conformal symmetron with an even Jordan Higgs portal | Fixed transition epoch and no independent tree-level cancellation | For masses proportional to the Higgs expectation value the largest untuned correction to the leading conformal charge is $1.57\times10^{-54}$ of that charge. Tuning it away also removes that species' leading density trigger. See [03](03-higgs-vacuum-sector.md). |
+| Scalar–tensor flux example | Finite four-volume, fixed fluxes, fields and geometry, exponential form function | A constant shift can be absorbed locally. The first flux constraint then fails for any nonzero shift. This excludes exact invariance under those fixed conditions only. See [06](06-vacuum-degravitation.md) and [20](20-degravitation-sequestering-analysis.md). |
+| Flat sextic calibrated to a target rate | $\mathcal A=E_{\ast}^4$ and prescribed $H_\infty$ in [the historical scan](topic9-flat-o4-bounce-scan.md) | The static hierarchy criterion crosses 0.30 near $a=0.06588$. The [single-field determinant](27-one-loop-bounce-prefactor.md) changes the calibration. Survival in [18](18-phase-survival.md) still depends on the specified expansion, rate and wall trajectory. |
+| Flat switch plus heavy singlet | $a=0.020$, $M_S=\Lambda_6$, $\lambda_p=1$ and the same $f$ before and after matching | A 3.674% static potential difference at the sextic minimum accompanies $B=285.749\to319.978$. The exponential changes by a factor $1.36\times10^{-15}$. The determinant ratio remains unknown. [33](33-heavy-singlet-dynamical-matching.md) also resolves a negative radial mode. |
+| Gravitating clock plus switch | $F/M_{\rm Pl}=\sqrt{0.3}$, $w_0=0.10,0.15,0.20$ | [32](32-compact-cdl-and-continuation.md) gives $B/(F/E_F)^4=69.1633,52.6308,39.3320$. These coefficients cannot be inserted as physical exponents without $F/E_F$. Freezing the metric generates additional negative directions. |
+| Open interior and independent fluid benchmarks | Pole data in [32](32-compact-cdl-and-continuation.md), separate initial reservoir and width in [30](30-coupled-reheating-and-baryogenesis.md) | At $w_0=0.10$ only 1.855 accelerated e-folds occur after curvature subdominance by dimensionless time 40. For all three examples the maximum radiation energy stays below 0.302 times the potential floor. |
+| Isolated NFW excess in a static environment | $M/M_{\rm Pl}=10^{-4}$ and unscreened tracers | [29](29-nfw-dwarfs-and-nonlinear-halos.md) gives $F_\chi/F_N$ at twice the halo radius of 0.00104, 0.77452 and 1.79739 from the Milky Way model to the faint dwarf. These local forces differ from shell mass fractions. |
+
+## 3. Corrections that affect interpretation
+
+1. **Stability.** In [28](28-unified-action-and-ghost-stability.md), $\Delta=3/4$ and positive temporal kinetic energy coexist with $c_\sigma^2=-1/11$. The matter cone alone cannot certify stability. The [dilaton](25-eft-cutoff-and-radiative-stability-resolution.md) passes a reference PPN cut for small enough $\xi$. With fixed Jordan masses its vacuum energy still carries $A^4$.
+2. **Decay.** The [noncompact solver](26-two-field-cdl-and-lorentzian-interior.md) previously returned a negative action with default CLI inputs. Preserving the central offset and checking the outer derivative recovers a positive, mesh-converging branch. Use the [density thresholds](topic8-vpt-density-phase-diagram.md) to identify extrema, then solve the appropriate Euclidean problem. The [flat prefactor](27-one-loop-bounce-prefactor.md) now uses the finite local subtraction and common spectral shift. Counting Hawking–Moss harmonics cannot identify the physical spectrum of a nonconstant saddle. A turnaround is not evidence that a spacetime singularity has been reached.
+3. **Observables.** Single-mode growth is labeled $f(k)D(k)$. A top-hat variance requires a spectrum and a common physical epoch. Two approximate halo weightings give very different enhancements. Neither validates a nonlinear matter power spectrum. The [observational checklist](09-observational-constraints.md) remains applicable.
+4. **Hot history.** The corrected photon–Higgs contribution in [30](30-coupled-reheating-and-baryogenesis.md) bounds $|\eta_B|$ below $4.38\times10^{-12}$ for the specified single-source scaling and efficiency 0.02. This failure is conditional on the operator and absence of cancellations. [Thermal](topic-13-reheating-and-thermal-history.md), [portal](topic-14-higgs-portal-radiative-stability.md) and [CP](topic-15-cp-baryogenesis-edm.md) inputs must refer to the same fields before making a joint claim.
+
+## 4. Decision order for further work
+
+- **Core P1–P4.** Specify the full species-dependent effective action, including the vacuum counterterm prescription and explicit Higgs placement. Derive screened composition-dependent charges and a background from that same action. Reject points with the wrong density response, excessive threshold sensitivity under a stated tuning criterion, or unstable characteristics.
+- **Transition P5.** Derive the constrained second variation with lapse and shift, choose a regular domain at both poles and through the turning point of the scale factor, and verify gauge independence. Check the homogeneous limit and compare independent branches before computing a renormalized determinant. The [fixed-metric identity](32-compact-cdl-and-continuation.md) is a control for this calculation.
+- **Interior P6.** First require the model to evade the global energy obstruction in [32](32-compact-cdl-and-continuation.md). Match a derived energy transfer to the open equations while retaining curvature and total conservation. Test the exit, finite-temperature transition, perturbations and light-element abundances with the same parameters. Keep [P7](13-intelligence-and-cosmic-continuity.md) outside the fit.
+- **Inference.** Use [the comparison protocol](23-unification-architectures-comparison.md) and [roadmap](15-research-roadmap.md) to specify model choices, data, priors and rejection tests before interpreting a fit. The reference cosmological constants, target rate and source efficiencies are inputs.
+
+## 5. Scope and reproducibility
+
+This review covers the active theory, solver assumptions, numerical checks, notebooks, workflow, and the status of the research and historical materials. It follows the [concept](00-concept.md), [transition proposal](12-vpt-model-and-calculations.md), [cosmological questions](07-cosmology.md) and previous [corrections](14-audit-and-corrections-2026-11-21.md). The [earlier architecture audit](16-mathematical-audit-and-unification-architectures.md) is retained for comparison. No external master manuscript, exhaustive rederivation of every historical equation, independent replication of experimental data or peer review is implied.
+
+Run the [standard and scientific commands](../README.md#5-quickstart--reproduction). The [scientific tests](../tests/test_scientific_bounces.py) compare independent action formulas, the variation with respect to the vacuum offset, the translation Wronskian, virial and surface terms, grid refinement, and a spherical flux integral. [CI](../.github/workflows/ci.yml) now includes the default branch and the optional SciPy solvers. The [repository audit](../REPOSITORY_AUDIT.md) distinguishes executable material from the historical archive, manuscript scaffold and illustrative widget.
+
+### Local verification record
+
+| Environment or check | Observed result |
+|---|---|
+| Baseline Python 3.11.6 with pinned packages | 95 tests passed before the changes |
+| Revised Python 3.11.6 with standard library only | 105 passed, 12 optional numerical tests skipped |
+| Revised Python 3.11.6 with NumPy 2.3.5, SciPy 1.17.0, Matplotlib 3.10.8 | 117 passed, zero skipped |
+| CLI and notebook execution | All 15 standard and 3 scientific CLI examples ran. All 14 Python cells across three notebooks executed headlessly. |
+
+Counts describe software checks within the listed domains. They provide no probability for the physical hypotheses.

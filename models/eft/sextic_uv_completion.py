@@ -80,7 +80,14 @@ class HeavySingletUVResult:
     expansion_param_true: float
     m_phi_over_m_s: float
     m_true_over_m_s: float
-    uv_valid: bool
+    uv_valid: bool  # Static matching checks only
+
+    @property
+    def valley_kinetic_true(self) -> float:
+        """Induced metric 1 + (dS_eq/dphi)^2 at the sextic minimum."""
+        denominator = self.m_s_ev**2 + 0.5 * self.lambda_s_phi * self.phi_true_ev**2
+        slope = -self.mu_s_ev * self.m_s_ev**2 * self.phi_true_ev / denominator**2
+        return 1 + slope**2
 
 
 def _require_positive_finite(name: str, value: float) -> None:
@@ -167,6 +174,7 @@ def calibrate_eft_valid_window(
         raise ValueError("require e_star_ev > h_inf_ev for B_target > 0")
 
     b_target = 4.0 * math.log(e_star_ev / h_inf_ev) - math.log(eps)
+    _require_positive_finite("b_target", b_target)
     results: list[CalibrationPoint] = []
     for a in a_values:
         c_bounce, r_dimless = vpt_bounce_scan.bounce(a, h=h, rmax=rmax)
@@ -360,7 +368,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(
         f"m_phi/M_S={uv.m_phi_over_m_s:.4f}, m_true/M_S={uv.m_true_over_m_s:.4f}, "
         f"x_+={uv.expansion_param_true:.4f}, trunc_err={uv.truncation_error:.3%}, "
-        f"uv_valid={uv.uv_valid}"
+        f"static_uv_valid={uv.uv_valid}, Z_true={uv.valley_kinetic_true:.6f}"
     )
 
     diag_uv = analyze_sextic_eft(uv.a, uv.f_over_e_star, e_star_ev=uv.e_star_ev)

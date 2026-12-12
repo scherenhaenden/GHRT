@@ -15,6 +15,7 @@ from models.perturbations.linear_growth import (
     geff_over_gn,
     local_mass_squared,
     solve_growth,
+    smoothed_growth,
 )
 
 
@@ -28,6 +29,21 @@ def _load_conjunto_rows() -> dict[float, dict[str, float]]:
         for row in csv.DictReader(handle):
             rows[float(row["M_Mpl"])] = {k: float(v) for k, v in row.items()}
     return rows
+
+
+class WindowTests(unittest.TestCase):
+    def test_window_derivative_matches_finite_change(self):
+        def modes(time):
+            return [(k, 2 * k, math.exp(rate * time), rate)
+                    for k, rate in ((0.0001, 1), (0.02, 0.8), (0.1, 1.5), (1.0, 2))]
+        step = 1e-5
+        sigma, derivative = smoothed_growth(modes(0), 8 / 0.674)
+        right, left = [smoothed_growth(modes(t), 8 / 0.674)[0] for t in (step, -step)]
+        self.assertAlmostEqual(derivative, (right - left) / (2 * step), places=8)
+        self.assertGreater(derivative / sigma, 0.8)
+        self.assertLess(derivative / sigma, 2)
+        with self.assertRaises(ValueError):
+            smoothed_growth(modes(0)[::-1], 8)
 
 
 class SymmetronBackgroundTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 # 17 — Two-field Coleman–De Luccia bounce with gravity
 
-**Status:** setup and boundary-value specification; see [26 — Two-Field Gravitational CDL Bounce and Open-FLRW Interior](26-two-field-cdl-and-lorentzian-interior.md) and [models/two_field_cdl.py](../models/two_field_cdl.py) for the conditional Minkowski-to-AdS ($V_F = 0$) coupled $(\chi,\varphi,b)$ solver. Compact de Sitter ($V_F > 0$) two-field free-boundary CDL bounces and the 1-loop fluctuation determinant remain open. The equations below define the general calculation required; they do not imply that a regular solution exists for every chosen potential.
+**Status:** setup and boundary-value specification; see [26 — Two-Field Gravitational CDL Bounce and Open-FLRW Interior](26-two-field-cdl-and-lorentzian-interior.md) and [models/two_field_cdl.py](../models/two_field_cdl.py) for the conditional Minkowski-to-AdS ($V_F = 0$) coupled $(\chi,\varphi,b)$ solver. [32](32-compact-cdl-and-continuation.md) supplies a compact $V_F>0$ branch and finite-time continuation. The coupled physical spectrum, prefactor and hot history remain open. The equations below define the general calculation required; they do not imply that a regular solution exists for every chosen potential.
 
 ## 1. Minimal model and what is still unspecified
 
@@ -140,7 +140,7 @@ This continuation describes a candidate downward vacuum decay when the parent is
 
 ## 7. Minimum computational report
 
-A future result should provide (i) the full potential and numerical parameter file; (ii) false-vacuum Hessian and energies; (iii) solver, boundary conditions, constraint and scalar-equation residuals; (iv) convergence and branch comparison; (v) regulated, matched $B$ and uncertainty; (vi) the gauge-fixed fluctuation spectrum and negative-mode count; and (vii) Lorentzian continuation data only if it was actually performed. Until these are supplied, status remains **not computed**.
+A future result should provide (i) the full potential and numerical parameter file; (ii) false-vacuum Hessian and energies; (iii) solver, boundary conditions, constraint and scalar-equation residuals; (iv) convergence and branch comparison; (v) regulated, matched $B$ and uncertainty; (vi) the gauge-fixed fluctuation spectrum and negative-mode count; and (vii) Lorentzian continuation data only if it was actually performed. The numerical branches in [26](26-two-field-cdl-and-lorentzian-interior.md) and [32](32-compact-cdl-and-continuation.md) are conditional classical results. Item (vi) remains essential for interpreting them as decay saddles.
 
 ## References
 

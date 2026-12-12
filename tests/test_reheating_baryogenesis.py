@@ -1,6 +1,7 @@
 """Unit tests for coupled dynamical reheating, BBN T_RH, and baryogenesis/EDM."""
 from __future__ import annotations
 
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -8,6 +9,7 @@ import unittest
 
 from models.reheating_baryogenesis import (
     DE_LIMIT_E_CM,
+    _barrzee_loop_g,
     ETA_B_OBS,
     T_RH_BBN_MIN_GEV,
     evaluate_bbn_energy_deficit,
@@ -74,6 +76,35 @@ class TestReheatingBaryogenesis(unittest.TestCase):
         self.assertTrue(res_viable.passes_edm_bound_b)
         self.assertTrue(res_viable.jointly_viable_b)
         self.assertAlmostEqual(res_viable.eta_b_b, ETA_B_OBS, delta=0.5 * ETA_B_OBS)
+
+    def test_exact_radiation_like_decay_and_equality_event(self):
+        for fraction in (0, 0.1, 0.5):
+            r = solve_coupled_reheating(1e4, 1e-12, w_phi=1/3, initial_rad_fraction=fraction)
+            tau = math.log(2 * (1 - fraction)) / r.gamma_over_h_init
+            n_eq = 0.5 * math.log1p(2 * tau)
+            self.assertAlmostEqual(r.n_eq_crossover, n_eq, places=6)
+            self.assertAlmostEqual(r.t_eq_dynamical_gev / r.t_budget_gev,
+                                   math.exp(-n_eq) * 0.5**0.25, places=6)
+
+    def test_no_pass_on_unreached_extrapolated_temperature(self):
+        self.assertFalse(solve_coupled_reheating(max_e_folds=1).passes_bbn_t_rh)
+        self.assertFalse(solve_coupled_reheating(1, 1e-10).passes_bbn_t_rh)
+        with self.assertRaises(RuntimeError):
+            solve_coupled_reheating(max_steps=1)
+        with self.assertRaises(ValueError):
+            solve_coupled_reheating(g_star=0)
+
+    def test_photon_edm_normalization_and_sign_reversal(self):
+        self.assertAlmostEqual(2 * _barrzee_loop_g((163.3 / 126)**2), 2.76362, places=5)
+        plus = evaluate_cp_baryogenesis_and_edm()
+        minus = evaluate_cp_baryogenesis_and_edm(im_c_th=-1)
+        self.assertAlmostEqual(plus.d_e_barrzee_e_cm / plus.tilde_kappa_t / 1e-27, 9.357, places=3)
+        self.assertEqual(plus.d_e_barrzee_e_cm, minus.d_e_barrzee_e_cm)
+        self.assertEqual(plus.eta_b_b, -minus.eta_b_b)
+        self.assertAlmostEqual(plus.d_arg_mt_dz_max_gev * plus.wall_width_gev_inv,
+                               16 * plus.delta_theta_t / 27)
+        no_wash = evaluate_cp_baryogenesis_and_edm(gamma_wash_over_h=0)
+        self.assertAlmostEqual(plus.eta_b_a_ode / no_wash.eta_b_a_ode, -math.expm1(-0.1) / 0.1)
 
     def test_cli_runs_cleanly(self) -> None:
         proc = subprocess.run(

@@ -17,8 +17,8 @@ Potential:
 Note:
     This module computes conditional 2-field Minkowski->AdS (V_F = 0) CDL
     bounces and open-FLRW interior evolutions for the specified potential.
-    The 1-loop fluctuation determinant prefactor and compact de Sitter (V_F > 0)
-    two-field free-boundary CDL solver remain separate open tasks.
+    For compact de Sitter (V_F > 0) candidates see models.compact_cdl.
+    The gravitational fluctuation determinant remains open.
 """
 from __future__ import annotations
 
@@ -28,9 +28,9 @@ import math
 from typing import Sequence
 
 if __package__:
-    from .cdl_bounce import cdl_bounce as _one_field_cdl_bounce, shoot_cdl as _one_field_shoot_cdl
+    from .cdl_bounce import cdl_bounce as _one_field_cdl_bounce
 else:
-    from cdl_bounce import cdl_bounce as _one_field_cdl_bounce, shoot_cdl as _one_field_shoot_cdl
+    from cdl_bounce import cdl_bounce as _one_field_cdl_bounce
 
 
 @dataclass(frozen=True)
@@ -46,6 +46,8 @@ class TwoFieldParams:
     eps_g: float = 0.01
 
     def __post_init__(self) -> None:
+        if not math.isfinite(self.w0):
+            raise ValueError("w0 must be finite")
         if self.m_u2 <= 0.0 or not math.isfinite(self.m_u2):
             raise ValueError("m_u2 must be positive and finite")
         if self.lam_u < 0.0 or not math.isfinite(self.lam_u):
@@ -173,6 +175,7 @@ class TwoFieldCDLResult:
     u_excursion: float
     max_field_residual: float
     max_constraint_residual: float
+    tail_indicator: float
     converged: bool
     r_max: float
     r_grid: tuple[float, ...]
@@ -229,89 +232,19 @@ def _integrate_geometry_b(
 
 
 def _seed_one_field_profile(a_eff_f: float, eps_g: float, r_grid: list[float]) -> list[float]:
-    """Generate an exact nodeless 1-field x(r) seed on r_grid via 1D CDL shooting."""
-    yb = math.sqrt(2.0 * a_eff_f / (1.0 + math.sqrt(1.0 - 4.0 * a_eff_f)))
-    yt = math.sqrt((1.0 + math.sqrt(1.0 - 4.0 * a_eff_f)) / 2.0)
-    y_zero = math.sqrt(12.0 * a_eff_f / (3.0 + math.sqrt(9.0 - 48.0 * a_eff_f)))
-    rmax_shoot = max(r_grid[-1], 2500.0)
-    h_shoot = 0.025
-
-    hi = math.log(yt - 0.5 * (yb + y_zero))
-    stride = 1.0
-    lo = hi
-    min_log = min(hi, math.log(1e-280))
-    while hi > min_log:
-        trial = max(hi - stride, min_log)
-        shot = _one_field_shoot_cdl(a_eff_f, eps_g, math.exp(trial), h_shoot, rmax_shoot)
-        if shot.status == "over":
-            lo = trial
-            break
-        if shot.status == "under":
-            hi = trial
-            stride *= 2.0
-        else:
-            stride *= 0.5
-    for _ in range(80):
-        if hi - lo < 5e-14:
-            break
-        mid = 0.5 * (lo + hi)
-        shot = _one_field_shoot_cdl(a_eff_f, eps_g, math.exp(mid), h_shoot, rmax_shoot)
-        if shot.status == "over":
-            lo = mid
-        elif shot.status == "under":
-            hi = mid
-        else:
-            break
-
-    x0_seed = yt - math.exp(hi)
-    # Integrate forward with RK4 up to turning point, then join decaying Yukawa tail
-    def w_1d(y: float) -> float:
-        return y * y * (0.5 * a_eff_f - 0.25 * y * y + y * y * y * y / 6.0)
-
-    def wp_1d(y: float) -> float:
-        return y * (a_eff_f - y * y + y ** 4)
-
-    r_vals = [0.0]
-    y_vals = [x0_seed]
-    r = h_shoot
-    y = x0_seed + (wp_1d(x0_seed) / 8.0) * r * r
-    yp = (wp_1d(x0_seed) / 4.0) * r
-    b = r - (eps_g * w_1d(x0_seed) / 6.0) * r ** 3
-    bp = 1.0 - 0.5 * eps_g * w_1d(x0_seed) * r * r
-    r_vals.append(r)
-    y_vals.append(y)
-
-    while r < r_grid[-1]:
-        def deriv(rr: float, yy: float, yyp: float, bb: float, bbp: float) -> tuple[float, float, float, float]:
-            fric = 3.0 * bbp / bb
-            return (
-                yyp,
-                wp_1d(yy) - fric * yyp,
-                bbp,
-                -eps_g * bb * (yyp * yyp + w_1d(yy)),
-            )
-
-        k1 = deriv(r, y, yp, b, bp)
-        k2 = deriv(r + 0.5 * h_shoot, y + 0.5 * h_shoot * k1[0], yp + 0.5 * h_shoot * k1[1], b + 0.5 * h_shoot * k1[2], bp + 0.5 * h_shoot * k1[3])
-        k3 = deriv(r + 0.5 * h_shoot, y + 0.5 * h_shoot * k2[0], yp + 0.5 * h_shoot * k2[1], b + 0.5 * h_shoot * k2[2], bp + 0.5 * h_shoot * k2[3])
-        k4 = deriv(r + h_shoot, y + h_shoot * k3[0], yp + h_shoot * k3[1], b + h_shoot * k3[2], bp + h_shoot * k3[3])
-        y += (h_shoot / 6.0) * (k1[0] + 2.0 * k2[0] + 2.0 * k3[0] + k4[0])
-        yp += (h_shoot / 6.0) * (k1[1] + 2.0 * k2[1] + 2.0 * k3[1] + k4[1])
-        b += (h_shoot / 6.0) * (k1[2] + 2.0 * k2[2] + 2.0 * k3[2] + k4[2])
-        bp += (h_shoot / 6.0) * (k1[3] + 2.0 * k2[3] + 2.0 * k3[3] + k4[3])
-        r += h_shoot
-        if y <= 0.0 or yp > 0.0:
-            break
-        r_vals.append(r)
-        y_vals.append(y)
-
+    """Interpolate the validated 1-field trajectory without losing the central offset."""
+    profile: list[tuple[float, float]] = []
+    seed = _one_field_cdl_bounce(a_eff_f, eps_g, rmax=max(2500, r_grid[-1]), profile=profile)
+    if not seed.radius < r_grid[-1]:
+        raise RuntimeError("Seed wall lies outside the domain. Increase r_max.")
+    r_vals, y_vals = zip(*profile)
     mass = math.sqrt(a_eff_f)
     r_turn, y_turn = r_vals[-1], y_vals[-1]
     out: list[float] = []
     idx = 0
     for rg in r_grid:
         if rg >= r_turn:
-            out.append(y_turn * (r_turn / rg) * math.exp(-mass * (rg - r_turn)) if rg > 0.0 else x0_seed)
+            out.append(y_turn * (r_turn / rg)**1.5 * math.exp(-mass * (rg - r_turn)))
         else:
             while idx + 1 < len(r_vals) and r_vals[idx + 1] < rg:
                 idx += 1
@@ -434,7 +367,7 @@ def solve_two_field_cdl(
     *,
     h: float = 0.05,
     r_max: float = 80.0,
-    n_homotopy: int = 5,
+    n_homotopy: int = 12,
     tol: float = 1e-9,
 ) -> TwoFieldCDLResult:
     """Solve the coupled 2-field (x, u, b) O(4) gravitational CDL bounce (V_F = 0 -> AdS).
@@ -444,8 +377,12 @@ def solve_two_field_cdl(
     """
     if params is None:
         params = TwoFieldParams()
+    if not (0 < h < r_max < math.inf and n_homotopy >= 1 and 0 < tol < 1):
+        raise ValueError("Require 0 < h < r_max, n_homotopy >= 1 and 0 < tol < 1")
     if params.w0 != 0.0:
         raise ValueError("Minkowski false-vacuum solver requires w0 == 0.0 (V_F = 0).")
+    if params.kappa > 0 and params.lam_u == 0:
+        raise ValueError("Unbounded potential along u for sufficiently large x")
     a_fv = params.a_eff_false
     if not 0.0 < a_fv < 3.0 / 16.0:
         raise ValueError(f"False-vacuum effective a_eff(u_f)={a_fv} must lie in (0, 3/16).")
@@ -509,6 +446,21 @@ def solve_two_field_cdl(
         0.5 * h_actual * (integrand[i] + integrand[i + 1]) for i in range(len(r_grid) - 1)
     )
 
+    if not (math.isfinite(action) and action > 0 and w_potential(x_cur[0], u_cur[0], params) < 0):
+        raise RuntimeError("Invalid noncompact action or central energy. Check branch and cutoff.")
+
+    # Dirichlet values alone cannot distinguish a resolved tail from a wall
+    # pinned to the box. Compare the scale of the boundary derivative terms to B.
+    end_x = (x_cur[-1] - x_cur[-2]) / h_actual
+    end_u = (u_cur[-1] - u_cur[-2]) / h_actual
+    tail = math.pi**2 * b_cur[-1]**3 * (
+        end_x**2 / math.sqrt(a_fv) + end_u**2 / math.sqrt(params.m_u2)
+    ) / action
+    if not tail < 1e-4:
+        raise RuntimeError(f"Unresolved outer tail ({tail:.3g}). Increase r_max.")
+    if not max_c_res < 1e-4:
+        raise RuntimeError(f"Unresolved constraint ({max_c_res:.3g}). Refine the radial mesh.")
+
     # Half-amplitude radius for x
     target_x = 0.5 * x_cur[0]
     radius_x50 = math.nan
@@ -528,6 +480,7 @@ def solve_two_field_cdl(
         u_excursion=u_exc,
         max_field_residual=max_f_res,
         max_constraint_residual=max_c_res,
+        tail_indicator=tail,
         converged=converged,
         r_max=r_max,
         r_grid=tuple(r_grid),
@@ -559,6 +512,7 @@ class OpenFLRWResult:
 
     outcome: str
     e_folds_accelerated: float
+    e_folds_after_curvature: float
     t_final: float
     a_final: float
     max_constraint_residual: float
@@ -581,6 +535,8 @@ def evolve_open_flrw(
     series at ``t_start`` and fixed-step RK4 integration while monitoring the
     open Friedmann constraint ``(a_dot/a)^2 - 1/a^2 - eps_g * (0.5*(u_dot^2+x_dot^2) + W)``.
     """
+    if not all(map(math.isfinite, (x0, u0, t_start, t_max, dt))):
+        raise ValueError("Require finite initial fields and integration times")
     if t_start <= 0.0 or t_max <= t_start or dt <= 0.0:
         raise ValueError("Require 0 < t_start < t_max and dt > 0.")
 
@@ -622,8 +578,23 @@ def evolve_open_flrw(
     samples: list[OpenFLRWSample] = []
     max_c_res = constraint_res(state)
     outcome = "OPEN_EXPANDING"
-    a_accel_start: float | None = None
-    a_accel_end: float | None = None
+    e_folds = 0.0
+    e_folds_after_curvature = 0.0
+
+    def margins(st):
+        a_v, _, x_v, xd_v, u_v, ud_v = st
+        v2 = xd_v**2 + ud_v**2
+        w = w_potential(x_v, u_v, params)
+        # a'' > 0 and scalar energy term > 1/a^2, respectively.
+        return params.eps_g * (w - v2), params.eps_g * a_v**2 * (0.5 * v2 + w) - 1
+
+    def positive_interval(start, end):
+        if start > 0 and end > 0:
+            return 0.0, 1.0
+        if start <= 0 and end <= 0:
+            return 0.0, 0.0
+        zero = start / (start - end)
+        return (0.0, zero) if start > 0 else (zero, 1.0)
 
     def record(t_val: float, st: tuple[float, float, float, float, float, float], c_r: float) -> None:
         samples.append(
@@ -659,11 +630,14 @@ def evolve_open_flrw(
             state[j] + (h_step / 6.0) * (k1[j] + 2.0 * k2[j] + 2.0 * k3[j] + k4[j])
             for j in range(6)
         )
+        if not all(map(math.isfinite, next_state)):
+            raise RuntimeError("Nonfinite open-FLRW state. Check parameters and refine dt.")
+        previous = state
         t += h_step
         state = next_state  # type: ignore[assignment]
 
         if state[0] <= 0.0 or state[1] <= 0.0:
-            outcome = "ADS_BIG_CRUNCH"
+            outcome = "TURNAROUND"
             c_r = constraint_res(state) if state[0] > 0.0 else max_c_res
             max_c_res = max(max_c_res, c_r)
             if state[0] > 0.0:
@@ -673,25 +647,25 @@ def evolve_open_flrw(
         c_r = constraint_res(state)
         max_c_res = max(max_c_res, c_r)
 
-        # Track accelerated expansion (a_ddot > 0)
-        a_dd = derivs(state)[1]
-        if a_dd > 0.0:
-            if a_accel_start is None:
-                a_accel_start = state[0]
-            a_accel_end = state[0]
+        # Sum separate intervals, interpolating sign changes within a step.
+        accel0, density0 = margins(previous)
+        accel1, density1 = margins(state)
+        left, right = positive_interval(accel0, accel1)
+        low, high = positive_interval(density0, density1)
+        dn = math.log(state[0] / previous[0])
+        e_folds += (right - left) * dn
+        e_folds_after_curvature += max(0.0, min(high, right) - max(low, left)) * dn
 
         if step_idx % stride == 0 or t >= t_max - 1e-12:
             record(t, state, c_r)
 
-    e_folds = 0.0
-    if a_accel_start is not None and a_accel_end is not None and a_accel_end > a_accel_start > 0.0:
-        e_folds = math.log(a_accel_end / a_accel_start)
-        if outcome == "OPEN_EXPANDING" and e_folds > 1.0:
-            outcome = "INFLATING_INTERIOR"
+    if outcome == "OPEN_EXPANDING" and margins(state)[0] > 0:
+        outcome = "ACCELERATING_AT_END"
 
     return OpenFLRWResult(
         outcome=outcome,
         e_folds_accelerated=e_folds,
+        e_folds_after_curvature=e_folds_after_curvature,
         t_final=t,
         a_final=state[0],
         max_constraint_residual=max_c_res,
@@ -719,15 +693,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(f"[DERIVATION] Coupled 2-field CDL bounce (a_eff_false={p.a_eff_false:.6f}, kappa={p.kappa}, eps_g={p.eps_g})")
     res = solve_two_field_cdl(p, h=args.h, r_max=args.r_max)
     print(
-        f"CDL 2-field: B={res.action:.6g}, R50_x={res.radius_x50:.4f}, "
+        f"CDL 2-field: B/(F/E_F)^4={res.action:.6g}, R50_x={res.radius_x50:.4f}, "
         f"x0={res.x0:.6f}, u0={res.u0:.6f}, max|u-u_f|={res.u_excursion:.3e}, "
-        f"field_res={res.max_field_residual:.3e}, constr_res={res.max_constraint_residual:.3e}"
+        f"field_res={res.max_field_residual:.3e}, constr_res={res.max_constraint_residual:.3e}, "
+        f"tail_indicator={res.tail_indicator:.3e}"
     )
 
     flrw = evolve_open_flrw(res.x0, res.u0, p, t_max=args.t_max)
     print(
         f"Open-FLRW continuation: outcome={flrw.outcome}, t_final={flrw.t_final:.4f}, "
         f"a_final={flrw.a_final:.4e}, N_accel={flrw.e_folds_accelerated:.4f}, "
+        f"N_accel_after_curvature={flrw.e_folds_after_curvature:.4f}, "
         f"max_constr_res={flrw.max_constraint_residual:.3e}"
     )
     return 0

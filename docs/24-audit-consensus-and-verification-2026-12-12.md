@@ -1,5 +1,8 @@
 # 24 — Consensus Audit, Verification Ledger & Roadmap Paths (2026-12-12)
 
+> [!WARNING]
+> Historical planning record. The branch and verification sections cover different revisions. The percentages have no defined weighting or empirical interpretation. The claims about naturalness, the prefactor, compact solutions, stability and small-scale growth are superseded by the [project review](31-project-review.md) and its referenced calculations. Use the [current reproduction commands](../README.md#5-quickstart--reproduction).
+
 **Branch:** `feat/ghrt-hardening-and-solvers` (branched from `master` at `136316a`).  
 **Status:** `[AUDIT]` / `[VERIFICATION LEDGER]` — Consolidates every change made on 2026-12-12, the 6-agent consensus findings on frames, dimensions, coupling during tests, quantum fluctuations, EFT validity, and numerical discretization, plus exact reproduction commands so every claim is independently verifiable (*überprüfbar*).
 

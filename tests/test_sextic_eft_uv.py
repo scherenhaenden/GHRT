@@ -57,6 +57,8 @@ class SexticEFTDiagnosticsTests(unittest.TestCase):
         self.assertLess(valid.m_false_over_lambda6, 0.3)
         self.assertLess(valid.y_true, 1.0)
 
+        self.assertEqual(calibrate_eft_valid_window((0.08,))[0].eft.status, "EFT_MARGINAL")
+
         # Marginal regime: 0.3 <= max(m/Lambda_6) < 1.0 and perturbative.
         marginal = analyze_sextic_eft(0.100, 0.924)
         self.assertEqual(marginal.status, "EFT_MARGINAL")

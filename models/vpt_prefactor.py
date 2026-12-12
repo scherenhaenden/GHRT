@@ -9,7 +9,7 @@ of the dimensionless sextic potential W(y; a) = a*y^2/2 - y^4/4 + y^6/6:
 
 using radial multipole Gelfand-Yaglom ratios R_l(r) = psi_l(r) / psi_l^{FV}(r)
 for l = 0, 1, ..., L_max, with Miller's backward recurrence for I_{l+2}/I_{l+1}
-and Dunne-Min MS-bar 1st/2nd-order Born UV subtraction in d = 4 - 2*eps.
+and Dunne-Kirsten Eq. (1.10) for d = 4. See docs/27 for finite-cutoff limitations.
 """
 from __future__ import annotations
 
@@ -20,10 +20,10 @@ from typing import Sequence
 
 if __package__:
     from . import vpt_benchmark as benchmark
-    from .vpt_bounce_scan import DEGENERACY, bounce, extrema, shoot, w
+    from .vpt_bounce_scan import DEGENERACY, bounce_with_offset, extrema
 else:
     import vpt_benchmark as benchmark
-    from vpt_bounce_scan import DEGENERACY, bounce, extrema, shoot, w
+    from vpt_bounce_scan import DEGENERACY, bounce_with_offset, extrema
 
 
 def _d2w_dy2(y: float, a: float) -> float:
@@ -64,40 +64,17 @@ def extract_bounce_profile(a: float, h: float = 0.025, rmax: float = 2500.0) -> 
     """Locate the O(4) bounce and return its radial profile (r, y, y')."""
     if not 0.0 < a < DEGENERACY:
         raise ValueError("require 0 < a < 3/16")
-    action, radius = bounce(a, h=h, rmax=rmax)
+    action, radius, x0 = bounce_with_offset(a, h=h, rmax=rmax)
     yb, yt = extrema(a)
-    y_zero = math.sqrt(12.0 * a / (3.0 + math.sqrt(9.0 - 48.0 * a)))
-    hi = math.log(yt - 0.5 * (yb + y_zero))
-    lo = hi
-    stride = 1.0
-    min_log = min(hi, math.log(1e-280))
-    while hi > min_log:
-        trial = max(hi - stride, min_log)
-        shot = shoot(a, math.exp(trial), h, rmax)
-        if shot.status == "over":
-            lo = trial
-            break
-        if shot.status == "under":
-            hi = trial
-            stride *= 2.0
-        else:
-            stride *= 0.5
-    for _ in range(90):
-        if hi - lo < 5e-14:
-            break
-        mid = 0.5 * (lo + hi)
-        shot = shoot(a, math.exp(mid), h, rmax)
-        if shot.status == "over":
-            lo = mid
-        elif shot.status == "under":
-            hi = mid
-        else:
-            break
 
-    x0 = math.exp(hi)
+    def force(xv: float) -> float:
+        # Keep the factorized force used by the shot, including near the true vacuum.
+        yv = yt - xv
+        return xv * yv * (yv * yv - yb * yb) * (2 * yt - xv)
+
     y0 = yt - x0
     z0 = y0 * y0
-    c2 = -_dw_dy(y0, a) / 8.0
+    c2 = force(x0) / 8.0
     c4 = (a - 3.0 * z0 + 5.0 * z0 * z0) * c2 / 24.0
 
     r_vals = [0.0]
@@ -110,10 +87,6 @@ def extract_bounce_profile(a: float, h: float = 0.025, rmax: float = 2500.0) -> 
     r_vals.append(r)
     y_vals.append(yt - x)
     yp_vals.append(-v)
-
-    def force(xv: float) -> float:
-        yv = yt - xv
-        return -_dw_dy(yv, a)
 
     while r < rmax:
         a1, b1 = v, force(x) - 3.0 * v / r
@@ -133,6 +106,8 @@ def extract_bounce_profile(a: float, h: float = 0.025, rmax: float = 2500.0) -> 
         y_vals.append(yv)
         yp_vals.append(-v)
 
+    if y_vals[-1] > 1e-5 * math.sqrt(a) or not math.isfinite(y_vals[-1]):
+        raise RuntimeError("Profile tail unresolved for fluctuation calculation")
     return BounceProfile(
         a=a,
         action=action,
@@ -143,91 +118,74 @@ def extract_bounce_profile(a: float, h: float = 0.025, rmax: float = 2500.0) -> 
     )
 
 
-def _integrate_multipole_ratio(prof: BounceProfile, ell: int, delta_shift: float = 0.0) -> tuple[float, float]:
-    """Integrate radial Gelfand-Yaglom ratio R_ell(r) and Born-1 log term.
+def _integrate_multipole_ratio(prof: BounceProfile, ell: int, delta_shift: float = 0.0) -> tuple[float, int]:
+    """Shift both operators by lambda. Return the ratio and sampled radial node count."""
+    mass2 = prof.a + delta_shift
+    mass = math.sqrt(mass2)
+    r_grid, y, yp = prof.r_grid, prof.y_grid, prof.yp_grid
+    h = r_grid[1]
+    y0 = y[0]
+    v0 = _d2w_dy2(y0, prof.a) - prof.a
+    v2 = (-6 * y0 + 20 * y0**3) * _dw_dy(y0, prof.a) / 8
+    c2 = v0 / (4 * (ell + 2))
+    c4 = (v2 + (v0 - 2 * mass2 / (ell + 2)) * c2) / (8 * (ell + 3))
+    value = 1 + h**2 * (c2 + h**2 * c4)
+    slope = h * (2 * c2 + 4 * h**2 * c4)
+    nodes = 0
 
-    Returns ``(R_ell(r_end), S_ell_born1)`` where ``delta_shift`` shifts the
-    operator by ``delta_shift`` (used for numerical zero-mode extraction at l=1).
-    """
-    a = prof.a
-    mass = math.sqrt(a)
-    r_grid = prof.r_grid
-    y_grid = prof.y_grid
-    n = len(r_grid)
+    def friction(r: float) -> float:
+        return (3 + 2 * ell) / r + 2 * mass * bessel_i_ratio(ell + 1, mass * r)
 
-    def dv(idx: int) -> float:
-        return _d2w_dy2(y_grid[idx], a) - a + delta_shift
+    f0 = friction(h)
+    dv0 = _d2w_dy2(y[1], prof.a) - prof.a
+    for i in range(1, len(r_grid) - 1):
+        r0, width = r_grid[i], r_grid[i + 1] - r_grid[i]
+        # Cubic Hermite field interpolation prevents an O(h^2) error amplified by L^2.
+        dy = y[i + 1] - y[i]
+        b1 = width * yp[i]
+        b2 = 3 * dy - 2 * b1 - width * yp[i + 1]
+        b3 = b1 + width * yp[i + 1] - 2 * dy
 
-    # Regular Taylor start at r_1 = h
-    h = r_grid[1] - r_grid[0]
-    dv0 = dv(0)
-    r2_c = dv0 / (4.0 + 2.0 * ell)
-    r_val = 1.0 + r2_c * h * h
-    rp_val = 2.0 * r2_c * h
+        def potential(t: float) -> float:
+            v = y[i] + t * (b1 + t * (b2 + t * b3))
+            return v * v * (5 * v * v - 3)
 
-    # Also track first-order Born term S_1(ell) via Wronskian integral:
-    # S_1(ell) = int_0^inf r * dv(r) * I_{ell+1}(m r) * K_{ell+1}(m r) dr
-    # Using large-r asymptotic 2*(ell+1)*I*K -> r / sqrt(r^2 + ...) or exact step-wise
-    # Here we integrate the exact linearised Born ODE: R1'' + F(r) R1' = dv(r) with R1(0)=0!
-    b1_val = r2_c * h * h
-    b1p_val = 2.0 * r2_c * h
+        n_sub = max(1, math.ceil(((3 + 2 * ell) / r0 + 2 * mass) * width / 0.8))
+        step = width / n_sub
+        for j in range(n_sub):
+            tm, t1 = (j + 0.5) / n_sub, (j + 1) / n_sub
+            fm, f1 = friction(r0 + tm * width), friction(r0 + t1 * width)
+            dvm, dv1 = potential(tm), potential(t1)
+            k1, l1 = slope, dv0 * value - f0 * slope
+            k2 = slope + 0.5 * step * l1
+            l2 = dvm * (value + 0.5 * step * k1) - fm * k2
+            k3 = slope + 0.5 * step * l2
+            l3 = dvm * (value + 0.5 * step * k2) - fm * k3
+            k4 = slope + step * l3
+            l4 = dv1 * (value + step * k3) - f1 * k4
+            old = value
+            value += step / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+            slope += step / 6 * (l1 + 2 * l2 + 2 * l3 + l4)
+            nodes += (old < 0) != (value < 0)
+            dv0, f0 = dv1, f1
+    return value, nodes
 
-    for i in range(1, n - 1):
-        r0 = r_grid[i]
-        r1 = r_grid[i + 1]
-        full_step = r1 - r0
-        dv_0 = dv(i)
-        dv_1 = dv(i + 1)
 
-        # Sub-step near r=0 where the centrifugal friction (3 + 2*ell)/r * full_step exceeds RK4 stability
-        n_sub = max(1, int(math.ceil(((3.0 + 2.0 * ell) / r0 + 2.0 * mass) * full_step / 0.8)))
-        step = full_step / n_sub
-        for sub in range(n_sub):
-            t0 = sub / n_sub
-            tm = (sub + 0.5) / n_sub
-            t1 = (sub + 1.0) / n_sub
-            rs0 = r0 + t0 * full_step
-            rsm = r0 + tm * full_step
-            rs1 = r0 + t1 * full_step
-            dvs0 = dv_0 + t0 * (dv_1 - dv_0)
-            dvsm = dv_0 + tm * (dv_1 - dv_0)
-            dvs1 = dv_0 + t1 * (dv_1 - dv_0)
-
-            f0 = (3.0 + 2.0 * ell) / rs0 + 2.0 * mass * bessel_i_ratio(ell + 1, mass * rs0)
-            fm = (3.0 + 2.0 * ell) / rsm + 2.0 * mass * bessel_i_ratio(ell + 1, mass * rsm)
-            f1 = (3.0 + 2.0 * ell) / rs1 + 2.0 * mass * bessel_i_ratio(ell + 1, mass * rs1)
-
-            # RK4 for both R_ell and Born-1 B_1(r)
-            k1_r, k1_rp = rp_val, dvs0 * r_val - f0 * rp_val
-            k1_b, k1_bp = b1p_val, dvs0 - f0 * b1p_val
-
-            r_m1 = r_val + 0.5 * step * k1_r
-            rp_m1 = rp_val + 0.5 * step * k1_rp
-            b_m1 = b1_val + 0.5 * step * k1_b
-            bp_m1 = b1p_val + 0.5 * step * k1_bp
-            k2_r, k2_rp = rp_m1, dvsm * r_m1 - fm * rp_m1
-            k2_b, k2_bp = bp_m1, dvsm - fm * bp_m1
-
-            r_m2 = r_val + 0.5 * step * k2_r
-            rp_m2 = rp_val + 0.5 * step * k2_rp
-            b_m2 = b1_val + 0.5 * step * k2_b
-            bp_m2 = b1p_val + 0.5 * step * k2_bp
-            k3_r, k3_rp = rp_m2, dvsm * r_m2 - fm * rp_m2
-            k3_b, k3_bp = bp_m2, dvsm - fm * bp_m2
-
-            r_e = r_val + step * k3_r
-            rp_e = rp_val + step * k3_rp
-            b_e = b1_val + step * k3_b
-            bp_e = b1p_val + step * k3_bp
-            k4_r, k4_rp = rp_e, dvs1 * r_e - f1 * rp_e
-            k4_b, k4_bp = bp_e, dvs1 - f1 * bp_e
-
-            r_val += (step / 6.0) * (k1_r + 2.0 * k2_r + 2.0 * k3_r + k4_r)
-            rp_val += (step / 6.0) * (k1_rp + 2.0 * k2_rp + 2.0 * k3_rp + k4_rp)
-            b1_val += (step / 6.0) * (k1_b + 2.0 * k2_b + 2.0 * k3_b + k4_b)
-            b1p_val += (step / 6.0) * (k1_bp + 2.0 * k2_bp + 2.0 * k3_bp + k4_bp)
-
-    return r_val, b1_val
+def _counterterms(prof: BounceProfile, mu: float) -> tuple[float, float, float]:
+    """Dunne & Kirsten (hep-th/0607066), Eq. (1.10), including the local finite term."""
+    # The discarded last sample, if any, lies in the resolved exponential tail.
+    end = 2 * ((len(prof.r_grid) - 1) // 2)
+    sums = [[], [], []]
+    for i in range(1, end + 1):
+        r, y = prof.r_grid[i], prof.y_grid[i]
+        v = y**2 * (5 * y**2 - 3)
+        weight = 1 if i == end else (4 if i % 2 else 2)
+        sums[0].append(weight * r * v / 2)
+        local = weight * r**3 * v * (v + 2 * prof.a) / 8
+        sums[1].append(local)
+        sums[2].append(-local * (math.log(mu * r / 2) + 0.5772156649015329 + 1))
+    first, second, finite = [math.fsum(t) * prof.r_grid[1] / 3 for t in sums]
+    return first, second, finite
 
 
 @dataclass(frozen=True)
@@ -236,6 +194,7 @@ class OneLoopPrefactorResult:
     action_coeff: float
     radius_50: float
     l_max: int
+    r0_nodes: int
     r0_negative_mode: float
     r1_zero_mode_residual: float
     r1_prime_zero_removed: float
@@ -253,68 +212,37 @@ def compute_one_loop_prefactor(
     h: float = 0.05,
     rmax: float = 600.0,
 ) -> OneLoopPrefactorResult:
-    """Compute the 1-loop MS-bar renormalized prefactor A/E_*^4 at scale mu = m_FV."""
+    """Estimate the flat determinant at mu=m_FV with an explicit partial-wave cutoff."""
+    if l_max < 2 or (f_over_e_star is not None and not 0 < f_over_e_star < math.inf):
+        raise ValueError("Require l_max >= 2 and a finite positive f/E_*")
     prof = extract_bounce_profile(a, h=h, rmax=rmax)
-    mass = math.sqrt(a)
-
-    # 1. ell = 0: single negative mode (R_0 < 0)
-    r0_end, b1_0 = _integrate_multipole_ratio(prof, 0)
-    if r0_end >= 0.0:
-        raise RuntimeError(f"Expected negative mode for ell=0, got R_0={r0_end}")
-
-    # 2. ell = 1: translational zero modes (R_1(inf) -> 0).
-    # Extract R'_1 = -dR_1/d(delta_shift)|_{0} via central difference in dimensionless eigenvalue shift
-    r1_end, _ = _integrate_multipole_ratio(prof, 1, delta_shift=0.0)
+    first, second, finite = _counterterms(prof, math.sqrt(a))
+    r0_end, nodes = _integrate_multipole_ratio(prof, 0)
+    if nodes != 1 or r0_end >= 0:
+        raise RuntimeError(f"Unresolved radial negative mode: nodes={nodes}, R_0={r0_end}")
+    r1_end, _ = _integrate_multipole_ratio(prof, 1)
     eps_lam = 1e-5 * a
-    r1_plus, _ = _integrate_multipole_ratio(prof, 1, delta_shift=eps_lam)
-    r1_minus, _ = _integrate_multipole_ratio(prof, 1, delta_shift=-eps_lam)
-    # R_1(inf; lam) ~ -lam * R1_prime_factor (in units where operator eigenvalue is lam > 0 for +delta_shift)
-    # Note: d^2 psi / dr^2 + ... = (W'' - a + lam) psi -> positive delta_shift increases eigenvalue,
-    # Wait: R_1(lam=0) = 0; for lam > 0, R_1 > 0, so det'(1)/det(1) = dR_1/d(delta_shift)|_0 > 0.
-    r1_prime = (r1_plus - r1_minus) / (2.0 * eps_lam)
-    if r1_prime <= 0.0:
-        raise RuntimeError(f"Unexpected non-positive zero-mode derivative R1'={r1_prime}")
-
-    # 3. Radial integrals of Delta V'' for MS-bar UV subtraction (Dunne-Min 2005, d=4-2*eps, mu = m)
-    # int_0^inf r^3 (Delta V'')^2 dr enters the 2nd-order UV pole
-    int_dv2 = 0.0
-    for i in range(len(prof.r_grid) - 1):
-        r0, r1 = prof.r_grid[i], prof.r_grid[i + 1]
-        dv0 = _d2w_dy2(prof.y_grid[i], a) - a
-        dv1 = _d2w_dy2(prof.y_grid[i + 1], a) - a
-        int_dv2 += 0.5 * (r1 - r0) * (r0 ** 3 * dv0 * dv0 + r1 ** 3 * dv1 * dv1)
-
-    # MS-bar finite remainder from O(4) heat-kernel / Dunne-Min (mu = m):
-    # Sum_{l=0}^L (l+1)^2 [ ln |R_l| - B1_l - B2_l ] + UV_analytic_finite(mu=m)
-    # For l >= 2, B1_l is the exact 1st-order Born subtraction; the 2nd-order UV tail scales as
-    # (l+1)^2 * [ ln R_l - B1_l ] -> - int_dv2 / (8 * (l+1)) for large l.
-    sum_log_ren = math.log(abs(r0_end)) - b1_0 + 4.0 * math.log(r1_prime)
-    # Subtract the l=0,1 asymptotic UV counterterm pieces and sum l=2..L_max
-    uv_coeff = int_dv2 / 8.0
-    # Add Dunne-Min analytic MS-bar finite piece for l=0,1 subtracted: + uv_coeff * (1 + 1/2)
-    sum_log_ren += uv_coeff * (1.0 + 0.5)
-
+    plus, _ = _integrate_multipole_ratio(prof, 1, eps_lam)
+    minus, _ = _integrate_multipole_ratio(prof, 1, -eps_lam)
+    r1_prime = (plus - minus) / (2 * eps_lam)
+    if r1_prime <= 0 or abs(r1_end) > 1e-5:
+        raise RuntimeError("Unresolved translational zero mode. Reduce the radial step.")
+    # All waves, including ell=1 with the zero removed, get the same UV terms.
+    logs = [math.log(abs(r0_end)), math.log(r1_prime)]
     for ell in range(2, l_max + 1):
-        r_l, b1_l = _integrate_multipole_ratio(prof, ell)
-        if r_l <= 0.0:
-            raise RuntimeError(f"Unexpected negative mode at ell={ell}: R_l={r_l}")
-        deg = (ell + 1) ** 2
-        # 1st-order Born subtraction + 2nd-order Dunne-Min UV subtraction (1/(l+1))
-        # Using 1/(ell+1) matches the large-l asymptotic of deg*(ln R_l - b1_l)
-        term = deg * (math.log(r_l) - b1_l) + uv_coeff / (ell + 1)
-        sum_log_ren += term
-
-    # MS-bar counterterm finite constant at mu = m: -int_dv2 / 8 * (1 + ln(4) - gamma_E?)
-    # Specifically, sum_{l=1}^\infty [ (l+1)^2 (ln R_l - B1_l)_2nd - uv_coeff/(l+1) ] + uv_coeff*(gamma_E - 1)
-    # Wait: in d=4-2*eps, MS-bar finite part after 1/eps + gamma_E - ln(4*pi) subtraction at mu=m is 0 for zeta-reg harmonic sum
-    # except for the Euler-Mascheroni / harmonic shift -uv_coeff * 1.0 (from 1/(l+1) vs Digamma):
-    # We keep the exact finite MS-bar convention at mu = m_FV: D_ren = exp(-0.5 * sum_log_ren)
+        ratio, crossings = _integrate_multipole_ratio(prof, ell)
+        if ratio <= 0 or crossings:
+            raise RuntimeError(f"Unexpected node at ell={ell}")
+        logs.append(math.log(ratio))
+    sum_log_ren = finite + math.fsum(
+        n**2 * log_ratio - n * first + second / n for n, log_ratio in enumerate(logs, 1)
+    )
     d_ren = math.exp(-0.5 * sum_log_ren)
 
     # Calibrate f if not supplied (using target eps = 1e-3 self-consistently)
     if f_over_e_star is None:
         # Solve B = C*u^4 = 4*ln(E_*/H_inf) - ln(eps) + ln((C*u^4/(2*pi))^2 * u^-4 * D_ren)
-        # Iterate 5 times for fixed point
+        # Iterate 8 times for fixed point
         log_eh = math.log(benchmark.E_STAR_EV / benchmark.H_INF_EV)
         base_b = 4.0 * log_eh - math.log(benchmark.EPS)
         u = (base_b / prof.action) ** 0.25
@@ -333,6 +261,7 @@ def compute_one_loop_prefactor(
         action_coeff=prof.action,
         radius_50=prof.radius_50,
         l_max=l_max,
+        r0_nodes=nodes,
         r0_negative_mode=r0_end,
         r1_zero_mode_residual=r1_end,
         r1_prime_zero_removed=r1_prime,
@@ -351,7 +280,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--rmax", type=float, default=600.0)
     args = parser.parse_args(argv)
 
-    print("[DERIVATION] 1-loop O(4) Gelfand-Yaglom prefactor (MS-bar at mu = m_FV)")
+    print("[DERIVATION] 1-loop O(4) Gelfand-Yaglom prefactor (finite L, mu = m_FV)")
     print(f"{'a':>7s} {'C(a)':>10s} {'R_0(inf)':>11s} {'|R_1(inf)|':>11s} {'D_ren':>11s} {'A/E_*^4':>12s} {'f [meV]':>10s}")
     for a in args.values:
         res = compute_one_loop_prefactor(a, l_max=args.l_max, h=args.h, rmax=args.rmax)

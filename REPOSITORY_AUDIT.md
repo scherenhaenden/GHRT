@@ -45,3 +45,12 @@ Scientific cautions: tuned benchmark nucleation rate; 30-order field-mass mismat
 Source provenance: November 2026 GHRT-VPT addendum, author–Gemini dialogue shared by the author, and independent mathematical audit in the related ChatGPT project conversation. The speculative cosmic-intelligence discussion was initiated by the **author** after viewing a science-fiction video. Sources are catalogued in papers/literature-review.md. No claim is made that all external master documents have been reproduced in this branch.
 
 The benchmark script has numerical assertions but is not a gravitational or observational validation. No CI workflow is supplied and the absent master manuscript remains outstanding.
+
+## Addendum — 2026-12-12 review of master
+
+The [current scientific assessment](docs/31-project-review.md) starts at `487711d`. GitHub lists `master` as the default branch and the repository as public. The following entries update the November inventory.
+
+- The three populated notebooks contain 14 Python code cells. All were executed sequentially in a separate namespace per notebook, from the repository root with Matplotlib's Agg backend. Plots were not visually assessed. No cell output was stored in Git.
+- [GitHub Actions](.github/workflows/ci.yml) now includes `master` and the additional SciPy benchmarks. The [quickstart](README.md#5-quickstart--reproduction) separates standard-library reproduction from the numerical environment.
+- [The expansion and screening package](research/expansion-screening-2026-12-12/README.md) contains its own report, tables and pinned requirements. Tests read the package and exercise the live solver. Its published artifacts were left unchanged.
+- The [field explorer](field-widget/README.md) is illustrative. Its visualization is outside the numerical evidence. The archived texts, Spanish correction manual and empty LaTeX scaffold remain intact. There was no regeneration of an external master manuscript.
