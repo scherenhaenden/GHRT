@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GHRT · Laboratorio de campos</title>
+<style>
+:root{color-scheme:dark;--bg:#08121b;--panel:#0d1b27;--line:#244052;--ink:#e7f2f6;--muted:#91a9b5;--cyan:#62e1dd;--amber:#ffbd69;--red:#ff6b65}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#193345,#08121b 56%);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(1120px,100% - 32px);margin:28px auto 42px}.eyebrow{letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);font-size:.77rem}h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.12;margin:.45rem 0}p{margin:.5rem 0;color:var(--muted)}.lede{max-width:780px}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;margin-top:22px}
+.panel{background:linear-gradient(145deg,#102230ee,#0b1722ee);border:1px solid var(--line);border-radius:14px;padding:17px}
+.panel h2{font-size:1rem;margin:0 0 12px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+button{color:var(--ink);background:#102532;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{color:#041417;background:var(--cyan);border-color:var(--cyan);font-weight:650}
+.controls{display:grid;gap:12px}.control{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}.control label{font-size:.9rem}.control output{font-variant-numeric:tabular-nums;color:var(--cyan)}input{grid-column:1/-1;width:100%;accent-color:var(--cyan)}
+select{width:100%;background:#102532;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
+.note{font-size:.84rem;border-left:2px solid var(--amber);padding-left:11px;margin-top:14px;color:#c5d3d8}
+.canvasWrap{padding:10px;overflow:hidden}canvas{display:block;width:100%;height:auto;aspect-ratio:1.65;background:#07121b;border-radius:9px}
+.readout{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:.9rem}.readout strong{color:var(--ink)}
+.equation{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#c8e9e9;font-size:.86rem;overflow-wrap:anywhere}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin:10px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--cyan)}.dot.amber{background:var(--amber)}
+.disclaimer{margin-top:16px;padding:13px 15px;border:1px solid #59472f;border-radius:10px;background:#1a1b19;color:#d4c2a8;font-size:.9rem}
+@media(max-width:780px){main{width:min(100% - 22px,620px);margin:18px auto}.layout{grid-template-columns:1fr}.canvasWrap{padding:8px}canvas{aspect-ratio:1.12}}
+</style>
+</head>
+<body><a href="index.html" style="color:#76dcff;display:block;padding:10px">← Laboratorio 3D</a><main>
+<div class="eyebrow">GHRT · explorador interactivo</div>
+<h1>Materia y respuesta de campo</h1>
+<p class="lede">Cambia el tamaño, la densidad y el estado de una fuente y observa la respuesta alrededor. La vista gravitatoria resuelve un modelo escalar estático simplificado. La vista gluónica ilustra un tubo de flujo como analogía visual.</p>
+<div class="tabs" role="group" aria-label="Sector de campo">
+<button id="gravityTab" aria-pressed="true">Campo gravitatorio χ</button>
+<button id="gluonTab" aria-pressed="false">Campo gluónico</button>
+</div>
+<div class="layout">
+<section class="panel" aria-label="Controles">
+<h2 id="controlTitle">Fuente de materia</h2>
+<div class="controls">
+<div class="control"><label for="size">Tamaño / radio</label><output id="sizeOut"></output><input id="size" type="range" min="0.12" max="0.42" step="0.01" value="0.24"></div>
+<div class="control"><label for="density">Densidad relativa</label><output id="densityOut"></output><input id="density" type="range" min="0.2" max="2.5" step="0.05" value="1.1"></div>
+<div class="control"><label for="separation">Separación de fuentes</label><output id="separationOut"></output><input id="separation" type="range" min="0.3" max="1.35" step="0.01" value="0.78"></div>
+<div class="control" id="velocityControl"><label for="velocity">Rapidez / c</label><output id="velocityOut"></output><input id="velocity" type="range" min="0" max="0.95" step="0.01" value="0.25"></div>
+<div class="control" id="massControl"><label for="mass">Escala de masa del campo</label><output id="massOut"></output><input id="mass" type="range" min="0.1" max="3" step="0.05" value="0.8"></div>
+<div id="gluonControls" hidden>
+<label for="flux">Tensión esquemática del flujo</label>
+<select id="flux"><option value="0.7">Difuso</option><option value="1" selected>Referencia</option><option value="1.5">Concentrado</option></select>
+</div>
+</div>
+<div class="note" id="controlNote"></div>
+</section>
+<section class="panel canvasWrap" aria-label="Visualización del campo">
+<canvas id="field" aria-label="Mapa interactivo del campo y sus líneas"></canvas>
+<div class="legend"><span><i class="dot"></i>Campo χ / potencial</span><span><i class="dot amber"></i>Materia / flujo ilustrativo</span></div>
+<div class="equation" id="equation"></div>
+<div class="readout" aria-live="polite"><span id="summary"></span><span id="metric"></span></div>
+</section>
+</div>
+<div class="disclaimer" id="disclaimer"></div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),canvas=$('field'),ctx=canvas.getContext('2d');
+const controls=['size','density','separation','velocity','mass','flux'];
+let mode='gravity',raf=0,last=0;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function value(id){return id==='flux'?+$('flux').value:+$(id).value}
+function setup(){
+ const gravity=mode==='gravity';
+ $('gravityTab').setAttribute('aria-pressed',gravity);
+ $('gluonTab').setAttribute('aria-pressed',!gravity);
+ $('velocityControl').hidden=!gravity;
+ $('massControl').hidden=!gravity;
+ $('gluonControls').hidden=gravity;
+ $('controlTitle').textContent=gravity?'Fuente de materia':'Fuentes de color opuesto';
+ $('controlNote').textContent=gravity?
+ 'La rapidez reduce la traza de una fuente relativista ideal: |T|/ρ ≈ 1 − v²/c². La densidad y el tamaño fijan aquí el perfil de la fuente.':
+ 'La separación cambia la geometría del tubo. La tensión altera su ancho y la intensidad gráfica, como esquema cualitativo.';
+ $('equation').textContent=gravity?'∇²χ − m²χ = −g ρ(r) [1 − (v/c)²]':'Esquema de flujo confinado entre una fuente y una antif uente. No resuelve QCD SU(3).'.replace('antif uente','antifuente');
+ $('disclaimer').textContent=gravity?
+ 'Alcance: sección 2D, fuente gaussiana y ecuación escalar lineal con masa efectiva constante. Los colores y líneas muestran χ y su gradiente, no una rejilla material del espacio. El modelo sirve para explorar respuesta cualitativa y no equivale a una solución relativista completa de GHRT.':
+ 'Alcance: representación fenomenológica de un tubo de flujo entre cargas opuestas. Los gluones son campos gauge no abelianos de SU(3). Esta vista no calcula QCD, hadronización, creación de pares ni una interacción entre gluones y χ. Esa conexión necesita una acción y ecuaciones propias.';
+ for(const id of controls){const el=$(id);if(id==='flux')el.oninput=draw;else el.oninput=draw}
+ draw();
+}
+function resize(){
+ let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.max(2,Math.round(r.width*d));canvas.height=Math.max(2,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw();
+}
+function fieldGravity(w,h){
+ const nx=Math.max(92,Math.floor(w*.72)),ny=Math.max(60,Math.floor(h*.72)),dx=2/(nx-1),dy=2/(ny-1);
+ const r=value('size'),rho=value('density'),sep=value('separation'),v=value('velocity'),mass=value('mass');
+ const g=1-v*v, k=mass*3.2;
+ let phi=new Float32Array(nx*ny),next=new Float32Array(nx*ny),src=new Float32Array(nx*ny);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+  const x=2*i/(nx-1)-1,y=2*j/(ny-1)-1;
+  for(const s of [-1,1]){let qx=x-s*sep*.34,qy=y;src[j*nx+i]+=rho*g*Math.exp(-(qx*qx+qy*qy)/(2*r*r))*(s<0?1:1)}
+ }
+ // Gauss-Seidel relaxation of (Laplacian-k^2)phi=-source, zero boundary.
+ const ax=1/(dx*dx),ay=1/(dy*dy),den=2*ax+2*ay+k*k;
+ for(let it=0;it<420;it++){
+  for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){
+   let z=j*nx+i;phi[z]=(ax*(phi[z-1]+phi[z+1])+ay*(phi[z-nx]+phi[z+nx])+src[z])/den
+  }
+ }
+ const im=ctx.createImageData(nx,ny);
+ let maxv=0;for(let x of phi)maxv=Math.max(maxv,x);
+ for(let z=0;z<phi.length;z++){
+  let t=Math.pow(clamp(phi[z]/(maxv||1),0,1),.55);
+  im.data[4*z]=Math.round(9+20*t);im.data[4*z+1]=Math.round(27+153*t);im.data[4*z+2]=Math.round(40+168*t);im.data[4*z+3]=255
+ }
+ const off=document.createElement('canvas');off.width=nx;off.height=ny;off.getContext('2d').putImageData(im,0,0);ctx.drawImage(off,0,0,w,h);
+ // Coordinate, matter lobes and equipotential contours.
+ function xy(x,y){return [(x+1)*w/2,(y+1)*h/2]}
+ for(let level of [.18,.3,.45,.62,.8]){
+  ctx.beginPath();let started=false;
+  // marching squares approximated by drawing threshold transitions on cell edges
+  for(let j=0;j<ny-1;j+=2)for(let i=0;i<nx-1;i+=2){
+   let pts=[],ids=[j*nx+i,j*nx+i+2,(j+2)*nx+i+2,(j+2)*nx+i],corn=ids.map(z=>phi[z]/(maxv||1));
+   for(let e=0;e<4;e++){let a=e,b=(e+1)%4;if((corn[a]<level)!==(corn[b]<level)){let t=(level-corn[a])/(corn[b]-corn[a]);let ii=[i,i+2,i+2,i][e],jj=[j,j,j+2,j+2][e],ki=[i+2,i+2,i,i][e],kj=[j,j+2,j+2,j][e];pts.push(xy(2*(ii+t*(ki-ii))/(nx-1)-1,2*(jj+t*(kj-jj))/(ny-1)-1))}}
+   if(pts.length>=2){ctx.moveTo(...pts[0]);ctx.lineTo(...pts[1]);}
+  }
+  ctx.strokeStyle='rgba(121,230,224,.65)';ctx.lineWidth=1;ctx.stroke()
+ }
+ const cx=w/2,cy=h/2,rad=r*w/2;
+ for(const s of [-1,1]){
+  const x=cx+s*sep*.34*w/2;
+  const grd=ctx.createRadialGradient(x,cy,1,x,cy,rad*1.6);grd.addColorStop(0,'#ffd79c');grd.addColorStop(.35,'#ffb85fbb');grd.addColorStop(1,'#ffad4b00');
+  ctx.fillStyle=grd;ctx.beginPath();ctx.arc(x,cy,rad*1.6,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#ffbd69';ctx.beginPath();ctx.arc(x,cy,Math.max(4,rad*.28),0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#ffe0b0';ctx.lineWidth=1.5;ctx.stroke()
+ }
+ // Gradient arrows sample the scalar grid. Field lines trace its gradient.
+ function grad(x,y){let i=clamp(Math.round((x+1)*(nx-1)/2),1,nx-2),j=clamp(Math.round((y+1)*(ny-1)/2),1,ny-2),z=j*nx+i;return [-(phi[z+1]-phi[z-1])/(2*dx),-(phi[z+nx]-phi[z-nx])/(2*dy)]}
+ ctx.strokeStyle='rgba(98,225,221,.62)';ctx.lineWidth=1;
+ for(let a=0;a<24;a++){
+  let th=2*Math.PI*a/24,x=-1.05*Math.cos(th),y=-1.05*Math.sin(th);
+  ctx.beginPath();let first=true;
+  for(let n=0;n<150;n++){
+   let [gx,gy]=grad(x,y),norm=Math.hypot(gx,gy)+1e-8,step=.009;
+   x+=gx/norm*step;y+=gy/norm*step;
+   if(Math.abs(x)>1||Math.abs(y)>1||Math.hypot(x,y)<r*.7)break;
+   let p=xy(x,y);if(first){ctx.moveTo(...p);first=false}else ctx.lineTo(...p)
+  }
+  ctx.stroke()
+ }
+ $('sizeOut').textContent=r.toFixed(2);$('densityOut').textContent=rho.toFixed(2);
+ $('separationOut').textContent=sep.toFixed(2);$('velocityOut').textContent=v.toFixed(2)+'c';$('massOut').textContent=mass.toFixed(2);
+ $('summary').innerHTML='Fuente efectiva <strong>'+ (rho*g).toFixed(2) +'</strong> (ρ × traza)';
+ $('metric').innerHTML='Alcance aproximado <strong>1/m = '+(1/mass).toFixed(2)+'</strong> unidades'
+}
+function fieldGluon(w,h){
+ const sep=value('separation'),r=value('size'),rho=value('density'),tension=value('flux');
+ const x1=w*(.5-sep*.32),x2=w*(.5+sep*.32),y=h*.51,rad=Math.max(7,r*w*.28),len=x2-x1;
+ // Blueprint grid.
+ ctx.strokeStyle='rgba(56,102,124,.2)';ctx.lineWidth=1;
+ for(let x=0;x<w;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ for(let yy=0;yy<h;yy+=24){ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(w,yy);ctx.stroke()}
+ // Field tube expands near the sources, narrows in the middle; animated pulsing stream lines.
+ let width=clamp((rad*.5+22)/(tension**.6),9,52);
+ let pulse=(performance.now()%2200)/2200;
+ for(let k=0;k<8;k++){
+  const phase=pulse*2*Math.PI+k*Math.PI/4;
+  ctx.beginPath();
+  for(let n=0;n<=90;n++){
+   let u=n/90,x=x1+u*len;
+   let envelope=Math.sin(Math.PI*u)**.45;
+   let yy=y+Math.sin(phase-u*10)*width*.22*envelope;
+   let p=k===0?[x,yy]:[x,yy+(k%2?1:-1)*width*(.18+.82*envelope)];
+   if(n===0)ctx.moveTo(...p);else ctx.lineTo(...p)
+  }
+  ctx.strokeStyle=k%2?'rgba(255,189,105,.34)':'rgba(255,228,181,.72)';ctx.lineWidth=k===0?2:1.2;ctx.stroke()
+ }
+ let grad=ctx.createLinearGradient(x1,y,x2,y);grad.addColorStop(0,'#ffbd6988');grad.addColorStop(.5,'#ffdfaa20');grad.addColorStop(1,'#62e1dd66');
+ ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(x1,y-width);ctx.bezierCurveTo(x1+len*.25,y-width*.58,x1+len*.75,y-width*.58,x2,y-width);ctx.lineTo(x2,y+width);ctx.bezierCurveTo(x1+len*.75,y+width*.58,x1+len*.25,y+width*.58,x1,y+width);ctx.closePath();ctx.fill();
+ for(let [x,col] of [[x1,'#ffbd69'],[x2,'#62e1dd']]){
+  let gr=ctx.createRadialGradient(x,y,2,x,y,rad*1.8);gr.addColorStop(0,col);gr.addColorStop(1,col+'00');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,rad*1.8,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#08121b';ctx.font='600 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(x===x1?'+':'−',x,y)
+ }
+ $('sizeOut').textContent=r.toFixed(2);$('densityOut').textContent=rho.toFixed(2);$('separationOut').textContent=sep.toFixed(2);$('massOut').textContent=tension.toFixed(2);
+ $('summary').innerHTML='Separación <strong>'+sep.toFixed(2)+'</strong> · tensión gráfica <strong>'+tension.toFixed(2)+'</strong>';
+ $('metric').innerHTML='Ancho ilustrado <strong>'+width.toFixed(1)+' px</strong>'
+ raf=requestAnimationFrame(draw);
+}
+function draw(){
+ if(raf)cancelAnimationFrame(raf);
+ raf=requestAnimationFrame(()=>{
+  let rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+  if(!w||!h)return;
+  ctx.clearRect(0,0,w,h);
+  if(mode==='gravity')fieldGravity(w,h);else fieldGluon(w,h)
+ })
+}
+$('gravityTab').onclick=()=>{mode='gravity';setup()};
+$('gluonTab').onclick=()=>{mode='gluon';setup()};
+for(const id of controls)$(id).addEventListener('input',draw);
+new ResizeObserver(resize).observe(canvas);
+setup();resize();
+})();
+</script></body></html>

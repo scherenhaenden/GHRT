@@ -1,12 +1,34 @@
-# GHRT Field Explorer
+# GHRT · Laboratorio 3D
 
-Self-contained browser widget for exploring how a matter source changes an effective scalar field and its visible field lines.
+Abre index.html sin servidor ni dependencias. Arrastra para girar los objetos en proyección ortográfica. Usa Vista frontal para comparar perfiles. Cada escena conserva sus ajustes durante la sesión. Mapa 2D abre mapa.html.
 
-## Run locally
+| Escena | Qué explorar |
+|---|---|
+| Traza | Fracción de la energía que contribuye a la traza de un gas ideal |
+| Cavidad | Umbral de la solución estática entre paredes |
+| Fuerza | Corrección lineal respecto a Newton |
+| Barrera | Extremos del potencial al variar el parámetro a |
+| Burbuja | Propagación comóvil de la pared en de Sitter |
+| Fondo | Volumen esperado de la fase inicial |
+| Materia | Respuesta escalar al desplazar dos gaussianas |
+| Ondas | Onda plana prescrita de polarización + |
+| Gluones | Tubo de flujo ilustrativo entre dos cargas |
 
-Open `index.html` in a current desktop or mobile browser. It has no build step, network dependency, or external assets.
+## Experimento reproducible
 
-## What the controls do
+En Gluones, pulsa Centrar. Con grosor 0,52 y radio 0,25 el marcador cabe dentro del tubo sin tocar su superficie. Aumenta el radio o reduce el grosor. El contador estima cuántas de las 24 líneas longitudinales tocan la esfera muestreando 201 puntos por línea. Puede perder contactos tangenciales. La densidad cambia la opacidad y la masa relativa 4πρR³/3. El conteo es geométrico y no mide transmisión, fuerza ni probabilidad.
+
+En Ondas se aplica h = A cos(2π(x/λ − fase)) a los radios transversales mediante factores 1 ± h/2. La amplitud está exagerada. El marcador comparte el reloj visual y no produce ni dispersa la onda.
+
+En Materia se suman dos soluciones estáticas en espacio tridimensional infinito. Para distancia r a cada centro y β = v/c, la convolución de Yukawa con una gaussiana se escribe mediante el núcleo de calor y el cambio s = σ/√(σ²+2t).
+
+    χ(r) = ρ(1−β²)σ² ∫₀¹ exp[−m²σ²(s⁻²−1)/2 − r²s²/(2σ²)] ds
+
+Se usan 64 puntos medios y una tabla radial interpolada. La altura comprime la respuesta con asinh(15χ). Al llevar β a 1 la fuente desaparece. El desplazamiento recorre equilibrios sucesivos. El mapa 2D tiene otras condiciones de contorno. Estas escenas no prueban la compatibilidad cosmológica ni el apantallamiento no lineal.
+
+## Mapa 2D heredado
+
+
 
 The gravity view solves, on a finite 2D square with zero-value boundary conditions,
 
