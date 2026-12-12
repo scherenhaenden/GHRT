@@ -117,6 +117,11 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/18-phase-survival.md](docs/18-phase-survival.md) — Derivation of worldline survival and expected false-vacuum volume for time-dependent expansion, rate, and wall speed.
 - [docs/19-daughter-region-continuation.md](docs/19-daughter-region-continuation.md) — Step-by-step conditional continuation of a regular CDL solution to an open-FLRW interior and the extra conditions for a hot history.
 
+### Worked Notes for Research Topics 13–15
+- [Reheating and thermal history](docs/topic-13-reheating-and-thermal-history.md) — Energy budget, reheating definitions, neutrino thermalization, and BBN checks.
+- [Higgs portal and radiative stability](docs/topic-14-higgs-portal-radiative-stability.md) — Conditional mass, mixing, and radiative-stability calculations.
+- [CP, baryogenesis, and EDM](docs/topic-15-cp-baryogenesis-edm.md) — CP-odd EFT benchmarks, baryon-asymmetry pathway, and EDM constraints.
+
 ### Benchmark, Literature & Provenance
 - [models/vpt_benchmark.py](models/vpt_benchmark.py) — Reproducible Python standard-library benchmark and algebraic assertions.
 - [papers/literature-review.md](papers/literature-review.md) — Primary literature references with DOIs/arXiv links.

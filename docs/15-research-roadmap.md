@@ -28,6 +28,14 @@ Thermal potential terms, reheating channel, $T_{\rm RH}$, neutrino/BBN history, 
 
 **Acceptance:** thermal history compatible with data and allowed parameters.
 
+Current calculation notes for three parts of this stage:
+
+- [Reheating and thermal history](topic-13-reheating-and-thermal-history.md): derives the energy-to-temperature budget and specifies the coupled transfer, neutrino, and BBN calculation still needed.
+- [Higgs portal and radiative stability](topic-14-higgs-portal-radiative-stability.md): compares explicit portal benchmarks and quantifies the conditional ultralight-mass sensitivity.
+- [CP, baryogenesis, and EDM](topic-15-cp-baryogenesis-edm.md): follows candidate CP operators toward a baryon asymmetry and laboratory EDMs, while identifying the missing transition and transport inputs.
+
+These are worked conditional calculations, not a selected GHRT action or a pass of Stage 4. Each note states its assumptions, units, derivation path, and outstanding checks.
+
 ## Stage 5 — Observational tests
 
 Cosmological perturbations, CMB, BAO, growth, gravitational lensing, local fifth force, equivalence principle, pulsars/GWs as applicable to the model. Publish predictive posteriors and compare against $\Lambda$CDM under identical statistical criteria.
