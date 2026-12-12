@@ -4,7 +4,7 @@
 
 ## 1. Punto de partida y convenciones
 
-En unidades naturales (c=hbar=1), consideremos dos escalares canónicos (Phi^A=(chi,arphi)), masa de Planck reducida (M_{m Pl}), firma Lorentziana ((-+++)) y potencial total (V(chi,arphi)). La geometría euclidiana (O(4)) usada para un candidato CDL es
+En unidades naturales $c=\hbar=1$, consideremos dos escalares canónicos $\Phi^A=(\chi,\varphi)$, masa de Planck reducida $M_{\rm Pl}$, firma Lorentziana $(-+++)$ y potencial total $V(\chi,\varphi)$. La geometría euclidiana $O(4)$ usada para un candidato CDL es
 
 $$
 ds_E^2=d\xi^2+b^2(\xi)d\Omega_3^2,\qquad \Phi^A=\Phi^A(\xi).

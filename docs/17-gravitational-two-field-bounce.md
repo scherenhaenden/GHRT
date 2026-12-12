@@ -54,7 +54,7 @@ b''=-\frac{b}{3M_{\rm Pl}^2}
 \left[\chi'^2+\varphi'^2+V\right].
 $$
 
-The constraint must hold along the solution, not just at an endpoint. Differentiating it and using both scalar equations recovers the acceleration equation away from a coordinate pole; this is a useful residual check, not evidence that a solution has been found. For a constant extremum with $V>0$, these signs give $b=H^{-1}\sin(H\xi)$, $H^2=V/(3M_{\rm Pl}^2)$.
+The constraint must hold along the solution, not just at an endpoint. Differentiating it and using both scalar equations gives the acceleration equation directly where $b'\ne0$. At an isolated regular turning point with $b'=0$, that differentiated relation alone does not determine $b''$; check the acceleration equation there independently or extend it by continuity from neighboring points. This is a useful residual check, not evidence that a solution has been found. For a constant extremum with $V>0$, these signs give $b=H^{-1}\sin(H\xi)$, $H^2=V/(3M_{\rm Pl}^2)$.
 
 ## 3. Regularity and asymptotic conditions
 
