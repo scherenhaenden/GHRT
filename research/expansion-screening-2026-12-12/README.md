@@ -1,3 +1,13 @@
+## English Summary
+
+This package performs a joint exploratory calculation of late-time Jordan-frame cosmological expansion and static spherical overdensity screening in the positive-branch symmetron model (`beta_v = 1`, symmetry breaking at `a_* = 0.25`, `Omega_m = 0.315`, `Omega_Lambda = 0.685`, `H_ref = 67.4 km/s/Mpc`), sharing an immutable `SymmetronParams` configuration across both scales.
+
+- **Solvers & sweep**: `calculo.py` defines `SymmetronParams`, `cosmology(...)` (DOP853 from `a_E = 0.32` to `1` with PCHIP interpolation on `z_J in [0, 2]`), and `sphere(...)` (two-domain `solve_bvp` with exterior Yukawa-tail boundary condition and domain validation). `segundo.py` evaluates the `M/M_Pl = 1e-4` benchmark (`fondo_B.csv`, `esferas_B.csv`, `perfil_B_*.csv`), and `barrido.py` sweeps 10 values of `M/M_Pl` into `conjunto.csv`.
+- **Key scaling identity**: For fixed `(beta_v, a_*, Omega_m, Omega_Lambda)`, the interior overdensity weight `K = 6 * Phi / (M/M_Pl)^2` and potential height `Delta U / rho_DE,ref` satisfy `K * (Delta U / rho_DE,ref) = 3 * Omega_m * beta_v^2 * Phi / (2 * Omega_Lambda * a_*^3)`.
+- **Report & regression tests**: `informe.py` exposes `extract_report_metrics(base_dir)` (stdlib-only) and `build_pdf(base_dir)` to generate `GHRT-expansion.pdf`. Run `python3 -B -m unittest tests/test_expansion_screening_package.py -v` from the repository root to verify parameter identities, mesh convergence, profile residuals, and report metrics.
+
+---
+
 # GHRT | Expansión y apantallamiento con parámetros compartidos
 12 de diciembre de 2026 · Cálculo exploratorio independiente sobre [master 9120625](https://github.com/scherenhaenden/GHRT/tree/9120625e805fdbd9468297efaa3dcbfa0da88749). No modifica el repositorio.
 
