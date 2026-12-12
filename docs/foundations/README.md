@@ -7,3 +7,4 @@ Todo el conjunto usa un benchmark condicional y compartido, no una arquitectura 
 1. [Acción única y contabilización de sectores](01-single-action.md)
 2. [Variación de campos y conservación](02-variation-conservation.md)
 3. [Fuente de traza para mezclas y especies térmicas](03-trace-source.md)
+4. [Resolución de la revisión: vacío, estabilidad, marco Jordan y plasma QED](04-review-completion.md)
