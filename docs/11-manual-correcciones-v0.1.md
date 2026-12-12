@@ -2,7 +2,7 @@
 
 Fecha de revisión: 21 de octubre de 2026.
 
-Documento de referencia: [GHRT_Documento_Maestro_v0.1.pdf](/Users/edwardflores/Downloads/GHRT_Documento_Maestro_v0.1.pdf), 36 páginas. Las páginas indicadas corresponden a esa versión; después de exportar pueden cambiar. Localiza también cada corrección por su sección.
+Documento de referencia: `GHRT_Documento_Maestro_v0.1.pdf`, 36 páginas. Las páginas indicadas corresponden a esa versión; después de exportar pueden cambiar. Localiza también cada corrección por su sección.
 
 Objetivo: preparar una edición corregida, sugerida como **v0.1.1**, con fórmulas consistentes, supuestos explícitos y tablas legibles. El manual contiene instrucciones editoriales y párrafos de reemplazo.
 

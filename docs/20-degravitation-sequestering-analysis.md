@@ -1,4 +1,4 @@
-# 16 — Degravitation and Vacuum-Energy Sequestering: Covariant Checks
+# 20 — Degravitation and Vacuum-Energy Sequestering: Covariant Checks
 
 ## Scope and status
 

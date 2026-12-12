@@ -1,147 +1,148 @@
-# 18 — Expansión global y supervivencia de la fase original
+# 18 — Global Expansion and Survival of the Original Phase
 
-## Alcance y supuestos
+## Scope and assumptions
 
-Este apunte relaciona tres cantidades distintas durante la conversión de una fase metaestable: la probabilidad de que una línea de universo permanezca en la fase original, la fracción física esperada que sigue en esa fase y el volumen físico esperado de dicha fase. El resultado depende de una cinemática de burbujas y de una ley estocástica de nucleación; no es una consecuencia de la tasa Γ por sí sola.
+This note relates three distinct quantities during the conversion of a metastable phase: the probability that a worldline remains in the original phase, the expected physical fraction remaining in that phase, and the expected physical volume of that phase. The result depends on bubble kinematics and a stochastic nucleation law; it is not a consequence of the rate $\Gamma$ alone.
 
-Tomamos un fondo FLRW espacialmente plano,
+We take a spatially flat FLRW background,
 
-\[
+$$
 ds^2=-dt^2+a^2(t)\,d\mathbf{x}^2,\qquad H(t)=\frac{\dot a}{a}>0,
-\]
+$$
 
-con una lámina inicial homogénea en \(t_i\) en la fase original. Usamos unidades naturales \(c=1\), nucleación homogénea e isotrópica con tasa \(\Gamma(t)\) por unidad de volumen físico y tiempo propio, burbujas de radio inicial despreciable y una rapidez de pared \(0\leq v_w(t)\leq1\) medida por observadores comóviles. Suponemos que las paredes avanzan hacia fuera y que la historia del fondo y \(\Gamma(t)\) están especificadas. La sección de supervivencia en [07 — Cosmology and Persistent Expansion](07-cosmology.md) es el caso de Sitter con \(H\), \(\Gamma\) y \(v_w=1\) constantes.
+with a homogeneous initial slice at $t_i$ in the original phase. We use natural units $c=1$, homogeneous and isotropic nucleation with rate $\Gamma(t)$ per unit physical volume and proper time, bubbles of negligible initial radius, and a wall speed $0\leq v_w(t)\leq1$ measured by comoving observers. We assume that walls propagate outward and that the background history and $\Gamma(t)$ are specified. The survival section in [07 — Cosmology and Persistent Expansion](07-cosmology.md) is the de Sitter case with constant $H$, $\Gamma$, and $v_w=1$.
 
-Las fórmulas siguientes son exactas para intentos Poisson de intensidad prescrita \(\Gamma(t)\) bajo la cinemática indicada. También se puede restringir la nucleación efectiva a la fase falsa bajo los mismos supuestos. Si un intento en \(t'\) cae dentro de una burbuja anterior, esa burbuja ya alcanza su centro. La distancia comóvil que puede recorrer después de \(t'\) es la misma para ambas paredes. La aditividad de la distancia de propagación y la desigualdad triangular garantizan que la burbuja anterior alcanza a tiempo cualquier punto que el intento descartado habría alcanzado. Así se conserva la probabilidad puntual al descartar esos intentos. El argumento requiere radio inicial nulo, velocidad común y tasa prescrita por unidad de volumen aún falso. Véase [Mégevand y Membiela, §2.2](https://arxiv.org/pdf/2008.01873#page=5).
+The following formulas are exact for Poisson attempts of prescribed intensity $\Gamma(t)$ under the stated kinematics. One may also restrict effective nucleation to the false phase under the same assumptions. If an attempt at $t'$ falls inside an earlier bubble, that bubble already reaches its center. The comoving distance that can be traveled after $t'$ is the same for both walls. Additivity of propagation distance and the triangle inequality guarantee that the earlier bubble reaches in time any point that the discarded attempt would have reached. Thus the pointwise probability is preserved when discarding those attempts. The argument requires zero initial radius, common wall speed, and a prescribed rate per unit still-false volume. See [Mégevand and Membiela, §2.2](https://arxiv.org/pdf/2008.01873#page=5).
 
-## Volumen de influencia de una línea comóvil
+## Influence volume of a comoving worldline
 
-Una pared nacida en \(t'\) alcanza en \(t\) una distancia comóvil
+A wall born at $t'$ reaches at time $t$ a comoving distance
 
-\[
+$$
 \chi(t',t)=\int_{t'}^t\frac{v_w(u)}{a(u)}\,du.
-\]
+$$
 
-Por isotropía, una burbuja nucleada dentro de la esfera comóvil de radio \(\chi(t',t)\), centrada en una línea comóvil dada, la habrá alcanzado antes o en \(t\). En el instante de nucleación, esa esfera tiene volumen físico \(\frac{4\pi}{3}a^3(t')\chi^3(t',t)\). El volumen físico- temporal susceptible de contener un evento que afecte a la línea hasta \(t\) es, por tanto,
+By isotropy, a bubble nucleated inside the comoving sphere of radius $\chi(t',t)$, centered on a given comoving worldline, will have reached it at or before $t$. At the nucleation instant, that sphere has physical volume $\frac{4\pi}{3}a^3(t')\chi^3(t',t)$. The spacetime physical volume susceptible to containing an event that affects the worldline up to $t$ is therefore
 
-\[
+$$
 I(t)=\frac{4\pi}{3}\int_{t_i}^{t}
 \Gamma(t')\,a^3(t')\,
 \left[\int_{t'}^{t}\frac{v_w(u)}{a(u)}\,du\right]^3dt'.
 \tag{1}
-\]
+$$
 
-Paso a paso, un intervalo \(dt'\) aporta un volumen físico \(dV'=4\pi a^3(t')\chi^3(t',t)dt'/3\). Por definición de tasa, el número medio de nucleaciones potenciales en ese intervalo es \(d\bar N=\Gamma(t')dV'\). Sumando los intervalos se obtiene \(I=\bar N\), el número medio de eventos dentro del dominio que puede alcanzar la línea. En un proceso Poisson, la probabilidad de cero eventos en una región con número medio \(I\) es \(e^{-I}\). Por eso,
+Step by step, an interval $dt'$ contributes a physical volume $dV'=4\pi a^3(t')\chi^3(t',t)dt'/3$. By definition of the rate, the mean number of potential nucleations in that interval is $d\bar N=\Gamma(t')dV'$. Summing the intervals yields $I=\bar N$, the mean number of events inside the domain that can reach the worldline. In a Poisson process, the probability of zero events in a region with mean number $I$ is $e^{-I}$. Hence,
 
-\[
+$$
 P_{\rm surv}(t)=e^{-I(t)}.
 \tag{2}
-\]
+$$
 
-La dimensión de \(I\) es cero: \([\Gamma]=\mathrm{tiempo}^{-4}\), mientras que \(a^3\chi^3\) es un volumen físico si \(a\) es adimensional y \(\mathbf{x}\) tiene dimensión de longitud. En \(t=t_i\), \(\chi=0\), así que \(I=0\) y \(P_{\rm surv}=1\), como requiere la condición inicial. En un intervalo muy corto donde la expansión y la tasa cambian poco, \(\chi\simeq v_w(t_i)(t-t')/a(t_i)\); los factores de escala se cancelan y se recupera \(I\simeq\pi\Gamma(t_i)v_w^3(t_i)(t-t_i)^4/3\). La cuarta potencia surge porque el volumen de influencia crece como el cubo del tiempo transcurrido y se integra sobre el tiempo de nucleación.
+The dimension of $I$ is zero: $[\Gamma]=\mathrm{time}^{-4}$, while $a^3\chi^3$ is a physical volume if $a$ is dimensionless and $\mathbf{x}$ has dimension of length. At $t=t_i$, $\chi=0$, so $I=0$ and $P_{\rm surv}=1$, as required by the initial condition. Over a very short interval where expansion and the rate change little, $\chi\simeq v_w(t_i)(t-t')/a(t_i)$; scale factors cancel and one recovers $I\simeq\pi\Gamma(t_i)v_w^3(t_i)(t-t_i)^4/3$. The fourth power arises because the influence volume grows as the cube of elapsed time and is integrated over nucleation time.
 
-No se ha supuesto que el falso volumen total decrezca. La ecuación (2) es local: pregunta si una línea comóvil elegida sigue sin ser alcanzada. Para una rapidez de pared variable, el cambio instantáneo del exponente se obtiene derivando (1):
+We have not assumed that the total false volume decreases. Equation (2) is local: it asks whether a chosen comoving worldline remains unreached. For a time-varying wall speed, the instantaneous change of the exponent is obtained by differentiating (1):
 
-\[
+$$
 \dot I(t)=4\pi\,\frac{v_w(t)}{a(t)}
 \int_{t_i}^{t}\Gamma(t')a^3(t')\,\chi^2(t',t)\,dt'.
 \tag{3}
-\]
+$$
 
-Así, \(\dot I\) es la tasa de riesgo de impacto de esa línea dentro del modelo. Solo bajo condiciones que hagan aproximadamente constante \(\dot I\) durante el intervalo considerado puede resumirse la supervivencia mediante una vida media exponencial \(\tau\simeq1/\dot I\). En general \(P_{\rm surv}\) no es una exponencial de pendiente constante.
+Thus $\dot I$ is the impact hazard rate of that worldline within the model. Only under conditions that make $\dot I$ approximately constant over the interval considered can survival be summarized by an exponential lifetime $\tau\simeq1/\dot I$. In general, $P_{\rm surv}$ is not a constant-slope exponential.
 
-## Fracción y volumen físico esperado
+## Expected physical fraction and volume
 
-La homogeneidad implica que la fracción física esperada de una región inicialmente comóvil en la fase original es igual a la probabilidad de supervivencia en un punto, \(f_F(t)=P_{\rm surv}(t)\), bajo la misma idealización Poisson. Para una región comóvil de volumen \(V_c\), su volumen físico inicial de referencia en \(t\) es \(a^3(t)V_c\). La linealidad de la esperanza da
+Homogeneity implies that the expected physical fraction of an initially comoving region remaining in the original phase equals the survival probability at a point, $f_F(t)=P_{\rm surv}(t)$, under the same Poisson idealization. For a comoving region of volume $V_c$, its reference initial physical volume at $t$ is $a^3(t)V_c$. Linearity of expectation gives
 
-\[
+$$
 \mathbb E[V_F(t)]=a^3(t)V_c\,P_{\rm surv}(t),
 \qquad
 \frac{d}{dt}\ln\mathbb E[V_F(t)]
 =3H(t)-\dot I(t).
 \tag{4}
-\]
+$$
 
-La expresión presupone que se cuenta el volumen de la región comóvil elegido, sin fronteras que introduzcan efectos de borde. Su consecuencia es precisa:
+This expression presupposes that one counts the volume of the chosen comoving region, without boundaries introducing edge effects. Its consequence is precise:
 
-- Si \(3H>\dot I\) en un intervalo, el falso volumen físico **esperado** aumenta en ese intervalo.
-- Si \(3H<\dot I\), disminuye; si ambas tasas coinciden, su esperanza es estacionaria instantáneamente.
-- Para crecimiento asintótico no basta una desigualdad en un instante: hay que evaluar \(3\ln[a(t)/a(t_i)]-I(t)\) a tiempos tardíos. Un volumen esperado creciente no implica que una línea concreta tenga probabilidad positiva de sobrevivir para siempre.
+- If $3H>\dot I$ over an interval, the **expected** false physical volume increases over that interval.
+- If $3H<\dot I$, it decreases; if both rates coincide, its expectation is instantaneously stationary.
+- For asymptotic growth, an inequality at a single instant is not sufficient: one must evaluate $3\ln[a(t)/a(t_i)]-I(t)$ at late times. A growing expected volume does not imply that a specific worldline has positive probability of surviving forever.
 
-En un espacio comóvil infinito, \(\mathbb E[V_F]\) puede ser infinita en todo tiempo aunque la fracción \(f_F\) tienda a cero. La afirmación útil sobre crecimiento global es entonces el crecimiento de volumen esperado **por volumen comóvil inicial**, \(a^3P_{\rm surv}\), no el volumen absoluto de un espacio infinito.
+In an infinite comoving space, $\mathbb E[V_F]$ can be infinite at all times even when the fraction $f_F$ tends to zero. The useful statement about global growth is therefore the growth of expected volume **per initial comoving volume**, $a^3P_{\rm surv}$, not the absolute volume of an infinite space.
 
-## Límite de Sitter y el parámetro \(\Gamma/H^4\)
+## de Sitter limit and the parameter $\Gamma/H^4$
 
-Para verificar la normalización, fijemos \(a(t)=a_i e^{H(t-t_i)}\), \(H\) constante, \(\Gamma\) constante y \(v_w=1\). Entonces
+To check normalization, set $a(t)=a_i e^{H(t-t_i)}$ with constant $H$, constant $\Gamma$, and $v_w=1$. Then
 
-\[
+$$
 a^3(t')\chi^3(t',t)
 =\frac{1}{H^3}\left[1-e^{-H(t-t')}\right]^3,
-\]
+$$
 
-y al integrar en \(t'\),
+and integrating over $t'$ gives
 
-\[
+$$
 I(t)=\frac{4\pi\Gamma}{3H^4}
 \left[x-\frac{11}{6}+3e^{-x}-\frac32e^{-2x}+\frac13e^{-3x}\right],
 \qquad x=H(t-t_i).
 \tag{5}
-\]
+$$
 
-Definiendo \(\varepsilon=\Gamma/H^4\), la pendiente tardía es \(\dot I\to4\pi\Gamma/(3H^3)=4\pi\varepsilon H/3\). Por (4),
+Defining $\varepsilon=\Gamma/H^4$, the late-time slope is $\dot I\to4\pi\Gamma/(3H^3)=4\pi\varepsilon H/3$. By (4),
 
-\[
+$$
 \mathbb E[V_F]\propto
 \exp\!\left[\left(3-\frac{4\pi\varepsilon}{3}\right)H t\right]
 \quad (Ht\gg1),
-\]
+$$
 
-de modo que crece asintóticamente si \(\varepsilon<9/(4\pi)\). La supervivencia de una línea, en cambio, decae como \(P_{\rm surv}\propto e^{-4\pi\varepsilon Ht/3}\) para cualquier \(\varepsilon>0\). Son afirmaciones compatibles: la expansión física puede superar la pérdida fraccional aunque la fracción de puntos supervivientes disminuya hacia cero. La fórmula finita de (5), incluida su corrección transitoria, coincide con la derivación de la sección [07 — Cosmology and Persistent Expansion](07-cosmology.md).
+so it grows asymptotically if $\varepsilon<9/(4\pi)$. Survival of a worldline, by contrast, decays as $P_{\rm surv}\propto e^{-4\pi\varepsilon Ht/3}$ for any $\varepsilon>0$. These are compatible statements: physical expansion can outpace fractional loss even while the fraction of surviving points decreases toward zero. The finite-time formula (5), including its transient correction, matches the derivation in [07 — Cosmology and Persistent Expansion](07-cosmology.md).
 
-Para \(H(t)\) y \(\Gamma(t)\) variables no hay un umbral universal en el valor instantáneo \(\varepsilon(t)=\Gamma(t)/H^4(t)\). El criterio local exacto para el volumen esperado es (3) frente a \(3H(t)\); \(I(t)\) acumula la historia de nucleación y de propagación. En el régimen de expansión lenta y variación lenta de la tasa, \(|\dot H|/H^2\ll1\) y \(|\dot\Gamma|/(H\Gamma)\ll1\), se puede usar como estimación local la escala de Sitter
+For time-varying $H(t)$ and $\Gamma(t)$, there is no universal threshold on the instantaneous value $\varepsilon(t)=\Gamma(t)/H^4(t)$. The exact local criterion for the expected volume is (3) versus $3H(t)$; $I(t)$ accumulates the nucleation and propagation history. In the slow-expansion and slowly varying rate regime, $|\dot H|/H^2\ll1$ and $|\dot\Gamma|/(H\Gamma)\ll1$, one may use the de Sitter scaling as a local estimate
 
-\[
+$$
 \dot I(t)\simeq\frac{4\pi}{3}\frac{\Gamma(t)}{H^3(t)}
 =\frac{4\pi}{3}\varepsilon(t)H(t),
 \tag{6}
-\]
+$$
 
-con paredes relativistas. Esta aproximación requiere que \(H\), \(\Gamma\) y la rapidez de pared cambien poco a lo largo del tiempo de memoria \(H^{-1}\); cerca de una transición rápida, un rebote de \(H\), o cuando \(H\to0\), hay que usar la integral (1). Un \(\varepsilon(t)\) pequeño aislado no garantiza supervivencia prolongada ni crecimiento acumulado del falso volumen.
+with relativistic walls. This approximation requires $H$, $\Gamma$, and the wall speed to change little over the memory time $H^{-1}$; near a rapid transition, a bounce of $H$, or when $H\to0$, one must use the integral (1). An isolated small $\varepsilon(t)$ guarantees neither prolonged survival nor cumulative growth of the false volume.
 
-## Tasas recalibradas y supervivencia a tiempo finito
+<a id="tasas-recalibradas-y-supervivencia-a-tiempo-finito"></a>
+## Recalibrated rates and finite-time survival
 
-Para \(a=0.180\) se usa el rebote plano del [tema 9](topic9-flat-o4-bounce-scan.md), \(H=H_\infty=1.807817712\times10^{-18}\,\mathrm{s}^{-1}\), paredes a velocidad \(c\) y un prefactor común \(\mathcal A=E_*^4\). La supervivencia se integra desde una lámina inicialmente en falso vacío, durante \(10^{14}\) años con \(H\) constante.
+For $a=0.180$, the flat bounce from [topic 9](topic9-flat-o4-bounce-scan.md) is used, with $H=H_\infty=1.807817712\times10^{-18}\,\mathrm{s}^{-1}$, walls at speed $c$, and a common prefactor $\mathcal A=E_{\ast}^4$. Survival is integrated from an initially false-vacuum slice over $10^{14}$ years at constant $H$.
 
-| Cálculo para \(\Gamma\) | \(f\) (meV) | \(\varepsilon\) | \(\Gamma\) en \(\mathrm{m^{-3}\,s^{-1}}\) | \(P_{\rm surv}\) |
+| Calculation for $\Gamma$ | $f$ (meV) | $\varepsilon$ | $\Gamma$ in $\mathrm{m^{-3}\,s^{-1}}$ | $P_{\rm surv}$ |
 |---|---:|---:|---:|---:|
-| Pared delgada calibrada | 0.41082171 | \(10^{-3}\) | \(3.96421\times10^{-100}\) | \(4.21608\times10^{-11}\) |
-| Rebote plano numérico, misma \(f\) | 0.41082171 | \(4.65747\times10^{-24}\) | \(1.84632\times10^{-120}\) | \(1-1.11265\times10^{-19}\) |
-| Rebote plano numérico, \(f\) recalibrada | 0.39553096 | \(10^{-3}\) | \(3.96421\times10^{-100}\) | \(4.21608\times10^{-11}\) |
+| Calibrated thin-wall | 0.41082171 | $10^{-3}$ | $3.96421\times10^{-100}$ | $4.21608\times10^{-11}$ |
+| Numerical flat bounce, same $f$ | 0.41082171 | $4.65747\times10^{-24}$ | $1.84632\times10^{-120}$ | $1-1.11265\times10^{-19}$ |
+| Numerical flat bounce, recalibrated $f$ | 0.39553096 | $10^{-3}$ | $3.96421\times10^{-100}$ | $4.21608\times10^{-11}$ |
 
-En SI se usa \(\Gamma=\varepsilon H^4/c^3\). En el caso de \(f\) fija, la probabilidad de impacto se evalúa como \(-\operatorname{expm1}(-I)\) para evitar que el redondeo de \(P_{\rm surv}\) a uno esconda la pérdida. Para la tasa objetivo, el resultado finito recupera el transitorio \(11/6\) de (5). Los tres casos dan crecimiento del volumen físico esperado en el régimen tardío. Para cada tasa positiva, \(P_{\rm surv}\) tiende a cero en el límite de tiempo infinito del modelo.
+In SI units, $\Gamma=\varepsilon H^4/c^3$. In the fixed-$f$ case, the impact probability is evaluated as $-\operatorname{expm1}(-I)$ so that rounding $P_{\rm surv}$ to one does not hide the loss. For the target rate, the finite-time result recovers the $11/6$ transient of (5). All three cases yield growth of the expected physical volume in the late-time regime. For every positive rate, $P_{\rm surv}$ tends to zero in the infinite-time limit of the model.
 
 ~~~bash
 python3 models/vpt_nucleation.py --time-years 1e14
 ~~~
 
-## Supervivencia, conversión y percolación
+## Survival, conversion, and percolation
 
-Las tres preguntas no deben intercambiarse:
+The three questions must not be conflated:
 
-| Cantidad | Definición en el modelo | Qué permite concluir |
+| Quantity | Definition in the model | What it allows one to conclude |
 | --- | --- | --- |
-| Supervivencia local | \(P_{\rm surv}=e^{-I}\) para una línea comóvil | Si la fracción de líneas no alcanzadas cae y a qué ritmo bajo los supuestos adoptados. |
-| Fracción convertida | \(f_{\rm conv}=1-f_F=1-e^{-I}\), en esperanza homogénea | La fracción de volumen convertida en un punto del tiempo; no identifica la conectividad de la región convertida. |
-| Falso volumen esperado | \(a^3V_c e^{-I}\) | Si la expansión compensa el descenso de la fracción falsa en una región comóvil finita. |
-| Percolación | Propiedad de conectividad de la unión espacial de burbujas | Si existe una región conectada que atraviesa la escala estudiada; depende de la distribución espacial, la expansión, la rapidez de pared y las condiciones iniciales. |
+| Local survival | $P_{\rm surv}=e^{-I}$ for a comoving worldline | Whether the fraction of unreached worldlines drops and at what rate under the adopted assumptions. |
+| Converted fraction | $f_{\rm conv}=1-f_F=1-e^{-I}$, in homogeneous expectation | The volume fraction converted at a point in time; does not identify the connectivity of the converted region. |
+| Expected false volume | $a^3V_c e^{-I}$ | Whether expansion compensates the drop in false fraction within a finite comoving region. |
+| Percolation | Connectivity property of the spatial union of bubbles | Whether a connected region spans the studied scale; depends on spatial distribution, expansion, wall speed, and initial conditions. |
 
-El umbral \(9/(4\pi)\) de (5) es un criterio de crecimiento de **volumen físico esperado** en el modelo de Sitter ideal. No es el umbral geométrico de percolación, una probabilidad de supervivencia individual, ni una condición general para toda cosmología. Para calcular percolación hay que estudiar la geometría aleatoria de burbujas (o una simulación equivalente) además del primer momento de volumen. Tampoco una caída de la fracción falsa demuestra por sí sola cuándo termina la transición en una región causal finita.
+The threshold $9/(4\pi)$ in (5) is a criterion for **expected physical volume** growth in the ideal de Sitter model. It is not the geometric percolation threshold, an individual survival probability, or a general condition for all cosmologies. To compute percolation, one must study the random geometry of bubbles (or an equivalent simulation) beyond the first moment of volume. Nor does a drop in the false fraction by itself demonstrate when the transition completes in a finite causal region.
 
-## Cuándo ampliar el modelo
+## When to extend the model
 
-La integral (1) admite \(H(t)\), \(\Gamma(t)\) y \(v_w(t)\) prescritos. Las tasas que dependen de la historia local, tamaños iniciales finitos, velocidades que dependen de cada burbuja, colisiones con efectos sobre el plasma, gravedad de la pared y retroacción sobre \(H(t)\) requieren ampliar el modelo y volver a comprobar la ley de supervivencia.
+Integral (1) accommodates prescribed $H(t)$, $\Gamma(t)$, and $v_w(t)$. Rates depending on local history, finite initial sizes, bubble-dependent wall speeds, collisions with plasma effects, wall gravity, and backreaction on $H(t)$ require extending the model and re-verifying the survival law.
 
-## Referencias
+## References
 
-- A. H. Guth y E. J. Weinberg, “Could the Universe Have Recovered from a Slow First-Order Phase Transition?”, *Nuclear Physics B* **212** (1983), 321–364. [doi:10.1016/0550-3213(83)90307-3](https://doi.org/10.1016/0550-3213(83)90307-3). Contexto cosmológico para nucleación y volumen de la fase metaestable.
-- Para la especialización de Sitter con supervivencia finita y el cálculo numérico de referencia en este repositorio, véase [07 — Cosmology and Persistent Expansion](07-cosmology.md).
+- A. H. Guth and E. J. Weinberg, "Could the Universe Have Recovered from a Slow First-Order Phase Transition?", *Nuclear Physics B* **212** (1983), 321–364. [doi:10.1016/0550-3213(83)90307-3](https://doi.org/10.1016/0550-3213(83)90307-3). Cosmological context for nucleation and metastable-phase volume.
+- For the de Sitter specialization with finite-time survival and the reference numerical calculation in this repository, see [07 — Cosmology and Persistent Expansion](07-cosmology.md).

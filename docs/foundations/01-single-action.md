@@ -1,14 +1,14 @@
-# 1. Acción única: benchmark y asignación de sectores
+# 1. Single action: benchmark and sector assignment
 
-**Estado:** benchmark condicional para derivar; no es una acción única confirmada ni un modelo validado observacionalmente.
+**Status:** conditional benchmark for derivation; not a confirmed unique action or an observationally validated model.
 
-## Convenciones y acción
+## Conventions and action
 
-Usamos $c=\hbar=1$, firma $(-,+,+,+)$ y masa de Planck reducida $M_{\rm Pl}=(8\pi G)^{-1/2}$. $g_{\mu\nu}$ es la métrica de Einstein; el Modelo Estándar (SM) entero, incluido el Higgs, ve la métrica de Jordan $\widetilde g_{\mu\nu}=A^2(\chi)g_{\mu\nu}$, donde
+We use $c=\hbar=1$, signature $(-,+,+,+)$, and reduced Planck mass $M_{\rm Pl}=(8\pi G)^{-1/2}$. $g_{\mu\nu}$ is the Einstein-frame metric; the entire Standard Model (SM), including the Higgs, sees the Jordan metric $\widetilde g_{\mu\nu}=A^2(\chi)g_{\mu\nu}$, where
 
 $$A(\chi)=\exp\!\left(\frac{\chi^2}{2M^2}\right),\qquad M>0.$$
 
-La acción de referencia es
+The reference action is
 
 $$
 \boxed{S=\int d^4x\sqrt{-g}\left[\frac{M_{\rm Pl}^2}{2}R-
@@ -17,7 +17,7 @@ $$
 +S_{\rm SM}[\widetilde g_{\mu\nu},\Psi_{\rm SM}]}
 $$
 
-Aquí $(\partial X)^2_{\!L}\equiv g^{\mu\nu}\partial_\mu X\partial_\nu X$, así el signo de cada término cinético es $-\frac12(\partial X)^2_{\!L}$ para la firma elegida. El benchmark de transición es
+Here $(\partial X)^2_{\!L}\equiv g^{\mu\nu}\partial_\mu X\partial_\nu X$, so the sign of each kinetic term is $-\frac12(\partial X)^2_{\!L}$ for the chosen signature. The transition benchmark is
 
 $$
 V_{\rm PT}=V_0\left[\frac{a_{\rm eff}(\chi)}2\left(\frac{\varphi}{F}\right)^2-
@@ -25,16 +25,16 @@ V_{\rm PT}=V_0\left[\frac{a_{\rm eff}(\chi)}2\left(\frac{\varphi}{F}\right)^2-
 a_{\rm eff}=a_{\rm high}-\kappa\frac{\chi^2}{\chi_c^2}.
 $$
 
-## Comprobación dimensional y asignación
+## Dimensional check and assignment
 
-En unidades de masa, $[\chi]=[\varphi]=[M]=[F]=[\chi_c]=[M_{\rm Pl}]=1$; $[U_{\rm DE}]=[V_0]=4$; $a_{\rm high}$, $\kappa$, $A$ y $a_{\rm eff}$ son adimensionales. Así $[R]=2$ hace $[M_{\rm Pl}^2R]=4$, $[\partial X]=2$ hace los cinéticos de dimensión cuatro, y $\varphi/F$, $\chi/\chi_c$ y el exponente de $A$ no tienen dimensión. La densidad lagrangiana tiene homogéneamente dimensión cuatro. El coeficiente del operador $\varphi^6$ es $V_0/(6F^6)$, de dimensión $-2$; se trata de un EFT cuyo corte y rango de campo aún hay que fijar.
+In mass units, $[\chi]=[\varphi]=[M]=[F]=[\chi_c]=[M_{\rm Pl}]=1$; $[U_{\rm DE}]=[V_0]=4$; $a_{\rm high}$, $\kappa$, $A$, and $a_{\rm eff}$ are dimensionless. Thus $[R]=2$ gives $[M_{\rm Pl}^2R]=4$, $[\partial X]=2$ makes the kinetic terms dimension four, and $\varphi/F$, $\chi/\chi_c$, and the exponent of $A$ are dimensionless. The Lagrangian density is homogeneously of mass dimension four. The coefficient of the $\varphi^6$ operator is $V_0/(6F^6)$, of dimension $-2$; this is an EFT whose cutoff and field range remain to be fixed.
 
-La asignación evita el doble conteo de manera directa: toda la materia, con sus interacciones, aparece una sola vez en $S_{\rm SM}[\widetilde g,\Psi_{\rm SM}]$. El factor $\sqrt{-\widetilde g}=A^4\sqrt{-g}$ está incluido ahí. No se agrega otro $S_m$ con los mismos campos ni un término portal $\chi$–Higgs encima de ese SM universal. La variación de este único funcional inducirá el acoplamiento a la traza.
+The assignment avoids double counting directly: all matter, with its interactions, appears once in $S_{\rm SM}[\widetilde g,\Psi_{\rm SM}]$. The factor $\sqrt{-\widetilde g}=A^4\sqrt{-g}$ is included there. No additional $S_m$ with the same fields and no $\chi$–Higgs portal term are added on top of this universal SM action. Varying this single functional will induce the trace coupling.
 
-La gravedad y los dos escalares canónicos viven en Einstein. $\varphi$ no se acopla directamente al SM; por ello esta acción no deriva un canal de recalentamiento. $U_{\rm DE}(\chi)$ permanece genérico porque no se ha seleccionado una función única. La acción es difeomorfa e invariante bajo gauge SM; el potencial de transición es par en $\varphi$. La simetría $\chi\to-\chi$ del conjunto solo se cumple si $U_{\rm DE}$ es par.
+Gravity and the two canonical scalars live in the Einstein frame. $\varphi$ does not couple directly to the SM; therefore this action does not derive a reheating channel. $U_{\rm DE}(\chi)$ remains generic because no unique function has been selected. The action is diffeomorphism-invariant and SM gauge-invariant; the transition potential is even in $\varphi$. The $\chi\to-\chi$ symmetry of the full setup holds only if $U_{\rm DE}$ is even.
 
-## Operadores omitidos y alcance
+## Omitted operators and scope
 
-Portales adicionales, acoplamientos disformales y acoplamientos no mínimos a curvatura se omiten como parte de esta elección; las simetrías listadas no prohíben en general todos esos operadores. Curvatura y lazos del SM también pueden exigir contraterminos en una EFT curva. La forma par de $A$ no demuestra naturalidad ni protección radiativa de la masa de $\chi$. Si se añaden operadores, cambia la acción y deben repetirse la variación, la fuente de traza y las pruebas de equivalencia.
+Additional portals, disformal couplings, and non-minimal couplings to curvature are omitted as part of this choice; the listed symmetries do not in general forbid all such operators. Curvature and SM loops may also require counterterms in a curved-spacetime EFT. The even form of $A$ does not establish naturalness or radiative protection of the $\chi$ mass. If operators are added, the action changes and the variation, trace source, and equivalence checks must be repeated.
 
-El camino de auditoría es: inventariar campos y marco una sola vez; revisar las dimensiones término a término; variar la métrica de Jordan respecto a $\chi$ para encontrar su única fuente SM; y declarar cuáles operadores permitidos se han omitido. Siguen abiertos $U_{\rm DE}$, parámetros, corte y dominio EFT, correcciones cuánticas, condiciones iniciales, interacción de recalentamiento y comparación con observaciones. Ver [02 — variación y conservación](02-variation-conservation.md) y [03 — fuente de traza](03-trace-source.md). El esquema está relacionado con [02 — marco matemático](../02-mathematical-framework.md), [03 — sector de Higgs](../03-higgs-vacuum-sector.md), [04 — acoplamiento a la traza](../04-trace-coupling.md) y [16 — auditoría](../16-mathematical-audit-and-unification-architectures.md); los portales discutidos allí quedan fuera de este benchmark.
+The audit path is: inventory fields and frames once; check dimensions term by term; vary the Jordan metric with respect to $\chi$ to obtain its unique SM source; and state which allowed operators have been omitted. Open items remain: $U_{\rm DE}$, parameters, EFT cutoff and domain of validity, quantum corrections, initial conditions, reheating interaction, and comparison with observations. See [02 — variation and conservation](02-variation-conservation.md) and [03 — trace source](03-trace-source.md). This setup is related to [02 — mathematical framework](../02-mathematical-framework.md), [03 — Higgs sector](../03-higgs-vacuum-sector.md), [04 — trace coupling](../04-trace-coupling.md), and [16 — audit](../16-mathematical-audit-and-unification-architectures.md); the portals discussed there lie outside this benchmark.

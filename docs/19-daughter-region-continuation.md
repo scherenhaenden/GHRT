@@ -1,86 +1,86 @@
-# 19 — Continuación Lorentziana e interior de burbuja
+# 19 — Lorentzian Continuation and Bubble Interior
 
-**Estado:** derivación geométrica condicional. No se ha calculado una solución CDL gravitatoria para el potencial GHRT de dos campos. Este apunte explica qué se obtiene si existe un rebote regular (O(4)), y qué cálculos adicionales harían falta para llamar “universo hijo” o “Big Bang caliente” a su interior.
+**Status:** conditional geometric derivation. No gravitational CDL solution has been computed for the two-field GHRT potential. This note explains what is obtained if a regular ($O(4)$) bounce exists, and what additional calculations would be needed to call its interior a "daughter universe" or a "hot Big Bang."
 
-## 1. Punto de partida y convenciones
+## 1. Starting point and conventions
 
-En unidades naturales $c=\hbar=1$, consideremos dos escalares canónicos $\Phi^A=(\chi,\varphi)$, masa de Planck reducida $M_{\rm Pl}$, firma Lorentziana $(-+++)$ y potencial total $V(\chi,\varphi)$. La geometría euclidiana $O(4)$ usada para un candidato CDL es
+In natural units $c=\hbar=1$, consider two canonical scalars $\Phi^A=(\chi,\varphi)$, reduced Planck mass $M_{\rm Pl}$, Lorentzian signature $(-+++)$, and total potential $V(\chi,\varphi)$. The Euclidean $O(4)$ geometry used for a CDL candidate is
 
 $$
 ds_E^2=d\xi^2+b^2(\xi)d\Omega_3^2,\qquad \Phi^A=\Phi^A(\xi).
 $$
 
-El centro regular del perfil está en un polo, que elegimos como \(\xi=0\):
+The regular center of the profile is at a pole, which we choose as $\xi=0$:
 
 $$
 b(0)=0,\quad b'(0)=1,\quad \Phi^{A\prime}(0)=0,
-\qquad b(\xi)>0\quad (\xi>0\text{ cerca del polo}).
+\qquad b(\xi)>0\quad (\xi>0\text{ near the pole}).
 $$
 
-Estas condiciones hacen que el origen no tenga una punta cónica y que los escalares sean suaves. Son datos de regularidad, no valores numéricos de los campos: \(\Phi^A(0)=\Phi^A_0\) debe salir de resolver el problema euclidiano con la condición del falso vacío y las condiciones de borde apropiadas.
+These conditions ensure that the origin has no conical tip and that the scalars are smooth. They are regularity data, not numerical field values: $\Phi^A(0)=\Phi^A_0$ must come from solving the Euclidean problem with the false-vacuum condition and appropriate boundary conditions.
 
-## 2. De la simetría euclidiana a la simetría Lorentziana
+## 2. From Euclidean symmetry to Lorentzian symmetry
 
-La 3-esfera euclidiana puede escribirse como
+The Euclidean 3-sphere can be written as
 
 $$
 d\Omega_3^2=d\psi^2+\sin^2\!\psi\,d\Omega_2^2.
 $$
 
-La continuación analítica de una coordenada angular, junto con la continuación radial desde el polo, cambia las hojas esféricas por hojas hiperbólicas. En la carta interior se define el tiempo propio \(t\) y el factor de escala real \(a(t)\) mediante
+Analytic continuation of an angular coordinate, together with radial continuation from the pole, replaces spherical slices with hyperbolic slices. In the interior chart, proper time $t$ and the real scale factor $a(t)$ are defined by
 
 $$
 \xi=i t,\qquad d\Omega_3^2\longrightarrow- d\mathbb H_3^2,
 \qquad a(t)=-i\,b(i t),\qquad \Phi_L^A(t)=\Phi_E^A(i t),
 $$
 
-con
+with
 
 $$
 d\mathbb H_3^2=d\zeta^2+\sinh^2\!\zeta\,d\Omega_2^2.
 $$
 
-Así la métrica interior toma la forma abierta de Friedmann–Lemaître–Robertson–Walker (curvatura espacial \(k=-1\)):
+Thus the interior metric takes the open Friedmann–Lemaître–Robertson–Walker form (spatial curvature $k=-1$):
 
 $$
 ds_L^2=-dt^2+a^2(t)\left[d\zeta^2+\sinh^2\!\zeta\,d\Omega_2^2\right].
 $$
 
-La regla \(a=-i b(i t)\) fija el signo: como la regularidad da \(b(\xi)\sim\xi\), se obtiene \(a(t)\sim t>0\) para tiempos pequeños positivos. Si la continuación de un perfil concreto no produce funciones reales y regulares en esta carta, no hay una cosmología interior real descrita por esta prescripción sin especificar otra continuación o coordenadas.
+The rule $a=-i b(i t)$ fixes the sign: since regularity gives $b(\xi)\sim\xi$, one obtains $a(t)\sim t>0$ for small positive times. If the continuation of a specific profile does not yield real, regular functions in this chart, there is no real interior cosmology described by this prescription without specifying another continuation or coordinates.
 
-## 3. Comprobación local en el tiempo inicial
+## 3. Local check at initial time
 
-La ecuación euclidiana para cada campo es
+The Euclidean equation for each field is
 
 $$
 \Phi^{A\prime\prime}+3\frac{b'}b\Phi^{A\prime}=V_{,A}.
 $$
 
-Regularidad implica \(b\sim\xi\) y \(\Phi^{A\prime}(0)=0\). Para ver el primer término no constante, escribimos \(\Phi^A(\xi)=\Phi^A_0+c_A\xi^2+O(\xi^4)\). Entonces \(\Phi^{A\prime}=2c_A\xi+O(\xi^3)\), \(\Phi^{A\prime\prime}=2c_A+O(\xi^2)\), y el término de fricción tiende a \(6c_A\). La ecuación da \(8c_A=V_{,A}(\Phi_0)\), es decir,
+Regularity implies $b\sim\xi$ and $\Phi^{A\prime}(0)=0$. To find the first nonconstant term, write $\Phi^A(\xi)=\Phi^A_0+c_A\xi^2+O(\xi^4)$. Then $\Phi^{A\prime}=2c_A\xi+O(\xi^3)$, $\Phi^{A\prime\prime}=2c_A+O(\xi^2)$, and the friction term approaches $6c_A$. The equation gives $8c_A=V_{,A}(\Phi_0)$, that is,
 
 $$
 \Phi^A_E(\xi)=\Phi^A_0+\frac{V_{,A}(\Phi_0)}8\xi^2+O(\xi^4),\qquad
 \Phi^A_L(t)=\Phi^A_0-\frac{V_{,A}(\Phi_0)}8t^2+O(t^4).
 $$
 
-En particular \(\dot\Phi^A(0)=0\). La ecuación euclidiana de Einstein
+In particular, $\dot\Phi^A(0)=0$. The Euclidean Einstein equation
 
 $$
 b''=-\frac{b}{3M_{\rm Pl}^2}\left(\sum_A\Phi^{A\prime 2}+V\right)
 $$
 
-da
+gives
 
 $$
 b(\xi)=\xi-\frac{V(\Phi_0)}{18M_{\rm Pl}^2}\xi^3+O(\xi^5),\qquad
 a(t)=t+\frac{V(\Phi_0)}{18M_{\rm Pl}^2}t^3+O(t^5).
 $$
 
-Estas expansiones son dos comprobaciones independientes de la continuación: el origen es regular, \(a(0)=0\), \(\dot a(0)=1\), y el signo del término cúbico coincide con las ecuaciones cosmológicas de curvatura abierta.
+These expansions are two independent checks of the continuation: the origin is regular, $a(0)=0$, $\dot a(0)=1$, and the sign of the cubic term matches the open-curvature cosmological equations.
 
-## 4. Ecuaciones y datos iniciales del interior
+## 4. Interior equations and initial data
 
-Sustituyendo la métrica abierta en las ecuaciones de Einstein y Klein–Gordon se obtiene
+Substituting the open metric into the Einstein and Klein–Gordon equations yields
 
 $$
 \left(\frac{\dot a}{a}\right)^2=\frac1{a^2}+\frac{1}{3M_{\rm Pl}^2}
@@ -89,50 +89,49 @@ $$
 \ddot\Phi_A+3\frac{\dot a}{a}\dot\Phi_A+V_{,A}=0.
 $$
 
-La primera es la restricción de Friedmann para \(k=-1\); el término \(1/a^2\) no debe borrarse al inicializar la evolución. Los datos del polo regular se leen de la continuación:
+The first is the Friedmann constraint for $k=-1$; the $1/a^2$ term must not be dropped when initializing the evolution. The data at the regular pole are read from the continuation:
 
 $$
 a(0)=0,\quad \dot a(0)=1,\quad \Phi_A(0)=\Phi_{A,0},\quad\dot\Phi_A(0)=0,
 $$
 
-entendidos mediante las series regulares anteriores porque \(H=\dot a/a\) diverge como \(1/t\) en las coordenadas del Big Bang abierto. En una integración numérica se inicia a un \(t>0\) pequeño con la serie, y se comprueba que la restricción de Friedmann se conserve. Los valores \(\Phi_{A,0}\) no se eligen libremente después de resolver el rebote: son datos que el rebote determina.
+understood via the regular series above because $H=\dot a/a$ diverges as $1/t$ in open Big Bang coordinates. In a numerical integration, one starts at a small $t>0$ using the series and verifies that the Friedmann constraint is conserved. The values $\Phi_{A,0}$ are not freely chosen after solving the bounce: they are data determined by the bounce.
 
-El caso canónico de un interior de energía constante \(V_0>0\), con los campos en un extremo, tiene \(H_0^2=V_0/(3M_{\rm Pl}^2)\), \(\dot\Phi_A=0\) y
+The canonical case of a constant-energy interior $V_0>0$, with the fields at an extremum, has $H_0^2=V_0/(3M_{\rm Pl}^2)$, $\dot\Phi_A=0$, and
 
 $$
 a(t)=H_0^{-1}\sinh(H_0t).
 $$
 
-Al sustituirlo, \((\dot a/a)^2=H_0^2+1/a^2\), que satisface exactamente Friedmann abierta. A tiempos pequeños \(a\simeq t\), domina la curvatura; a tiempos grandes el potencial positivo da expansión exponencial. Si el interior termina en un mínimo con \(V<0\), esa conclusión cambia: la expansión puede detenerse y dar paso a un colapso. El signo del potencial interior, por tanto, importa tanto como la existencia del rebote.
+Substituting this gives $(\dot a/a)^2=H_0^2+1/a^2$, which satisfies the open Friedmann equation exactly. At small times $a\simeq t$, curvature dominates; at large times the positive potential gives exponential expansion. If the interior ends in a minimum with $V<0$, that conclusion changes: expansion can halt and give way to collapse. The sign of the interior potential therefore matters as much as the existence of the bounce.
 
-## 5. Qué se necesita para una historia inflacionaria y caliente
+## 5. What is needed for an inflationary and hot history
 
-La continuación geométrica solo da datos iniciales para evolución clásica. Para una etapa inflacionaria, el potencial debe sostener suficiente expansión mientras se vuelven subdominantes la curvatura abierta \(1/a^2\) y la energía cinética frente a \(V\); además, la pendiente y curvatura del potencial deben permitir rodadura lenta durante el número de e-folds requerido. Esto se verifica integrando las ecuaciones anteriores para el potencial completo y calculando \(N=\ln[a(t_f)/a(t_i)]\), no por el mero hecho de que exista una burbuja.
+The geometric continuation only provides initial data for classical evolution. For an inflationary stage, the potential must sustain sufficient expansion while the open curvature $1/a^2$ and kinetic energy become subdominant relative to $V$; furthermore, the slope and curvature of the potential must permit slow roll for the required number of e-folds. This is verified by integrating the equations above for the full potential and computing $N=\ln[a(t_f)/a(t_i)]$, not merely from the existence of a bubble.
 
-Una fase caliente requiere después un sector de materia y una transferencia explícita de energía desde los campos oscilantes o en transición hacia radiación. Si \(\rho_{\rm rad}\) alcanza equilibrio térmico con \(g_*\) grados de libertad relativistas, la temperatura se calcula como
+A hot phase subsequently requires a matter sector and an explicit energy transfer from the oscillating or transitioning fields into radiation. If $\rho_{\rm rad}$ reaches thermal equilibrium with $g_{\ast}$ relativistic degrees of freedom, the temperature is computed as
 
 $$
-T_{\rm RH}=\left(\frac{30\rho_{\rm rad}}{\pi^2g_*}\right)^{1/4}
+T_{\rm RH}=\left(\frac{30\rho_{\rm rad}}{\pi^2g_{\ast}}\right)^{1/4}
 $$
 
-en unidades naturales. La conservación total debe incluir el término de transferencia entre campos y radiación; no se puede identificar automáticamente toda la diferencia de energía de vacío con radiación térmica. Luego deben comprobarse nucleosíntesis, abundancias de neutrinos, perturbaciones y restricciones cosmológicas del escenario especificado.
+in natural units. Total conservation must include the transfer term between fields and radiation; one cannot automatically identify the entire vacuum-energy difference with thermal radiation. Thereafter, nucleosynthesis, neutrino abundances, perturbations, and cosmological constraints of the specified scenario must be checked.
 
-## 6. Burbuja CDL y “universo hijo” no son sinónimos
+## 6. CDL bubble and "daughter universe" are not synonymous
 
-La solución CDL estándar describe, cuando el rebote y su continuación existen, una región interior con simetría abierta dentro de la transición descendente desde un falso vacío padre. La carta FLRW es una descripción geométrica del interior; no prueba por sí sola que haya un espacio-tiempo independiente, una inflación suficiente, recalentamiento, un Big Bang caliente, transferencia de información a través de la pared o supervivencia de observadores.
+The standard CDL solution describes, when the bounce and its continuation exist, an interior region with open symmetry inside the downward transition from a parent false vacuum. The FLRW chart is a geometric description of the interior; it does not by itself prove that there is an independent spacetime, sufficient inflation, reheating, a hot Big Bang, information transfer across the wall, or survival of observers.
 
-El problema de crear desde un espacio de baja energía una burbuja de alta energía que se infle como universo hijo es distinto. Los trabajos de Farhi–Guth y Farhi–Guth–Guven estudian obstáculos clásicos y una propuesta de túnel cuántico con condiciones y geometrías propias. No se obtiene esa situación invirtiendo sin más la continuación de una burbuja CDL descendente. Para sostener una afirmación de creación tipo FGG habría que formular sus datos globales, pared, geometría exterior e interior y canal cuántico por separado.
+The problem of creating from a low-energy space a high-energy bubble that inflates as a daughter universe is distinct. The works of Farhi–Guth and Farhi–Guth–Guven study classical obstacles and a quantum tunneling proposal with their own conditions and geometries. That situation is not obtained by simply inverting the continuation of a downward CDL bubble. To support an FGG-type creation claim, one would have to formulate its global data, wall, exterior and interior geometry, and quantum channel separately.
 
-## 7. Qué falta calcular para GHRT
+## 7. What remains to be computed for GHRT
 
-El potencial \(V(\chi,\varphi)\) completo, su falso vacío padre y los parámetros deben fijarse antes de encontrar el rebote. Después hay que resolver las ecuaciones euclidianas, comprobar regularidad y la restricción gravitatoria, restar la acción del fondo con las mismas condiciones de borde y estudiar las fluctuaciones físicas. Solo una solución aceptada determina \((\chi_0,\varphi_0)\) para la continuación. A continuación hace falta integrar la cosmología interior con cualquier acoplamiento a materia elegido, demostrar inflación/recalentamiento si se afirman, y confrontar sus observables.
+The full potential $V(\chi,\varphi)$, its parent false vacuum, and its parameters must be fixed before finding the bounce. Next, one must solve the Euclidean equations, check regularity and the gravitational constraint, subtract the background action with the same boundary conditions, and study physical fluctuations. Only an accepted solution determines $(\chi_0,\varphi_0)$ for the continuation. One must then integrate the interior cosmology with any chosen matter coupling, demonstrate inflation/reheating if claimed, and confront its observables.
 
-En este repositorio existen ecuaciones euclidianas candidatas y un benchmark plano de una dimensión, pero no una solución gravitatoria CDL de dos campos para GHRT. Por tanto, las expresiones de este apunte son una receta condicional verificable y no una predicción de tasa, historia térmica ni universo hijo.
+In this repository, candidate Euclidean equations and a one-dimensional flat benchmark exist, but not a two-field gravitational CDL solution for GHRT. Therefore, the expressions in this note are a verifiable conditional recipe and not a prediction of a rate, thermal history, or daughter universe.
 
-## Referencias
+## References
 
-- S. Coleman y F. De Luccia, “Gravitational Effects on and of Vacuum Decay,” *Phys. Rev. D* **21**, 3305 (1980), [doi:10.1103/PhysRevD.21.3305](https://doi.org/10.1103/PhysRevD.21.3305).
-- A. H. Guth y E. J. Weinberg, “Could the Universe Have Recovered from a Slow First-Order Phase Transition?”, *Nucl. Phys. B* **212** (1983), [doi:10.1016/0550-3213(83)90307-3](https://doi.org/10.1016/0550-3213(83)90307-3).
-- E. Farhi y A. H. Guth, “An obstacle to creating a universe in the laboratory,” *Phys. Lett. B* **183** (1987), [doi:10.1016/0370-2693(87)90429-1](https://doi.org/10.1016/0370-2693(87)90429-1).
-- E. Farhi, A. H. Guth y J. Guven, “Is it possible to create a universe in the laboratory by quantum tunneling?”, *Nucl. Phys. B* **339** (1990), [doi:10.1016/0550-3213(90)90357-J](https://doi.org/10.1016/0550-3213(90)90357-J).
-
+- S. Coleman and F. De Luccia, "Gravitational Effects on and of Vacuum Decay," *Phys. Rev. D* **21**, 3305 (1980), [doi:10.1103/PhysRevD.21.3305](https://doi.org/10.1103/PhysRevD.21.3305).
+- A. H. Guth and E. J. Weinberg, "Could the Universe Have Recovered from a Slow First-Order Phase Transition?", *Nucl. Phys. B* **212** (1983), [doi:10.1016/0550-3213(83)90307-3](https://doi.org/10.1016/0550-3213(83)90307-3).
+- E. Farhi and A. H. Guth, "An obstacle to creating a universe in the laboratory," *Phys. Lett. B* **183** (1987), [doi:10.1016/0370-2693(87)90429-1](https://doi.org/10.1016/0370-2693(87)90429-1).
+- E. Farhi, A. H. Guth, and J. Guven, "Is it possible to create a universe in the laboratory by quantum tunneling?", *Nucl. Phys. B* **339** (1990), [doi:10.1016/0550-3213(90)90357-J](https://doi.org/10.1016/0550-3213(90)90357-J).

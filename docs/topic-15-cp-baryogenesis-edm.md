@@ -8,7 +8,7 @@ The observed reference value is
 $$
 \eta_B\equiv\frac{n_B-n_{\bar B}}{n_\gamma}\simeq6.1\times10^{-10}.
 $$
-For a standard history after the last entropy-producing episode, $s=(2\pi^2/45)g_{*s}T^3$ and $s/n_\gamma\simeq7.04$, so $Y_B\equiv(n_B-n_{\bar B})/s\simeq\eta_B/7.04\simeq8.7\times10^{-11}$. Later reheating or decays require evolving baryon number and entropy explicitly. [Pitrou et al.](https://doi.org/10.1088/1475-7516/2020/03/010) obtain $(6.129\pm0.039)\times10^{-10}$ for their cited CMB+BBN+D analysis; [Planck 2018](https://arxiv.org/abs/1807.06209) reports the cosmological baryon density within its stated statistical framework.
+For a standard history after the last entropy-producing episode, $s=(2\pi^2/45)g_{\ast s}T^3$ and $s/n_\gamma\simeq7.04$, so $Y_B\equiv(n_B-n_{\bar B})/s\simeq\eta_B/7.04\simeq8.7\times10^{-11}$. Later reheating or decays require evolving baryon number and entropy explicitly. [Pitrou et al.](https://doi.org/10.1088/1475-7516/2020/03/010) obtain $(6.129\pm0.039)\times10^{-10}$ for their cited CMB+BBN+D analysis; [Planck 2018](https://arxiv.org/abs/1807.06209) reports the cosmological baryon density within its stated statistical framework.
 
 ## Benchmark A: transition field and sphaleron bias
 

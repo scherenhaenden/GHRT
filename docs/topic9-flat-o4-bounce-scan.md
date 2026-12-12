@@ -1,24 +1,24 @@
-# Tema 9 — Barrido del rebote plano O(4)
+# Topic 9 — Flat O(4) bounce scan
 
-**Estado.** Solución numérica de un escalar en espacio plano a temperatura cero. La comparación de tasas usa un prefactor supuesto. El rebote gravitatorio, el determinante de fluctuaciones y la historia térmica quedan pendientes.
+**Status.** Numerical solution of a single scalar in flat space at zero temperature. The rate comparison uses an assumed prefactor. The gravitational bounce, fluctuation determinant, and thermal history remain pending.
 
-## Problema y magnitudes
+## Problem and quantities
 
-Con $W(y;a)=ay^2/2-y^4/4+y^6/6$, $y=\chi/f$, $r=E_*^2R/f$, el rebote euclídeo radial satisface
+With $W(y;a)=ay^2/2-y^4/4+y^6/6$, $y=\chi/f$, $r=E_{\ast}^2R/f$, the radial Euclidean bounce satisfies
 
 $$y''+\frac3r y'=W'(y)=y(a-y^2+y^4),\qquad y'(0)=0,\quad y(\infty)=0.$$
 
-Se barre $0<a<3/16$, donde el origen es un falso vacío y el mínimo exterior está por debajo. La acción de sustracción es
+We scan $0<a<3/16$, where the origin is a false vacuum and the outer minimum lies below it. The subtracted action is
 
-$$B=2\pi^2(f/E_*)^4\int_0^\infty r^3\left[\frac12(y')^2+W(y)-W(0)\right]dr.$$
+$$B=2\pi^2(f/E_{\ast})^4\int_0^\infty r^3\left[\frac12(y')^2+W(y)-W(0)\right]dr.$$
 
-Como un perfil grueso no tiene radio único, se informa $r_{50}$ por $y(r_{50})=y_t/2$; el radio físico es $R_{50}=fr_{50}/E_*^2$. La comparación de pared delgada usa tensión degenerada $\sigma/(fE_*^2)=9/(64\sqrt3)$.
+Because a thick-wall profile has no unique radius, $r_{50}$ is reported via $y(r_{50})=y_t/2$; the physical radius is $R_{50}=fr_{50}/E_{\ast}^2$. The thin-wall comparison uses the degenerate tension $\sigma/(fE_{\ast}^2)=9/(64\sqrt3)$.
 
-## Camino numérico y resultados
+## Numerical path and results
 
-El programa integra con RK4 en la variable $x=y_t-y$. Inicializa el centro con la fuerza completa $F(x)=-W'(y_t-x)$ y la serie $x(r)=x_0+F(x_0)r^2/8+F'(x_0)F(x_0)r^4/192+O(r^6)$. La búsqueda parte del lado de retorno, entre la barrera y el primer cero positivo de $W$, y se acerca al mínimo exterior en pasos logarítmicos adaptativos hasta detectar un sobrepaso. La bisección conserva solo extremos con eventos resueltos. Cuando una integración llega al límite radial, prueba puntos a ambos lados sin asignar a esa trayectoria un signo. La acción cinética y la potencial se integran por trapecios, con la serie en el primer intervalo.
+The program integrates with RK4 in the variable $x=y_t-y$. It initializes the center using the full force $F(x)=-W'(y_t-x)$ and the series $x(r)=x_0+F(x_0)r^2/8+F'(x_0)F(x_0)r^4/192+O(r^6)$. The search starts from the turning side, between the barrier and the first positive zero of $W$, and approaches the outer minimum in adaptive logarithmic steps until an overshoot is detected. Bisection retains only endpoints with resolved events. When an integration reaches the radial cutoff, it tests points on both sides without assigning a sign to that trajectory. The kinetic and potential actions are integrated by the trapezoidal rule, using the series over the first interval.
 
-| $a$ | $r_{50}$ | $B/(f/E_*)^4$ | $B_{\rm TW}/(f/E_*)^4$ | $B/B_{\rm TW}$ |
+| $a$ | $r_{50}$ | $B/(f/E_{\ast})^4$ | $B_{\rm TW}/(f/E_{\ast})^4$ | $B/B_{\rm TW}$ |
 |---:|---:|---:|---:|---:|
 | 0.020 | 4.486 | 61.3386 | 14.6197 | 4.196 |
 | 0.050 | 5.779 | 117.8 | 28.22 | 4.174 |
@@ -29,29 +29,30 @@ El programa integra con RK4 en la variable $x=y_t-y$. Inicializa el centro con l
 | 0.180 | 89.17 | 294,129 | 252,724 | 1.164 |
 | 0.185 | 262.5 | 7.331×10⁶ | 6.957×10⁶ | 1.054 |
 
-## Comprobaciones y límites
+## Checks and limits
 
-El programa toma el lado de retorno. Exige $0<y_{\min}<10^{-3}\sqrt a$ y una estimación de la cola omitida $\pi^2r_{\rm turn}^3\sqrt a\,y_{\min}^2\le10^{-6}B/(f/E_*)^4$. También comprueba la identidad de escala en cuatro dimensiones, $|S_{\rm kin}/(-2S_{\rm pot})-1|\le10^{-5}$. Son controles de resolución y de consistencia. El código de salida es distinto de cero cuando algún punto resulta indeterminado.
+The program takes the turning side. It requires $0<y_{\min}<10^{-3}\sqrt a$ and an omitted-tail estimate $\pi^2r_{\rm turn}^3\sqrt a\,y_{\min}^2\le10^{-6}B/(f/E_{\ast})^4$. It also checks the four-dimensional scaling identity, $|S_{\rm kin}/(-2S_{\rm pot})-1|\le10^{-5}$. These are resolution and consistency controls. The exit code is nonzero when any point is indeterminate.
 
-La malla anterior saltaba el intervalo que encierra el rebote de $a=0.02$. La búsqueda corregida recupera $B/(f/E_*)^4=61.338615$ y $r_{50}\simeq4.4857$. Los ocho puntos de la tabla coinciden al redondeo indicado con pasos $0.05$, $0.025$ y $0.0125$ y cortes $600$ y $2500$ en las combinaciones ejecutadas. Cerca de $3/16$ la separación inicial respecto al mínimo exterior puede quedar fuera del intervalo numérico de búsqueda.
+The previous grid skipped the interval enclosing the $a=0.02$ bounce. The corrected search recovers $B/(f/E_{\ast})^4=61.338615$ and $r_{50}\simeq4.4857$. All eight points in the table agree to the quoted rounding across step sizes $0.05$, $0.025$, and $0.0125$ and cutoffs $600$ and $2500$ in the executed combinations. Near $3/16$, the initial separation from the outer minimum can fall outside the numerical search interval.
 
-## Recalibración a densidad nula
+<a id="recalibración-a-densidad-nula"></a>
+## Zero-density recalibration
 
-Se fija $a=a_0=0.180$, $E_*=2.240365323\,\mathrm{meV}$ y $H_\infty=1.807817712\times10^{-18}\,\mathrm{s}^{-1}$, con $H$ expresado como $\hbar H$ en la fórmula de unidades naturales. Se adopta el prefactor de referencia $\mathcal A=E_*^4$ y la tasa objetivo $\varepsilon_{\rm obj}=10^{-3}$. Con $C=B/(f/E_*)^4$ se obtiene
+We fix $a=a_0=0.180$, $E_{\ast}=2.240365323\,\mathrm{meV}$, and $H_\infty=1.807817712\times10^{-18}\,\mathrm{s}^{-1}$, with $H$ expressed as $\hbar H$ in the natural-units formula. We adopt the reference prefactor $\mathcal A=E_{\ast}^4$ and the target rate $\varepsilon_{\rm obj}=10^{-3}$. With $C=B/(f/E_{\ast})^4$ we obtain
 
 $$
 B_{\rm obj}=\ln(\mathcal A/H^4)-\ln\varepsilon_{\rm obj},\qquad
-f=E_*(B_{\rm obj}/C)^{1/4},\qquad
-\ln\varepsilon=\ln(\mathcal A/H^4)-C(f/E_*)^4.
+f=E_{\ast}(B_{\rm obj}/C)^{1/4},\qquad
+\ln\varepsilon=\ln(\mathcal A/H^4)-C(f/E_{\ast})^4.
 $$
 
-| Cálculo | $f$ (meV) | $B$ | $\varepsilon=\Gamma/H^4$ |
+| Calculation | $f$ (meV) | $B$ | $\varepsilon=\Gamma/H^4$ |
 |---|---:|---:|---:|
-| Pared delgada calibrada | 0.41082171 | 285.748954 | $10^{-3}$ |
-| Plano numérico con la misma $f$ | 0.41082171 | 332.564768 | $4.65747\times10^{-24}$ |
-| Plano numérico con $f$ recalibrada | 0.39553096 | 285.748954 | $10^{-3}$ |
+| Calibrated thin-wall | 0.41082171 | 285.748954 | $10^{-3}$ |
+| Flat numerical with same $f$ | 0.41082171 | 332.564768 | $4.65747\times10^{-24}$ |
+| Flat numerical with recalibrated $f$ | 0.39553096 | 285.748954 | $10^{-3}$ |
 
-El coeficiente numérico $294129.160$ supera al de pared delgada $252724.004$ en $16.38\%$ respecto a este último. Con $f$ fija, $\Delta B=46.8158$ multiplica la tasa por $e^{-\Delta B}\simeq4.65747\times10^{-21}$. Recuperar la tasa objetivo requiere reducir $f$ un $3.72\%$. Las curvas de [supervivencia de Sitter](18-phase-survival.md) usan estas tasas como entradas bajo los mismos supuestos.
+The numerical coefficient $294129.160$ exceeds the thin-wall value $252724.004$ by $16.38\%$ relative to the latter. At fixed $f$, $\Delta B=46.8158$ multiplies the rate by $e^{-\Delta B}\simeq4.65747\times10^{-21}$. Recovering the target rate requires reducing $f$ by $3.72\%$. The [de Sitter survival](18-phase-survival.md) curves use these rates as inputs under the same assumptions.
 
 ~~~bash
 python3 models/vpt_bounce_scan.py --step 0.025 --rmax 2500

@@ -4,7 +4,7 @@
 
 ## Question and scientific route
 
-Can a candidate architecture join the scalar \(\chi\), Higgs/Standard Model, vacuum transitions, and gravity in one well-defined theory that survives mathematical and observational tests?
+Can a candidate architecture join the scalar $\chi$, Higgs/Standard Model, vacuum transitions, and gravity in one well-defined theory that survives mathematical and observational tests?
 
 For each candidate, another researcher should be able to repeat this sequence from the written inputs:
 
@@ -20,22 +20,22 @@ For numerical claims, preserve the code, solver settings, convergence/resolution
 
 ## Shared notation and diagnostic
 
-Use \(c=\hbar=1\), signature \((-+++ )\), reduced Planck mass \(M_{\rm Pl}\), Einstein metric \(g_{\mu\nu}\), and matter metric \(\widetilde g_{\mu\nu}\). The base conventions and open action assignment are in [02 — Minimal Mathematical Framework](02-mathematical-framework.md).
+Use $c=\hbar=1$, signature $(-+++ )$, reduced Planck mass $M_{\rm Pl}$, Einstein metric $g_{\mu\nu}$, and matter metric $\widetilde g_{\mu\nu}$. The base conventions and open action assignment are in [02 — Minimal Mathematical Framework](02-mathematical-framework.md).
 
 After gauge and constraint modes are eliminated, a local quadratic scalar sector can be organized as
 
-\[
+$$
 S^{(2)}=\frac12\int d^4x\,a^3\left[\dot{\delta\Phi}^{I}K_{IJ}\dot{\delta\Phi}^{J}-\frac{\partial_i\delta\Phi^{I}\partial_i\delta\Phi^{J}}{a^2}G_{IJ}-\delta\Phi^{I}M^2_{IJ}\delta\Phi^{J}+\cdots\right].
-\]
+$$
 
-Positive eigenvalues of \(K\) are the local no-ghost condition in this reduced sector; eigenvalues of \(K^{-1}G\) give high-frequency squared characteristic speeds. Neither statement alone proves global stability or causality in a curved, time-dependent solution.
+Positive eigenvalues of $K$ are the local no-ghost condition in this reduced sector; eigenvalues of $K^{-1}G$ give high-frequency squared characteristic speeds. Neither statement alone proves global stability or causality in a curved, time-dependent solution.
 
 ## Candidate comparison
 
 | Candidate | Conditional local content | Mechanism proposed | First mathematical checks | Observable route | Unresolved issue |
 |---|---|---|---|---|---|
 | Scale-invariant Higgs–dilaton | Higgs and one dilaton-like scalar after constraints/frame change | Classical scale symmetry generates gravitational and electroweak scales | Einstein-frame transform; field-space kinetic eigenvalues; extrema; quantum anomaly and loop stability | Dilaton charge, equivalence-principle/fifth-force signal, Higgs couplings, cosmology | Classical symmetry does not establish quantum protection or acceptable scalar charge |
-| Two-field clock \(\chi\) and transition \(\varphi\) | Two modes if both kinetic terms are nondegenerate | Separate cosmological/environmental and high-energy transition scales | Full \(2\times2\) Hessian; coupled bounce and fluctuation spectrum; reheating transfer | Correlated scalar response and transition relics/GWs if predicted | Independent scales do not prove a viable bounce, reheating, or radiative stability |
+| Two-field clock $\chi$ and transition $\varphi$ | Two modes if both kinetic terms are nondegenerate | Separate cosmological/environmental and high-energy transition scales | Full $2\times2$ Hessian; coupled bounce and fluctuation spectrum; reheating transfer | Correlated scalar response and transition relics/GWs if predicted | Independent scales do not prove a viable bounce, reheating, or radiative stability |
 | Covariant 4-form flux | No local 4-form wave mode in four dimensions; a conserved flux labels each source-free branch | Membranes can connect vacuum branches | Fixed-flux boundary term; branch potential; membrane jump; constant-shift response | Branch spacing and membrane nucleation for a specified membrane sector | Fixed flux alone retains full response to an arbitrary bare constant |
 | Derivative/disformal coupling | Depends on the full scalar-tensor action | Matter propagation depends on scalar gradients; derivative/CP operators can source signals | Invertibility and Lorentzian metric; full kinetic/gradient matrices; conservation; EFT strong-coupling scale | Relative matter/gravity propagation, clock sensitivities, CP-odd observables | Metric signature does not establish perturbative stability or EFT control |
 
@@ -45,15 +45,15 @@ These are not mutually exclusive labels. Combining them changes the action and r
 
 ### A. Scale-invariant Higgs–dilaton
 
-**Hypothesis.** A Jordan action with no explicit mass parameters and a nonminimal curvature coefficient \(F(H,\chi)\propto\chi^2\) may generate gravitational and electroweak scales on a symmetry-breaking branch. This does not establish that the symmetry protects the theory after quantization.
+**Hypothesis.** A Jordan action with no explicit mass parameters and a nonminimal curvature coefficient $F(H,\chi)\propto\chi^2$ may generate gravitational and electroweak scales on a symmetry-breaking branch. This does not establish that the symmetry protects the theory after quantization.
 
 **Route to check it.** Start from a fully specified action
 
-\[
+$$
 \sqrt{-\widetilde g}\left[\frac12F(\Phi)\widetilde R-\frac12G_{AB}(\Phi)\widetilde\nabla\Phi^A\widetilde\nabla\Phi^B-V(\Phi)\right].
-\]
+$$
 
-On a branch with \(F>0\), transform to Einstein frame using \(g_{\mu\nu}=F\widetilde g_{\mu\nu}/M_{\rm Pl}^2\). Derive the resulting field-space kinetic metric, compute its eigenvalues and the Einstein-frame potential, then find stationary points and dimensionless mass/coupling ratios. State a regulator and renormalization prescription and calculate whether trace anomalies, thresholds, or loops lift the purported flat direction. A classical Einstein-frame shift symmetry is not, by itself, radiative stability or fifth-force safety. See the [Higgs–dilaton review](https://arxiv.org/abs/2004.00039) and the existing [candidate action](16-mathematical-audit-and-unification-architectures.md).
+On a branch with $F>0$, transform to Einstein frame using $g_{\mu\nu}=F\widetilde g_{\mu\nu}/M_{\rm Pl}^2$. Derive the resulting field-space kinetic metric, compute its eigenvalues and the Einstein-frame potential, then find stationary points and dimensionless mass/coupling ratios. State a regulator and renormalization prescription and calculate whether trace anomalies, thresholds, or loops lift the purported flat direction. A classical Einstein-frame shift symmetry is not, by itself, radiative stability or fifth-force safety. See the [Higgs–dilaton review](https://arxiv.org/abs/2004.00039) and the existing [candidate action](16-mathematical-audit-and-unification-architectures.md).
 
 **Worked kinetic check.** Take two real scalars $(\chi,h)$, $G_{AB}=\delta_{AB}$ and $F=\xi\chi^2$, with $\xi>0$ and $\chi\ne0$. Conformal transformation and integration by parts give
 
@@ -65,9 +65,9 @@ Thus $K^E$ is diagonal here, with eigenvalues $M_{\rm Pl}^2(1+6\xi)/(\xi\chi^2)$
 
 ### B. Two-field clock and transition
 
-**Hypothesis.** A specified potential \(V(\chi,\varphi)=U_{\rm DE}(\chi)+V_{\rm PT}(\varphi,\chi)\) with canonical kinetic terms can assign separate roles and scales to \(\chi\) and \(\varphi\).
+**Hypothesis.** A specified potential $V(\chi,\varphi)=U_{\rm DE}(\chi)+V_{\rm PT}(\varphi,\chi)$ with canonical kinetic terms can assign separate roles and scales to $\chi$ and $\varphi$.
 
-**Route to check it.** At each proposed vacuum solve \(V_{,I}=0\) and calculate all entries/eigenvalues of \(M^2_{IJ}=V_{,IJ}\); checking only \(V_{,\varphi\varphi}\) can miss an unstable mixed direction. For a metastable state, specify the Euclidean metric ansatz, regular pole conditions, and solve the coupled field equations with the gravitational constraint if gravity is retained. Compute \(B=S_E[\mathrm{bounce}]-S_E[\mathrm{false}]\); report constraint residuals, mesh convergence, and the number of negative fluctuation modes. Then trace released energy through a named decay channel to a reheating temperature. A one-dimensional path or a potential plot is not a two-field solution. The gravitational vacuum-decay starting point is [Coleman–De Luccia](https://doi.org/10.1103/PhysRevD.21.3305); GHRT's numerical two-field result remains open.
+**Route to check it.** At each proposed vacuum solve $V_{,I}=0$ and calculate all entries/eigenvalues of $M^2_{IJ}=V_{,IJ}$; checking only $V_{,\varphi\varphi}$ can miss an unstable mixed direction. For a metastable state, specify the Euclidean metric ansatz, regular pole conditions, and solve the coupled field equations with the gravitational constraint if gravity is retained. Compute $B=S_E[\mathrm{bounce}]-S_E[\mathrm{false}]$; report constraint residuals, mesh convergence, and the number of negative fluctuation modes. Then trace released energy through a named decay channel to a reheating temperature. A one-dimensional path or a potential plot is not a two-field solution. The gravitational vacuum-decay starting point is [Coleman–De Luccia](https://doi.org/10.1103/PhysRevD.21.3305); GHRT's numerical two-field result remains open.
 
 **Worked mixing check.** At a stationary background, suppose the canonical two-field Hessian is $H=\begin{pmatrix}m_\chi^2&\mu^2\\\mu^2&m_\varphi^2\end{pmatrix}$, where $\mu^2$ is a real signed mass-squared parameter. Its eigenvalues are
 
@@ -79,27 +79,27 @@ For example, set $(m_\chi^2,m_\varphi^2,\mu^2)=(1,4,1)m_0^2$ with $m_0^2>0$. The
 
 ### C. Covariant 4-form flux
 
-**Hypothesis.** The field strength \(F=dA_3\) can label vacuum branches without local propagating waves in four dimensions; charged membranes can change the branch.
+**Hypothesis.** The field strength $F=dA_3$ can label vacuum branches without local propagating waves in four dimensions; charged membranes can change the branch.
 
-**Route to check it.** From \(S_F=-\int\sqrt{-g}\,Z(\chi)F^2/(2\cdot4!)\), vary \(A_3\): away from membranes \(\nabla_\mu(ZF^{\mu\nu\rho\sigma})=0\). Writing \(F=f\epsilon\) gives constant dual displacement \(q=Zf\). Include the boundary Legendre term for fixed \(q\); then
+**Route to check it.** From $S_F=-\int\sqrt{-g}\,Z(\chi)F^2/(2\cdot4!)$, vary $A_3$: away from membranes $\nabla_\mu(ZF^{\mu\nu\rho\sigma})=0$. Writing $F=f\epsilon$ gives constant dual displacement $q=Zf$. Include the boundary Legendre term for fixed $q$; then
 
-\[
+$$
 V_q(\chi)=\Lambda_{\rm bare}+U(\chi)+\frac{q^2}{2Z(\chi)}.
-\]
+$$
 
-At a stationary vacuum, \(V_{q,\chi}=0\), while \(\left.\partial V_q(\chi_q)/\partial\Lambda_{\rm bare}\right|_q=1\). So flux alone on a fixed branch does not cancel an arbitrary constant. A membrane branch change and a rule choosing the compensating flux are additional physics. The full fixed-flux derivation is in [06 — Vacuum Degravitation](06-vacuum-degravitation.md); see also [Brown–Teitelboim](https://doi.org/10.1016/0550-3213(88)90559-7).
+At a stationary vacuum, $V_{q,\chi}=0$, while $\left.\partial V_q(\chi_q)/\partial\Lambda_{\rm bare}\right|_q=1$. So flux alone on a fixed branch does not cancel an arbitrary constant. A membrane branch change and a rule choosing the compensating flux are additional physics. The full fixed-flux derivation is in [06 — Vacuum Degravitation](06-vacuum-degravitation.md); see also [Brown–Teitelboim](https://doi.org/10.1016/0550-3213(88)90559-7).
 
 ### D. Derivative and disformal couplings
 
-**Hypothesis.** Matter may couple to \(\widetilde g_{\mu\nu}=C(\chi,X)g_{\mu\nu}+D(\chi,X)\partial_\mu\chi\partial_\nu\chi\), or through explicit derivative/CP operators. These terms must appear in an action; “recoil” or a changed clock phase is not an operator specification.
+**Hypothesis.** Matter may couple to $\widetilde g_{\mu\nu}=C(\chi,X)g_{\mu\nu}+D(\chi,X)\partial_\mu\chi\partial_\nu\chi$, or through explicit derivative/CP operators. These terms must appear in an action; “recoil” or a changed clock phase is not an operator specification.
 
-**Route to check it.** For the restricted ansatz \(C=A^2>0\), constant \(D>0\), and \(X=-g^{\mu\nu}\partial_\mu\chi\partial_\nu\chi/2\), the determinant lemma gives
+**Route to check it.** For the restricted ansatz $C=A^2>0$, constant $D>0$, and $X=-g^{\mu\nu}\partial_\mu\chi\partial_\nu\chi/2$, the determinant lemma gives
 
-\[
+$$
 \Delta=1-\frac{2DX}{C},\qquad \det\widetilde g=C^4\Delta\det g.
-\]
+$$
 
-The metric is degenerate at \(\Delta=0\); the Lorentzian domain continuously connected to \(Cg_{\mu\nu}\) requires \(\Delta>0\). This is only a signature check. Next vary the full matter-plus-gravity action, derive the total conservation law, calculate constrained scalar/tensor kinetic and gradient matrices on the proposed background, check invertibility and characteristic cones for every species, and determine the EFT strong-coupling scale. For a CP operator, derive its source and a specific CP-sensitive observable, then apply laboratory and cosmological bounds. A positive determinant alone proves neither absence of ghosts nor subluminal propagation. Starting references: [Bekenstein 1993](https://arxiv.org/abs/gr-qc/9211017) and [Zumalacárregui & García-Bellido 2014](https://doi.org/10.1103/PhysRevD.89.064046).
+The metric is degenerate at $\Delta=0$; the Lorentzian domain continuously connected to $Cg_{\mu\nu}$ requires $\Delta>0$. This is only a signature check. Next vary the full matter-plus-gravity action, derive the total conservation law, calculate constrained scalar/tensor kinetic and gradient matrices on the proposed background, check invertibility and characteristic cones for every species, and determine the EFT strong-coupling scale. For a CP operator, derive its source and a specific CP-sensitive observable, then apply laboratory and cosmological bounds. A positive determinant alone proves neither absence of ghosts nor subluminal propagation. Starting references: [Bekenstein 1993](https://arxiv.org/abs/gr-qc/9211017) and [Zumalacárregui & García-Bellido 2014](https://doi.org/10.1103/PhysRevD.89.064046).
 
 ## Shared comparison protocol
 
@@ -117,4 +117,4 @@ Only after these inputs are fixed should fitting begin; see [22 — Parameter Fi
 
 ## Conclusion
 
-This work provides a shared verification path and conditional calculations. For fixed-branch 4-form flux, the arbitrary constant is not canceled. For the restricted disformal ansatz, \(\Delta>0\) is a necessary signature condition. The scale-invariant and two-field proposals remain unverified until their loop corrections, full background/bounce solutions, fluctuation spectra, and data comparisons are computed. No architecture is confirmed as GHRT's core.
+This work provides a shared verification path and conditional calculations. For fixed-branch 4-form flux, the arbitrary constant is not canceled. For the restricted disformal ansatz, $\Delta>0$ is a necessary signature condition. The scale-invariant and two-field proposals remain unverified until their loop corrections, full background/bounce solutions, fluctuation spectra, and data comparisons are computed. No architecture is confirmed as GHRT's core.
