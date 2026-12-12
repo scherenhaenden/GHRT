@@ -1,62 +1,62 @@
-# 17 — Fase de Compton y observables de relojes
+# 17 — Compton Phase and Clock Observables
 
-**Estado:** derivaciones condicionales para acoplamientos de materia especificados. El resultado conforme universal se sigue de la acción en el marco de Jordan. La señal no universal es un ejemplo EFT y no un acoplamiento que GHRT haya seleccionado.
+**Status:** Conditional derivations for specified matter couplings. The universal conformal result follows from the Jordan-frame matter action. The non-universal signal is an EFT example, not a coupling selected by GHRT.
 
-Convenciones de [02 — Minimal Mathematical Framework](02-mathematical-framework.md): firma $(-,+,+,+)$, $c=\hbar=1$ salvo restauración explícita, métrica de Einstein $g_{\mu\nu}$, métrica de Jordan $\widetilde g_{\mu\nu}=A^2(\chi)g_{\mu\nu}$, $A>0$. Escribo $\alpha_A=d\ln A/d\chi$ para distinguirlo de la constante de estructura fina $\alpha_{\rm em}$.
+Conventions follow [02 — Minimal Mathematical Framework](02-mathematical-framework.md): signature $(-,+,+,+)$, $c=\hbar=1$ unless units are explicitly restored, Einstein metric $g_{\mu\nu}$, Jordan metric $\widetilde g_{\mu\nu}=A^2(\chi)g_{\mu\nu}$, and $A>0$. We write $\alpha_A=d\ln A/d\chi$ to distinguish it from the fine-structure constant $\alpha_{\rm em}$.
 
-## 1. La acción de materia determina la fase
+## 1. The matter action determines the phase
 
-Para una partícula puntual de masa en reposo constante $m_0$ en Jordan, el acoplamiento métrico universal da
+For a point particle with constant Jordan-frame rest mass $m_0$, universal metric coupling gives
 
 $$S_p=-m_0\int d\widetilde s=-m_0\int A(\chi)\,ds_E.$$
 
-Al restaurar unidades, $S_p=-m_0c^2\int d\widetilde\tau$, así que la fase WKB es
+Restoring units gives $S_p=-m_0c^2\int d\widetilde\tau$, so the WKB phase is
 
 $$d\phi=\frac{dS_p}{\hbar}=-\frac{m_0c^2}{\hbar}d\widetilde\tau=-\frac{m_0c^2}{\hbar}A(\chi)d\tau_E.$$
 
-Por tanto, en variables Einstein $m_E=A m_0$ y $\omega_C^E=m_Ec^2/\hbar$; en tiempo propio Jordan, $\omega_C^J=m_0c^2/\hbar$. El factor $A$ es una transformación de marco de una sola acción, no una nueva observable local ni evidencia de tiempo discreto. Para una transición compuesta, si todos sus constituyentes e interacciones acoplan universalmente y los parámetros adimensionales locales del Modelo Estándar son constantes, su brecha de energía local en Jordan no depende de $\chi$ y la brecha Einstein escala con $A$.
+In Einstein-frame variables, $m_E=A m_0$ and $\omega_C^E=m_Ec^2/\hbar$; in Jordan proper time, $\omega_C^J=m_0c^2/\hbar$. The factor $A$ converts between frames of the same action; it does not by itself establish a new local observable or discrete time. For a composite transition, if all constituents and interactions couple universally and the local dimensionless Standard Model parameters are constant, its local Jordan-frame energy gap is independent of $\chi$ and its Einstein-frame gap scales with $A$.
 
-## 2. Corrimiento gravitatorio estático y relojes co-localizados
+## 2. Static gravitational redshift and co-located clocks
 
-Sea el espacio-tiempo de Einstein estacionario, con $g_{tt}=-N_E^2$, y supóngase además que $\chi$ es estacionario respecto del mismo vector de Killing. Observadores estáticos tienen $d\tau_E=N_Edt$ y el lapse Jordan es $N_J=A N_E$. En óptica geométrica, el fotón conserva la energía de Killing $-k_t$ a lo largo del rayo. Relojes idénticos con frecuencia propia Jordan fija $\nu_0$ satisfacen
+Let the Einstein-frame spacetime be stationary, with $g_{tt}=-N_E^2$, and assume that $\chi$ is also stationary with respect to the same Killing vector. Observers at rest in these coordinates have $d\tau_E=N_Edt$, and the Jordan lapse is $N_J=A N_E$. In geometric optics the photon has conserved Killing energy $-k_t$ along its ray. Identical clocks with fixed Jordan proper frequency $\nu_0$ satisfy
 
 $$\frac{\nu_{\rm rec}}{\nu_0}=\frac{N_{J,e}}{N_{J,r}}=\frac{N_{E,e}}{N_{E,r}}\frac{A(\chi_e)}{A(\chi_r)}.$$
 
-Esta es la fórmula estándar del corrimiento expresada con la métrica física Jordan. No se debe añadir otro “corrimiento de Compton” sin modificar la acción de materia. Una comparación con GR debe usar la métrica física inferida operacionalmente y resolver tanto $N_E$ como $\chi$; $A_e/A_r$ solo no es una desviación de GR. Véase [Lévy y Uzan (2025)](https://arxiv.org/abs/2410.17292) para relojes y corrimiento en teorías escalar-tensoriales.
+This is the standard redshift expressed in the physical Jordan metric. Adding another independent “Compton redshift” requires changing the matter action. A comparison with GR must use the operationally inferred physical metric and solve for both $N_E$ and $\chi$; $A_e/A_r$ alone is not a deviation from GR. See [Lévy and Uzan (2025)](https://arxiv.org/abs/2410.17292) for clocks and redshift in scalar-tensor theories.
 
-En un único lugar, $\nu_i^E=A\nu_i^J$ para cada transición, luego $\nu_i^E/\nu_j^E=\nu_i^J/\nu_j^J$: el factor conforme universal se cancela exactamente. Una razón local variable requiere dependencia escalar de la física adimensional u otra interacción explícita no universal.
+At one location, $\nu_i^E=A\nu_i^J$ for each transition, so $\nu_i^E/\nu_j^E=\nu_i^J/\nu_j^J$: the universal conformal factor cancels exactly. A varying local ratio requires scalar dependence of dimensionless physics or another explicit non-universal interaction.
 
-## 3. Ejemplo: acoplamiento electromagnético dependiente del escalar
+## 3. Example: scalar-dependent electromagnetic coupling
 
-Como extensión EFT opcional, se puede incluir una función cinética de gauge dependiente de $\chi$ en Jordan:
+As an optional EFT extension, include a $\chi$-dependent gauge kinetic function in the Jordan frame:
 
 $$S_{\rm EM}=-\frac14\int d^4x\sqrt{-\widetilde g}\,B_F(\chi)\widetilde g^{\mu\rho}\widetilde g^{\nu\sigma}F_{\mu\nu}F_{\rho\sigma},\qquad B_F=e^{-d_\gamma\kappa(\chi-\chi_0)}.$$
 
-Aquí $\kappa\chi$ y $d_\gamma$ son adimensionales. La normalización canónica del fotón da $\alpha_{\rm em}\propto B_F^{-1}$ y $\delta\ln\alpha_{\rm em}=d_\gamma\kappa\delta\chi$. Supóngase que el campo varía lentamente durante la interrogación, que la transición permanece adiabática y que la propagación se trata en óptica geométrica. Defínase la sensibilidad de transición
+Here $\kappa\chi$ and $d_\gamma$ are dimensionless. Canonical photon normalization gives $\alpha_{\rm em}\propto B_F^{-1}$ and $\delta\ln\alpha_{\rm em}=d_\gamma\kappa\delta\chi$. Assume the field varies slowly during interrogation, the transition remains adiabatic, and propagation is treated in geometric optics. Define the transition sensitivity
 
-$$K_{i\alpha}=\left.\frac{\partial\ln\nu_i^J}{\partial\ln\alpha_{\rm em}}\right|_{\text{otros parámetros adimensionales}},\qquad \Delta K_\alpha=K_{i\alpha}-K_{j\alpha}.$$
+$$K_{i\alpha}=\left.\frac{\partial\ln\nu_i^J}{\partial\ln\alpha_{\rm em}}\right|_{\text{other dimensionless parameters}},\qquad \Delta K_\alpha=K_{i\alpha}-K_{j\alpha}.$$
 
-Para relojes co-localizados, la señal diferencial principal es
+For co-located clocks, the leading differential signal is
 
 $$\delta\ln\left(\frac{\nu_i}{\nu_j}\right)=\Delta K_\alpha d_\gamma\kappa\delta\chi+O((\kappa\delta\chi)^2),$$
 
-y para un fondo lentamente variable
+and for a slowly varying background,
 
 $$\frac{d}{d\widetilde\tau}\ln\left(\frac{\nu_i}{\nu_j}\right)=\Delta K_\alpha d_\gamma\kappa\frac{d\chi}{d\widetilde\tau}.$$
 
-Variaciones de razones de masas u otros parámetros nucleares añaden términos con sus propias sensibilidades. Para relojes separados, se combinan las respuestas locales de cada transición con el corrimiento del lapse Jordan, manteniendo separados ambos factores. Los coeficientes provienen de estructura atómica/nuclear. [Damour y Donoghue (2010)](https://arxiv.org/abs/1007.2792) estudian acoplamientos escalares a parámetros adimensionales del Modelo Estándar y dependencia de composición; [Hees et al. (2016)](https://doi.org/10.1103/PhysRevLett.117.061301) muestran una búsqueda con razones de relojes.
+Changes in mass ratios or other nuclear parameters add terms with their own sensitivities. For separated clocks, combine each transition's local response with the Jordan-lapse redshift, keeping the two factors distinct. The coefficients come from atomic and nuclear structure. [Damour and Donoghue (2010)](https://arxiv.org/abs/1007.2792) study scalar couplings to dimensionless Standard Model parameters and composition dependence; [Hees et al. (2016)](https://doi.org/10.1103/PhysRevLett.117.061301) present a search using clock ratios.
 
-La predicción es falsable de forma condicional: dados $B_F$, el perfil del campo y las transiciones, se obtiene un corrimiento o deriva de la razón. Un resultado nulo restringe la combinación $d_\gamma\kappa\Delta\chi$ (o su derivada temporal), no $d_\gamma$ por sí solo salvo que amplitud e historia del campo se conozcan independientemente. Una razón no nula tampoco identificaría GHRT por sí misma: hay que descartar sistemáticas y modelos alternativos de constantes variables.
+The prediction is conditionally falsifiable: a specified $B_F$, field profile, and choice of transitions yield a ratio shift or drift. A null result constrains the combination $d_\gamma\kappa\Delta\chi$ (or its time derivative), rather than $d_\gamma$ alone unless the field amplitude and history are independently known. A nonzero ratio change alone would not identify GHRT: experimental systematics and alternative varying-constant models must also be assessed.
 
-## 4. Comprobación científica auditable
+## 4. Auditable scientific check
 
-1. **Pregunta:** ¿Produce un escalar GHRT especificado una señal en la razón de relojes además del corrimiento métrico universal?
-2. **Hipótesis:** Declarar acoplamientos universales o no universales; enumerar parámetros dependientes del escalar; especificar $\chi(x)$, transiciones y régimen estático/adiabático. Un benchmark con estos valores fijados no es una predicción independiente del modelo.
-3. **Derivación:** Obtener la fase de la acción, el corrimiento del flujo de energía de Killing del fotón y luego derivar la frecuencia local de cada transición respecto de las constantes adimensionales. Combinar al final, manteniendo separada la transferencia métrica de la respuesta local del reloj.
-4. **Controles internos:** Para $A=1$ recuperar el corrimiento estático de GR; para $\chi_e=\chi_r$ eliminar diferencias escalares de extremos; para $d_\gamma=0$ o $\Delta K_\alpha=0$ recuperar la cancelación de razones co-localizadas. Verificar que $\kappa\delta\chi$ y los argumentos de logaritmos sean adimensionales. En el modelo completo, resolver independientemente la ecuación escalar y comprobar conservación y transformación Einstein/Jordan.
-5. **Comparación empírica:** Usar sensibilidades publicadas para las transiciones reales y mediciones calibradas de razón/deriva. Propagar incertidumbres del perfil, sensibilidades, reloj y corrimiento gravitatorio ordinario; acotar solo combinaciones de acoplamiento y perfil identificables.
-6. **Regla de decisión:** Excluir un benchmark solo si la señal queda fuera del intervalo experimental después de incluir incertidumbres declaradas. Un nulo en la razón co-localizada no excluye GHRT con acoplamiento conforme universal; restringe la extensión no universal probada.
+1. **Question:** Does a specified GHRT scalar produce a clock-ratio signal in addition to the universal metric redshift?
+2. **Hypotheses:** State whether couplings are universal; list scalar-dependent parameters; specify $\chi(x)$, transitions, and the static or adiabatic regime. A benchmark with these values fixed is not an independent model prediction.
+3. **Derivation:** Obtain the phase from the action and the redshift from the photon's conserved Killing energy, then derive each transition's local frequency dependence on dimensionless constants. Combine them while keeping metric transfer and local clock response distinct.
+4. **Internal checks:** For $A=1$, recover static GR redshift; for $\chi_e=\chi_r$, eliminate endpoint scalar differences; for $d_\gamma=0$ or $\Delta K_\alpha=0$, recover cancellation in co-located clock ratios. Verify that $\kappa\delta\chi$ and logarithm arguments are dimensionless. In the complete model, independently solve the scalar equation and check conservation and the Einstein/Jordan transformation.
+5. **Empirical comparison:** Use published sensitivities for the actual transitions and calibrated ratio or drift measurements. Propagate uncertainties in the profile, sensitivities, clocks, and ordinary gravitational redshift; constrain only identifiable coupling and profile combinations.
+6. **Decision rule:** Exclude a benchmark only if its signal lies outside the experimental interval after declared uncertainties are included. A null co-located ratio signal does not exclude GHRT with universal conformal coupling; it constrains the non-universal extension tested.
 
-## 5. Alcance y límites
+## 5. Scope and limits
 
-La respuesta lineal general de una razón es $\delta\ln(\nu_i/\nu_j)=\Delta K_\alpha\delta\ln\alpha_{\rm em}+\Delta K_\mu\delta\ln(m_e/m_p)+\Delta K_q\delta\ln X_q+\cdots$, para razones adimensionales $X_q$ especificadas. El acoplamiento puramente universal $A^2g_{\mu\nu}$ mantiene constantes estas razones locales. GHRT aún no selecciona $B_F$, su coeficiente o simetría protectora, ni una solución de fondo para $\chi$; por eso aquí no se obtiene una predicción numérica o límite cuantitativo de GHRT. Para calcularlos hacen falta potencial, fuente escalar, condiciones de borde y, en su caso, solución de apantallamiento, más sensibilidades concretas y modelo de sistemáticas experimentales. Una fase de Compton proporcional al tiempo propio no implica una red temporal fundamental ni distingue GHRT por sí misma.
+The general linear response of a ratio is $\delta\ln(\nu_i/\nu_j)=\Delta K_\alpha\delta\ln\alpha_{\rm em}+\Delta K_\mu\delta\ln(m_e/m_p)+\Delta K_q\delta\ln X_q+\cdots$, for specified dimensionless ratios $X_q$. Purely universal $A^2g_{\mu\nu}$ coupling keeps these local ratios constant. GHRT has not selected $B_F$, its coefficient or protective symmetry, or a background solution for $\chi$; consequently this note yields no numerical GHRT prediction or quantitative bound. Obtaining one requires a potential, scalar source, boundary conditions and, where applicable, a screening solution, as well as specific sensitivities and an experimental systematics model. A Compton phase proportional to proper time does not imply a fundamental time lattice or distinguish GHRT by itself.
