@@ -36,7 +36,8 @@ Jointly solve $b(\xi)$, $\chi(\xi)$, $\varphi(\xi)$ and regularity conditions; c
 
 Current derivations and solver scope for this stage:
 - [Two-field CDL bounce with gravity](17-gravitational-two-field-bounce.md) and [daughter-region continuation](19-daughter-region-continuation.md): conditional Euclidean equations, regularity, action subtraction, and open-FLRW continuation criteria.
-- [models/cdl_bounce.py](../models/cdl_bounce.py): pure-stdlib 1-field Minkowski-to-AdS ($V_F = 0 \to V_T < 0$) gravitational CDL bounce solver, Hawking–Moss negative-mode counter, and 2-field Hessian mixing diagnostic. A nonconstant two-field gravitational CDL bounce and its fluctuation prefactor remain open.
+- [models/cdl_bounce.py](../models/cdl_bounce.py): pure-stdlib 1-field Minkowski-to-AdS ($V_F = 0 \to V_T < 0$) gravitational CDL bounce solver, Hawking–Moss negative-mode counter, and 2-field Hessian mixing diagnostic.
+- [models/two_field_cdl.py](../models/two_field_cdl.py) and [26 — Two-field CDL bounce and open-FLRW interior](26-two-field-cdl-and-lorentzian-interior.md): coupled $(\chi, \varphi, b)$ Minkowski-to-AdS CDL bounce solver (via $\kappa$-homotopy and $2\times 2$ block-Thomas Newton) and Lorentzian $k=-1$ open-FLRW interior evolution. Compact de Sitter ($V_F > 0$) two-field free-boundary CDL bounces and the 1-loop fluctuation prefactor remain open.
 
 ## Stage 4 — Particle physics and hot universe
 

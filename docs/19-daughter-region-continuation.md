@@ -1,6 +1,6 @@
 # 19 — Lorentzian Continuation and Bubble Interior
 
-**Status:** conditional geometric derivation. No gravitational CDL solution has been computed for the two-field GHRT potential. This note explains what is obtained if a regular ($O(4)$) bounce exists, and what additional calculations would be needed to call its interior a "daughter universe" or a "hot Big Bang."
+**Status:** conditional geometric derivation; see [26 — Two-Field Gravitational CDL Bounce and Open-FLRW Interior](26-two-field-cdl-and-lorentzian-interior.md) and [models/two_field_cdl.py](../models/two_field_cdl.py) for the numerical $k=-1$ open-FLRW interior integrator from CDL pole data $(x_0, u_0)$. Compact de Sitter ($V_F > 0$) two-field CDL bounces and hot-reheating transport remain open. This note explains what is obtained if a regular ($O(4)$) bounce exists, and what additional calculations would be needed to call its interior a "daughter universe" or a "hot Big Bang."
 
 ## 1. Starting point and conventions
 

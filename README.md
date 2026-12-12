@@ -132,6 +132,7 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/23-unification-architectures-comparison.md](docs/23-unification-architectures-comparison.md) — Comparative tests for the four candidate unification architectures.
 - [docs/24-audit-consensus-and-verification-2026-12-12.md](docs/24-audit-consensus-and-verification-2026-12-12.md) — Six-agent consensus audit, status matrix, reproducible verification commands, and concrete next paths.
 - [docs/25-eft-cutoff-and-radiative-stability-resolution.md](docs/25-eft-cutoff-and-radiative-stability-resolution.md) — Resolution of the sextic EFT cutoff breakdown (`EFT_BROKEN` vs. thick-wall `a=0.020` `EFT_VALID` + heavy-singlet UV completion) and SM 1-loop radiative stability (`VALID_EFT_TUNED` symmetron vs. `PASS_NATURAL` Higgs–dilaton and disformal pNGB windows).
+- [docs/26-two-field-cdl-and-lorentzian-interior.md](docs/26-two-field-cdl-and-lorentzian-interior.md) — Coupled two-field $(\chi, \varphi, b)$ gravitational CDL bounce ($V_F=0 \to \text{AdS}$) and Lorentzian $k=-1$ open-FLRW interior continuation.
 - [Density phase diagram](docs/topic8-vpt-density-phase-diagram.md) and [flat $O(4)$ bounce and rate calibration](docs/topic9-flat-o4-bounce-scan.md) — Sextic-potential thresholds, numerical action, and propagation to survival.
 
 ### Worked Notes for Research Topics 13–15
@@ -145,6 +146,7 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [models/perturbations/linear_growth.py](models/perturbations/linear_growth.py) — Pure-stdlib sub-Hubble linear perturbation growth solver for coupled symmetron dust.
 - [models/screening/symmetron_sphere.py](models/screening/symmetron_sphere.py) — Pure-stdlib spherical symmetron screening solvers (cavity threshold, linear-matched charge, nonlinear 2-domain BVP, and Cassini PPN diagnostic).
 - [models/cdl_bounce.py](models/cdl_bounce.py) — Pure-stdlib gravitational $O(4)$ Coleman–De Luccia bounce solver ($V_F=0 \to V_T<0$), Hawking–Moss negative-mode counter, and 2-field Hessian diagnostic.
+- [models/two_field_cdl.py](models/two_field_cdl.py) — Pure-stdlib coupled 2-field $(\chi, \varphi, b)$ gravitational CDL bounce ($V_F=0 \to \text{AdS}$) and Lorentzian $k=-1$ open-FLRW interior evolution.
 - [models/eft/sextic_uv_completion.py](models/eft/sextic_uv_completion.py) — Pure-stdlib sextic VPT EFT cutoff audit (`EFT_BROKEN` vs. `a=0.020` `EFT_VALID` thick-wall window) and renormalizable heavy-singlet UV completion.
 - [models/eft/radiative_stability.py](models/eft/radiative_stability.py) — Pure-stdlib Gate `G3` SM 1-loop trace-anomaly audit (`VALID_EFT_TUNED` symmetron vs. `PASS_NATURAL` Higgs–dilaton and disformal pNGB windows) and clock–switch cross-loop bound.
 - [research/expansion-screening-2026-12-12/README.md](research/expansion-screening-2026-12-12/README.md) — Joint exploratory package on late-time Jordan-frame expansion and spherical screening with shared symmetron parameters (includes the compiled Spanish report [GHRT-expansion.pdf](research/expansion-screening-2026-12-12/GHRT-expansion.pdf)).
@@ -170,12 +172,13 @@ python3 models/background/symmetron_background.py
 python3 models/perturbations/linear_growth.py
 python3 models/screening/symmetron_sphere.py
 python3 models/cdl_bounce.py
+python3 models/two_field_cdl.py --a-high 0.055 --kappa 0.02 --u-f 0.5 --eps-g 0.005 --r-max 45
 python3 models/eft/sextic_uv_completion.py
 python3 models/eft/radiative_stability.py
 python3 -m unittest discover -s tests -v
 ```
 
-These commands cover the algebraic consistency checks, density thresholds, numerical flat-space bounce, rate calibration, symmetron background evolution, sub-Hubble linear perturbation growth, nonlinear spherical screening, 1-field Minkowski-to-AdS gravitational CDL bounces, and regression tests. The rate comparison uses an assumed prefactor and a prescribed de Sitter background. A nonconstant two-field gravitational Coleman–De Luccia solution and its fluctuation prefactor remain open.
+These commands cover the algebraic consistency checks, density thresholds, numerical flat-space bounce, rate calibration, symmetron background evolution, sub-Hubble linear perturbation growth, nonlinear spherical screening, 1-field and coupled 2-field Minkowski-to-AdS gravitational CDL bounces with open-FLRW interior continuation, and regression tests. The rate comparison uses an assumed prefactor and a prescribed de Sitter background. Compact de Sitter ($V_F > 0$) two-field free-boundary CDL bounces and the 1-loop fluctuation prefactor remain open.
 
 ### Epistemic Tagging Convention
 All technical claims in the documentation are categorized using:

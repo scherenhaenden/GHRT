@@ -1,6 +1,6 @@
 # 17 — Two-field Coleman–De Luccia bounce with gravity
 
-**Status:** setup and boundary-value specification only. No gravitational two-field bounce, decay rate, fluctuation determinant, or Lorentzian daughter cosmology has been computed for GHRT. The equations below define the calculation required; they do not imply that a regular solution exists for a chosen potential.
+**Status:** setup and boundary-value specification; see [26 — Two-Field Gravitational CDL Bounce and Open-FLRW Interior](26-two-field-cdl-and-lorentzian-interior.md) and [models/two_field_cdl.py](../models/two_field_cdl.py) for the conditional Minkowski-to-AdS ($V_F = 0$) coupled $(\chi,\varphi,b)$ solver. Compact de Sitter ($V_F > 0$) two-field free-boundary CDL bounces and the 1-loop fluctuation determinant remain open. The equations below define the general calculation required; they do not imply that a regular solution exists for every chosen potential.
 
 ## 1. Minimal model and what is still unspecified
 
