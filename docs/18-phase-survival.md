@@ -12,7 +12,7 @@ ds^2=-dt^2+a^2(t)\,d\mathbf{x}^2,\qquad H(t)=\frac{\dot a}{a}>0,
 
 con una lámina inicial homogénea en \(t_i\) en la fase original. Usamos unidades naturales \(c=1\), nucleación homogénea e isotrópica con tasa \(\Gamma(t)\) por unidad de volumen físico y tiempo propio, burbujas de radio inicial despreciable y una rapidez de pared \(0\leq v_w(t)\leq1\) medida por observadores comóviles. Suponemos que las paredes avanzan hacia fuera y que la historia del fondo y \(\Gamma(t)\) están especificadas. La sección de supervivencia en [07 — Cosmology and Persistent Expansion](07-cosmology.md) es el caso de Sitter con \(H\), \(\Gamma\) y \(v_w=1\) constantes.
 
-Las fórmulas siguientes son exactas para el modelo idealizado de eventos de nucleación Poisson en el espacio-tiempo con intensidad prescrita \(\Gamma(t)\). Interpretar \(\Gamma\) como tasa condicionada a que cada centro siga en la fase falsa añade una dependencia del estado de conversión; en ese caso la integral Poisson homogénea es una aproximación y no sustituye una simulación estocástica de burbujas que se solapan.
+Las fórmulas siguientes son exactas para intentos Poisson de intensidad prescrita \(\Gamma(t)\) bajo la cinemática indicada. También se puede restringir la nucleación efectiva a la fase falsa bajo los mismos supuestos. Si un intento en \(t'\) cae dentro de una burbuja anterior, esa burbuja ya alcanza su centro. La distancia comóvil que puede recorrer después de \(t'\) es la misma para ambas paredes. La aditividad de la distancia de propagación y la desigualdad triangular garantizan que la burbuja anterior alcanza a tiempo cualquier punto que el intento descartado habría alcanzado. Así se conserva la probabilidad puntual al descartar esos intentos. El argumento requiere radio inicial nulo, velocidad común y tasa prescrita por unidad de volumen aún falso. Véase [Mégevand y Membiela, §2.2](https://arxiv.org/pdf/2008.01873#page=5).
 
 ## Volumen de influencia de una línea comóvil
 
@@ -108,6 +108,22 @@ Para \(H(t)\) y \(\Gamma(t)\) variables no hay un umbral universal en el valor i
 
 con paredes relativistas. Esta aproximación requiere que \(H\), \(\Gamma\) y la rapidez de pared cambien poco a lo largo del tiempo de memoria \(H^{-1}\); cerca de una transición rápida, un rebote de \(H\), o cuando \(H\to0\), hay que usar la integral (1). Un \(\varepsilon(t)\) pequeño aislado no garantiza supervivencia prolongada ni crecimiento acumulado del falso volumen.
 
+## Tasas recalibradas y supervivencia a tiempo finito
+
+Para \(a=0.180\) se usa el rebote plano del [tema 9](topic9-flat-o4-bounce-scan.md), \(H=H_\infty=1.807817712\times10^{-18}\,\mathrm{s}^{-1}\), paredes a velocidad \(c\) y un prefactor común \(\mathcal A=E_*^4\). La supervivencia se integra desde una lámina inicialmente en falso vacío, durante \(10^{14}\) años con \(H\) constante.
+
+| Cálculo para \(\Gamma\) | \(f\) (meV) | \(\varepsilon\) | \(\Gamma\) en \(\mathrm{m^{-3}\,s^{-1}}\) | \(P_{\rm surv}\) |
+|---|---:|---:|---:|---:|
+| Pared delgada calibrada | 0.41082171 | \(10^{-3}\) | \(3.96421\times10^{-100}\) | \(4.21608\times10^{-11}\) |
+| Rebote plano numérico, misma \(f\) | 0.41082171 | \(4.65747\times10^{-24}\) | \(1.84632\times10^{-120}\) | \(1-1.11265\times10^{-19}\) |
+| Rebote plano numérico, \(f\) recalibrada | 0.39553096 | \(10^{-3}\) | \(3.96421\times10^{-100}\) | \(4.21608\times10^{-11}\) |
+
+En SI se usa \(\Gamma=\varepsilon H^4/c^3\). En el caso de \(f\) fija, la probabilidad de impacto se evalúa como \(-\operatorname{expm1}(-I)\) para evitar que el redondeo de \(P_{\rm surv}\) a uno esconda la pérdida. Para la tasa objetivo, el resultado finito recupera el transitorio \(11/6\) de (5). Los tres casos dan crecimiento del volumen físico esperado en el régimen tardío. Para cada tasa positiva, \(P_{\rm surv}\) tiende a cero en el límite de tiempo infinito del modelo.
+
+~~~bash
+python3 models/vpt_nucleation.py --time-years 1e14
+~~~
+
 ## Supervivencia, conversión y percolación
 
 Las tres preguntas no deben intercambiarse:
@@ -123,7 +139,7 @@ El umbral \(9/(4\pi)\) de (5) es un criterio de crecimiento de **volumen físico
 
 ## Cuándo ampliar el modelo
 
-La integral (1) permite cambiar \(H(t)\), \(\Gamma(t)\) y \(v_w(t)\) de manera directa, siempre que esos perfiles estén especificados. No cubre por sí sola: tasas que dependan del campo o de la historia local de cada burbuja, nucleación solo en regiones que aún no han decaído, tamaños iniciales finitos, aceleración o frenado de paredes por el plasma, colisiones y reheating, gravedad de la pared, ni retroacción de la transición sobre \(H(t)\). Si cualquiera de esos procesos es importante, se necesita resolver conjuntamente la dinámica y la geometría de nucleación; reemplazar simplemente \(\Gamma/H^4\) por una función del tiempo no captura esos efectos.
+La integral (1) admite \(H(t)\), \(\Gamma(t)\) y \(v_w(t)\) prescritos. Las tasas que dependen de la historia local, tamaños iniciales finitos, velocidades que dependen de cada burbuja, colisiones con efectos sobre el plasma, gravedad de la pared y retroacción sobre \(H(t)\) requieren ampliar el modelo y volver a comprobar la ley de supervivencia.
 
 ## Referencias
 

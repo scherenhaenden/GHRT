@@ -19,7 +19,7 @@ $$
 
 In this approximation, the **expected physical volume** of false vacuum grows if $\varepsilon < 9/(4\pi) \approx 0.716$. This is **not** a universal percolation threshold for all models, nor does it imply that an individual observer lives eternally.
 
-The survival probability of an unprotected worldline is approximately $P(t) \approx \exp[-(4\pi\varepsilon/3)Ht]$, with mean lifetime $\tau \approx 3/(4\pi\varepsilon H)$. With $\varepsilon = 0.001$ and $H = H_\infty$, $\tau \approx 4.18 \times 10^3\text{ Gyr} = 4.18 \times 10^{12}\text{ yr}$.
+The late-time logarithmic slope is $-4\pi\varepsilon H/3$, corresponding to an exponential timescale $\tau=3/(4\pi\varepsilon H)$. At the illustrative target $\varepsilon=0.001$ and $H=H_\infty$, this gives $\tau\simeq4.18\times10^{12}\,\mathrm{yr}$. The finite-time calculation and comparison with the rate at fixed $f$ appear in the [survival note](18-phase-survival.md#tasas-recalibradas-y-supervivencia-a-tiempo-finito).
 
 ### Survival at finite times
 

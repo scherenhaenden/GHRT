@@ -2,123 +2,191 @@
 """Flat O(4) GHRT-VPT bounce scan, dimensionless RK4 shooting (stdlib)."""
 import argparse
 import math
+from typing import NamedTuple
+
+
+DEGENERACY = 3.0 / 16.0
+DEFAULT_VALUES = [0.02, 0.05, 0.10, 0.14, 0.16, 0.17, 0.18, 0.185]
 
 
 def w(y, a):
     z = y * y
-    return a * z / 2.0 - z * z / 4.0 + z * z * z / 6.0
+    return z * (a / 2.0 + z * (-1.0 / 4.0 + z / 6.0))
 
 
 def extrema(a):
     d = math.sqrt(1.0 - 4.0 * a)
-    return math.sqrt((1.0 - d) / 2.0), math.sqrt((1.0 + d) / 2.0)
+    return math.sqrt(2.0 * a / (1.0 + d)), math.sqrt((1.0 + d) / 2.0)
+
+
+class Trajectory(NamedTuple):
+    status: str
+    kinetic: float
+    potential: float
+    radius: float
+    end_r: float
+    end_y: float
 
 
 def shoot(a, x0, h, rmax):
-    """Integrate x=yt-y; return status, partial action, radius, and event data."""
-    _, yt = extrema(a)
-    zt = yt * yt
-    zb = 1.0 - zt
+    """Integrate x=yt-y and accumulate the dimensionless action terms."""
+    yb, yt = extrema(a)
+    zb = yb * yb
+
+    def force(x):
+        y = yt - x
+        return x * y * (y * y - zb) * (2.0 * yt - x)
 
     def acceleration(x, v, r):
-        y = yt - x
-        return x * y * (y * y - zb) * (2.0 * yt - x) - 3.0 * v / r
+        return force(x) - 3.0 * v / r
 
-    force0 = x0 * yt * (zt - zb) * (2.0 * yt)
+    y0 = yt - x0
+    z0 = y0 * y0
+    # Regular center: x=x0+c2*r^2+c4*r^4, with F(x)=-W'(yt-x).
+    c2 = force(x0) / 8.0
+    c4 = (a - 3.0 * z0 + 5.0 * z0 * z0) * c2 / 24.0
     r = h
-    x, v = x0 + force0 * h * h / 8.0, force0 * h / 4.0
-    action, radius = 0.0, math.nan
+    x = x0 + r * r * (c2 + r * r * c4)
+    v = r * (2.0 * c2 + 4.0 * r * r * c4)
+    # Start the quadrature at the center using the series above.
+    kinetic = math.pi**2 * (2.0 * c2 * c2 / 3.0) * r**6
+    potential = math.pi**2 * (w(y0, a) * r**4 / 2.0 + 8.0 * c2 * c2 * r**6 / 3.0)
+    radius = math.nan
     target = yt / 2.0
-    for _ in range(int(rmax / h)):
-        oldr, oldx, oldv = r, x, v
-        oldy = yt - oldx
+    while r < rmax:
+        old_r, old_x, old_v = r, x, v
+        old_y = yt - old_x
+        step = min(h, rmax - r)
         a1, b1 = v, acceleration(x, v, r)
-        a2, b2 = v + h*b1/2, acceleration(x+h*a1/2, v+h*b1/2, r+h/2)
-        a3, b3 = v + h*b2/2, acceleration(x+h*a2/2, v+h*b2/2, r+h/2)
-        a4, b4 = v + h*b3, acceleration(x+h*a3, v+h*b3, r+h)
-        x += h*(a1+2*a2+2*a3+a4)/6
-        v += h*(b1+2*b2+2*b3+b4)/6
-        r += h
+        a2 = v + step * b1 / 2.0
+        b2 = acceleration(x + step * a1 / 2.0, a2, r + step / 2.0)
+        a3 = v + step * b2 / 2.0
+        b3 = acceleration(x + step * a2 / 2.0, a3, r + step / 2.0)
+        a4 = v + step * b3
+        b4 = acceleration(x + step * a3, a4, r + step)
+        x += step * (a1 + 2.0 * a2 + 2.0 * a3 + a4) / 6.0
+        v += step * (b1 + 2.0 * b2 + 2.0 * b3 + b4) / 6.0
+        r += step
         y = yt - x
-        if not math.isfinite(y) or abs(y) > 1e4:
-            return "unstable", math.nan, radius, r, y, v
-        action += math.pi**2*h*(oldr**3*(oldv**2/2+w(oldy,a))+r**3*(v**2/2+w(y,a)))
-        if math.isnan(radius) and oldy >= target and y < target:
-            radius = oldr + (oldy-target)/(oldy-y)*h
+        if not (math.isfinite(y) and math.isfinite(v)) or abs(y) > 1e4:
+            return Trajectory("unstable", math.nan, math.nan, radius, r, y)
+        if r == old_r:
+            raise RuntimeError("step too small to advance the radial coordinate")
+
+        kinetic += math.pi**2 * step * (old_r**3 * old_v**2 + r**3 * v**2) / 2.0
+        potential += math.pi**2 * step * (old_r**3 * w(old_y, a) + r**3 * w(y, a))
+        if math.isnan(radius) and old_y >= target and y < target:
+            radius = old_r + step * (old_y - target) / (old_y - y)
         if y <= 0.0:
-            return "over", action, radius, r, y, v
-        if v < 0.0 and r > 2*h:
-            return "under", action, radius, r, y, v
-        if x < 1e-290 and r > 100.0:
-            return "long", action, radius, r, y, v
-    return "long", action, radius, r, y, v
+            return Trajectory("over", kinetic, potential, radius, r, y)
+        if v < 0.0:
+            return Trajectory("under", kinetic, potential, radius, r, y)
+    return Trajectory("truncated", kinetic, potential, radius, r, yt - x)
 
 
 def bounce(a, h=0.025, rmax=2500.0):
-    if not 0.0 < a < 3.0/16.0:
+    """Return B/(f/E*)^4 and the dimensionless radius where y=yt/2."""
+    if not 0.0 < a < DEGENERACY:
         raise ValueError("require 0<a<3/16")
-    logs = [-300.0 + 1.5*i for i in range(201)]
-    kinds = [shoot(a, 10.0**x, h, rmax)[0] for x in logs]
-    bracket = next(((lo, hi) for lo, hi, kl, kh in zip(logs, logs[1:], kinds, kinds[1:])
-                    if {kl, kh} == {"over", "under"}), None)
-    if bracket is None:
-        raise RuntimeError("no resolved over/under bracket; adjust rmax or step")
-    lo, hi = bracket
-    if shoot(a, 10.0**lo, h, rmax)[0] != "over":
-        lo, hi = hi, lo
-    if shoot(a, 10.0**lo, h, rmax)[0] != "over":
-        raise RuntimeError("invalid shooting bracket")
-    for _ in range(80):
-        old_lo, old_hi = lo, hi
-        mid = (old_lo + old_hi) / 2.0
-        status = shoot(a, 10.0**mid, h, rmax)[0]
-        if status == "over":
-            lo = mid
-        elif status in ("under", "long"):
-            hi = mid
-        else:
-            raise RuntimeError("unstable trajectory inside shooting bracket")
-        if hi - lo < 5e-14 or mid in (old_lo, old_hi):
+    if not (math.isfinite(h) and math.isfinite(rmax) and 0.0 < h < rmax):
+        raise ValueError("require finite radii with 0<step<rmax")
+
+    yb, yt = extrema(a)
+    # Start between the barrier and the first zero of W. There W>0, so
+    # the Euclidean mechanical energy starts below that of the false vacuum.
+    y_zero = math.sqrt(12.0 * a / (3.0 + math.sqrt(9.0 - 48.0 * a)))
+    hi = math.log(yt - (yb + y_zero) / 2.0)
+    under = shoot(a, math.exp(hi), h, rmax)
+    if under.status != "under":
+        raise RuntimeError(f"initial undershoot unresolved ({under.status}); check step and rmax")
+
+    # Move toward the true minimum in logarithmic steps. After a truncated
+    # shot, shorten the stride without assigning a sign to the trial.
+    min_log_offset = min(hi, math.log(1e-280))
+    stride = 1.0
+    while hi > min_log_offset:
+        trial = max(hi - stride, min_log_offset)
+        shot = shoot(a, math.exp(trial), h, rmax)
+        if shot.status == "over":
+            lo = trial
             break
-    status, action, radius, event_r, event_y, event_v = shoot(a, 10.0**hi, h, rmax)
-    if status != "under":
-        raise RuntimeError(f"final undershoot was not resolved (status={status})")
-    # In the linear false-vacuum tail y ~ exp(-sqrt(a) r)/r^(3/2),
-    # its omitted action is O(pi^2 r^3 sqrt(a) y^2). This estimate is a
-    # convergence diagnostic, not a rigorous global error bound.
-    tail_est = math.pi**2 * event_r**3 * math.sqrt(a) * event_y**2
-    tail_ratio = tail_est / action if math.isfinite(action) and action > 0.0 else math.inf
-    if not math.isfinite(tail_ratio) or tail_ratio > 1e-6:
-        raise RuntimeError(
-            f"false-vacuum tail unresolved: estimated tail/action={tail_ratio:.3g}"
-        )
-    return action, radius
+        if shot.status == "unstable":
+            raise RuntimeError("unstable trajectory; reduce step")
+        if shot.status == "under":
+            hi, under = trial, shot
+            stride *= 2.0
+        else:
+            stride /= 2.0
+            if stride < 1e-12:
+                raise RuntimeError("no resolved overshoot before radial cutoff; increase rmax")
+    else:
+        raise RuntimeError("no overshoot in the representable offset range")
+
+    # Midpoint is normally enough. If it is truncated, probe either side
+    # while keeping both endpoints tied to resolved events.
+    for _ in range(100):
+        if hi - lo < 5e-14:
+            break
+        for fraction in (0.5, 0.25, 0.75):
+            trial = lo + fraction * (hi - lo)
+            if not lo < trial < hi:
+                continue
+            shot = shoot(a, math.exp(trial), h, rmax)
+            if shot.status == "over":
+                lo = trial
+                break
+            if shot.status == "under":
+                hi, under = trial, shot
+                break
+            if shot.status == "unstable":
+                raise RuntimeError("unstable trajectory; reduce step")
+        else:
+            break
+
+    action = under.kinetic + under.potential
+    if not math.isfinite(action) or action <= 0.0 or under.potential >= 0.0:
+        raise RuntimeError("invalid bounce action")
+    mass = math.sqrt(a)
+    tail_ratio = math.pi**2 * under.end_r**3 * mass * under.end_y**2 / action
+    virial_error = abs(under.kinetic / (-2.0 * under.potential) - 1.0)
+    # The turning point should be in the linear tail. The action estimate and
+    # the four-dimensional scaling identity are separate numerical diagnostics.
+    if not 0.0 < under.end_y < 1e-3 * mass or tail_ratio > 1e-6:
+        raise RuntimeError(f"false-vacuum tail unresolved: estimated tail/action={tail_ratio:.3g}")
+    if virial_error > 1e-5:
+        raise RuntimeError(f"4D scaling check failed: relative residual={virial_error:.3g}")
+    return action, under.radius
 
 
 def thin_wall_action(a):
     _, yt = extrema(a)
-    delta = -w(yt, a)
+    z = yt * yt
+    delta = z * z * (DEGENERACY - a) / (3.0 * (z - 0.25))
     sigma = 9.0 / (64.0 * math.sqrt(3.0))
-    return 27.0*math.pi**2*sigma**4/(2.0*delta**3)
+    return 27.0 * math.pi**2 * sigma**4 / (2.0 * delta**3)
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--step", type=float, default=0.025)
-    p.add_argument("--rmax", type=float, default=2500.0)
-    p.add_argument("--values", type=float, nargs="*", default=[.05,.10,.14,.16,.17,.18,.185])
-    args = p.parse_args()
-    if args.step <= 0.0 or args.rmax <= 0.0:
-        p.error("step and rmax must be positive")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--step", type=float, default=0.025)
+    parser.add_argument("--rmax", type=float, default=2500.0)
+    parser.add_argument("--values", type=float, nargs="+", default=DEFAULT_VALUES)
+    args = parser.parse_args()
+    if not (math.isfinite(args.step) and math.isfinite(args.rmax) and 0.0 < args.step < args.rmax):
+        parser.error("require finite radii with 0<step<rmax")
     print("a       R50          B/(f/E*)^4    B_TW/(f/E*)^4  B/B_TW")
+    exit_code = 0
     for a in args.values:
         try:
             action, radius = bounce(a, args.step, args.rmax)
             tw = thin_wall_action(a)
-            print(f"{a:.6f} {radius:10.5g} {action:14.7g} {tw:16.7g} {action/tw:8.5f}")
+            radius_text = f"{radius:10.5g}" if math.isfinite(radius) else f"{'n/a':>10}"
+            print(f"{a:.6f} {radius_text} {action:14.7g} {tw:16.7g} {action/tw:8.5f}")
         except (RuntimeError, ValueError) as exc:
             print(f"{a:.6f} unresolved: {exc}")
+            exit_code = 1
+    return exit_code
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

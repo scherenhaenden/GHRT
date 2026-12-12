@@ -1,6 +1,6 @@
 # Tema 9 — Barrido del rebote plano O(4)
 
-**Estado:** solución numérica de un escalar de juguete en espacio plano. No incluye gravedad, temperatura, determinante de fluctuaciones, prefactor ni historia de recalentamiento.
+**Estado.** Solución numérica de un escalar en espacio plano a temperatura cero. La comparación de tasas usa un prefactor supuesto. El rebote gravitatorio, el determinante de fluctuaciones y la historia térmica quedan pendientes.
 
 ## Problema y magnitudes
 
@@ -16,10 +16,11 @@ Como un perfil grueso no tiene radio único, se informa $r_{50}$ por $y(r_{50})=
 
 ## Camino numérico y resultados
 
-`models/vpt_bounce_scan.py` integra la ecuación con RK4 desde el centro. Se ajusta el valor central por bisección del logaritmo de $x_0=y_t-y(0)$ entre trayectorias que rebasan el falso vacío y trayectorias que regresan; la anchura final del intervalo es como máximo $5\times10^{-14}$ décadas o se detiene si la precisión de máquina impide reducirla. La variable $x=y_t-y$ y la fuerza factorizada reducen cancelaciones cuando $x_0$ es muy pequeño. Se acumula la acción con trapecios. Para reproducir: `python3 models/vpt_bounce_scan.py --step 0.025 --rmax 2500`.
+El programa integra con RK4 en la variable $x=y_t-y$. Inicializa el centro con la fuerza completa $F(x)=-W'(y_t-x)$ y la serie $x(r)=x_0+F(x_0)r^2/8+F'(x_0)F(x_0)r^4/192+O(r^6)$. La búsqueda parte del lado de retorno, entre la barrera y el primer cero positivo de $W$, y se acerca al mínimo exterior en pasos logarítmicos adaptativos hasta detectar un sobrepaso. La bisección conserva solo extremos con eventos resueltos. Cuando una integración llega al límite radial, prueba puntos a ambos lados sin asignar a esa trayectoria un signo. La acción cinética y la potencial se integran por trapecios, con la serie en el primer intervalo.
 
 | $a$ | $r_{50}$ | $B/(f/E_*)^4$ | $B_{\rm TW}/(f/E_*)^4$ | $B/B_{\rm TW}$ |
 |---:|---:|---:|---:|---:|
+| 0.020 | 4.486 | 61.3386 | 14.6197 | 4.196 |
 | 0.050 | 5.779 | 117.8 | 28.22 | 4.174 |
 | 0.100 | 8.989 | 392.5 | 123.8 | 3.172 |
 | 0.140 | 15.67 | 1,855 | 867.5 | 2.138 |
@@ -30,8 +31,29 @@ Como un perfil grueso no tiene radio único, se informa $r_{50}$ por $y(r_{50})=
 
 ## Comprobaciones y límites
 
-El integrador ahora informa el estado y punto donde termina cada trayectoria. Tras la bisección toma el lado de retorno y solo acepta una acción si el evento es un mínimo positivo de $y$ muy próximo al falso vacío y una estimación asintótica de acción omitida, $B_{\rm tail}\sim\pi^2r_{\rm turn}^3\sqrt a\,y_{\rm min}^2$, es menor que $10^{-6}B$. Si no, informa que ese punto no quedó resuelto. Esta prueba controla una cola lineal aproximada; no es una cota rigurosa del error global.
+El programa toma el lado de retorno. Exige $0<y_{\min}<10^{-3}\sqrt a$ y una estimación de la cola omitida $\pi^2r_{\rm turn}^3\sqrt a\,y_{\min}^2\le10^{-6}B/(f/E_*)^4$. También comprueba la identidad de escala en cuatro dimensiones, $|S_{\rm kin}/(-2S_{\rm pot})-1|\le10^{-5}$. Son controles de resolución y de consistencia. El código de salida es distinto de cero cuando algún punto resulta indeterminado.
 
-El caso de referencia $a=0.180$ se contrasta con $B/(f/E_*)^4\simeq2.944\times10^5$ documentado previamente: la diferencia es menor que 0.1%; la pared delgada subestima la acción por el factor 1.164. En una nueva comprobación, $\Delta r=0.05,0.025,0.0125$ y $r_{\max}=600,2500$ dieron los mismos valores reportados al redondeo indicado. Esto muestra estabilidad frente a esos cambios concretos, no demuestra convergencia para todos los parámetros ni sustituye una cota formal del error global.
+La malla anterior saltaba el intervalo que encierra el rebote de $a=0.02$. La búsqueda corregida recupera $B/(f/E_*)^4=61.338615$ y $r_{50}\simeq4.4857$. Los ocho puntos de la tabla coinciden al redondeo indicado con pasos $0.05$, $0.025$ y $0.0125$ y cortes $600$ y $2500$ en las combinaciones ejecutadas. Cerca de $3/16$ la separación inicial respecto al mínimo exterior puede quedar fuera del intervalo numérico de búsqueda.
 
-La acción y radio crecen hacia degeneración y la razón numérica/TW se acerca a uno en esta muestra. A $a=0.02$ la cola larga no se resuelve de modo fiable con $r_{\max}=2500$; muy cerca de $3/16$ el offset central es exponencialmente pequeño. No se extrapola a esos extremos. $B$ sin prefactor no fija una tasa. El siguiente paso diferente sería el rebote Coleman–De Luccia con gravedad; este barrido plano no lo sustituye.
+## Recalibración a densidad nula
+
+Se fija $a=a_0=0.180$, $E_*=2.240365323\,\mathrm{meV}$ y $H_\infty=1.807817712\times10^{-18}\,\mathrm{s}^{-1}$, con $H$ expresado como $\hbar H$ en la fórmula de unidades naturales. Se adopta el prefactor de referencia $\mathcal A=E_*^4$ y la tasa objetivo $\varepsilon_{\rm obj}=10^{-3}$. Con $C=B/(f/E_*)^4$ se obtiene
+
+$$
+B_{\rm obj}=\ln(\mathcal A/H^4)-\ln\varepsilon_{\rm obj},\qquad
+f=E_*(B_{\rm obj}/C)^{1/4},\qquad
+\ln\varepsilon=\ln(\mathcal A/H^4)-C(f/E_*)^4.
+$$
+
+| Cálculo | $f$ (meV) | $B$ | $\varepsilon=\Gamma/H^4$ |
+|---|---:|---:|---:|
+| Pared delgada calibrada | 0.41082171 | 285.748954 | $10^{-3}$ |
+| Plano numérico con la misma $f$ | 0.41082171 | 332.564768 | $4.65747\times10^{-24}$ |
+| Plano numérico con $f$ recalibrada | 0.39553096 | 285.748954 | $10^{-3}$ |
+
+El coeficiente numérico $294129.160$ supera al de pared delgada $252724.004$ en $16.38\%$ respecto a este último. Con $f$ fija, $\Delta B=46.8158$ multiplica la tasa por $e^{-\Delta B}\simeq4.65747\times10^{-21}$. Recuperar la tasa objetivo requiere reducir $f$ un $3.72\%$. Las curvas de [supervivencia de Sitter](18-phase-survival.md) usan estas tasas como entradas bajo los mismos supuestos.
+
+~~~bash
+python3 models/vpt_bounce_scan.py --step 0.025 --rmax 2500
+python3 models/vpt_nucleation.py --target-epsilon 0.001 --prefactor-ratio 1 --time-years 1e14
+~~~

@@ -8,24 +8,26 @@ import math
 import sys
 
 
-def potential(y: float, a: float) -> float:
-    z = y * y
-    return a * z / 2.0 - z * z / 4.0 + z * z * z / 6.0
+def outer_energy(z: float, a: float) -> float:
+    """W(outer)-W(0), using (z-3/4)(z-1/4)=3/16-a at an extremum."""
+    return z * z * (a - 3.0 / 16.0) / (3.0 * (z - 0.25))
 
 
 def classify(a: float) -> dict[str, float | str]:
     """Classify homogeneous extrema at fixed a; no transition rates."""
+    if not math.isfinite(a):
+        raise ValueError("require finite a")
     if a < 0.0:
-        z = (1.0 + math.sqrt(1.0 - 4.0 * a)) / 2.0
+        z = 0.5 + math.sqrt(0.25 - a)
         y = math.sqrt(z)
         return {"phase": "origin_unstable_outer_minima", "barrier": math.nan,
-                "outer": y, "delta_W": potential(y, a)}
+                "outer": y, "delta_W": outer_energy(z, a)}
     if a == 0.0:
         return {"phase": "origin_marginal_unstable", "barrier": math.nan,
                 "outer": 1.0, "delta_W": -1.0 / 12.0}
     if a < 0.25:
         root = math.sqrt(1.0 - 4.0 * a)
-        zm, zp = (1.0 - root) / 2.0, (1.0 + root) / 2.0
+        zm, zp = 2.0 * a / (1.0 + root), (1.0 + root) / 2.0
         ym, yp = math.sqrt(zm), math.sqrt(zp)
         if a < 3.0 / 16.0:
             phase = "origin_metastable_outer_global"
@@ -34,7 +36,7 @@ def classify(a: float) -> dict[str, float | str]:
         else:
             phase = "origin_global_outer_metastable"
         return {"phase": phase, "barrier": ym, "outer": yp,
-                "delta_W": potential(yp, a)}
+                "delta_W": outer_energy(zp, a)}
     if a == 0.25:
         y = math.sqrt(0.5)
         return {"phase": "outer_extrema_merge", "barrier": y,
@@ -45,9 +47,10 @@ def classify(a: float) -> dict[str, float | str]:
 
 def critical_density(a_critical: float, a0: float, f_over_m: float) -> float | None:
     """Return q=rho*/E_*^4 at the threshold, if q is nonnegative."""
-    if f_over_m <= 0.0:
-        raise ValueError("f/M must be positive")
-    q = (a_critical - a0) / f_over_m**2
+    slope = f_over_m * f_over_m
+    if not (math.isfinite(f_over_m) and f_over_m > 0.0 and 0.0 < slope < math.inf):
+        raise ValueError("require positive finite f/M with representable square")
+    q = (a_critical - a0) / slope
     return q if q >= 0.0 else None
 
 
@@ -70,25 +73,35 @@ def self_check() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__, epilog="CSV: delta_W = W(outer)-W(origin)."
+    )
     parser.add_argument("--a0", type=float, default=0.18)
     parser.add_argument("--f-over-m", type=float, default=1.0)
     parser.add_argument("--q-max", type=float, default=0.1)
     parser.add_argument("--steps", type=int, default=21)
     args = parser.parse_args()
-    if args.f_over_m <= 0.0 or args.q_max < 0.0 or args.steps < 2:
-        parser.error("require f/M>0, q-max>=0, and steps>=2")
+    try:
+        critical_density(0.0, args.a0, args.f_over_m)
+    except ValueError as exc:
+        parser.error(str(exc))
+    slope = args.f_over_m * args.f_over_m
+    if not (math.isfinite(args.a0) and math.isfinite(args.q_max)
+            and math.isfinite(args.a0 + args.q_max * slope)
+            and args.q_max >= 0.0 and args.steps >= 2):
+        parser.error("require finite a0, q-max>=0, a(q-max), and steps>=2")
 
     self_check()
     out = csv.writer(sys.stdout)
     out.writerow(("q=rho*/E_*^4", "a", "phase", "y_barrier", "y_outer", "delta_W"))
     for i in range(args.steps):
-        q = args.q_max * i / (args.steps - 1)
-        a = args.a0 + q * args.f_over_m**2
+        q = args.q_max * (i / (args.steps - 1))
+        a = args.a0 + q * slope
         row = classify(a)
         vals = [row[key] for key in ("barrier", "outer", "delta_W")]
         out.writerow((f"{q:.10g}", f"{a:.10g}", row["phase"],
                       *("" if not math.isfinite(float(v)) else f"{float(v):.10g}" for v in vals)))
+    print("# delta_W = W(outer)-W(origin)", file=sys.stderr)
     print("# analytic thresholds in q=rho*/E_*^4:", file=sys.stderr)
     for threshold, name in ((0.0, "origin spinodal"), (3.0 / 16.0, "degeneracy"),
                             (0.25, "outer-extrema merger")):

@@ -67,17 +67,17 @@ and a two-field generalization $(\chi,\varphi)$ separating the cosmological sens
 
 ### Verified Benchmark Numbers & Open Tensions
 
-All algebraic derivations and numerical scales are independently verified in [models/vpt_benchmark.py](models/vpt_benchmark.py) and [docs/16-mathematical-audit-and-unification-architectures.md](docs/16-mathematical-audit-and-unification-architectures.md):
+The algebraic benchmark and flat-space rate comparison can be reproduced with [models/vpt_benchmark.py](models/vpt_benchmark.py) and [models/vpt_nucleation.py](models/vpt_nucleation.py).
 
 | Metric / Tension | Value (Toy Benchmark at $a=0.180$) | Scientific Implication |
 | :--- | :--- | :--- |
 | Dark-energy reference scale $E_{\ast}$ | $2.240365\text{ meV}$ | Calibrated to Planck 2018 $\Lambda$CDM ($H_0 = 67.4\text{ km/s/Mpc}$, $\Omega_\Lambda = 0.685$); **not** a GHRT prediction |
 | Degenerate wall tension $\sigma_{\rm deg}$ | $\frac{9}{64\sqrt{3}}\,f E_{\ast}^2 \approx 0.08119\,f E_{\ast}^2$ | Exact analytical integral at $a = 3/16$ |
-| Bounce action coeff. $B_{\rm TW}$ vs. exact $O(4)$ | $2.527 \times 10^5$ vs. $2.944 \times 10^5\,(f/E_{\ast})^4$ | Thin-wall underestimates flat $O(4)$ action by $16.4\%$ ($-3.7\%$ in calibrated $f$); gravitational CDL bounce still required |
+| Bounce action coefficient $B/(f/E_*)^4$ | $252724.004$ (thin wall), $294129.160$ (numerical flat $O(4)$) | The numerical coefficient is $16.38\%$ larger. At the original $f=0.410822\,\mathrm{meV}$ and assumed prefactor $E_*^4$, the numerical rate is $\varepsilon=4.65747\times10^{-24}$. The target $\varepsilon=10^{-3}$ gives $f=0.395531\,\mathrm{meV}$. |
 | Mass hierarchy $m_\chi / (\hbar H_\infty)$ | $4.36 \times 10^{30}$ | Single field cannot simultaneously slow-roll on Hubble scales and nucleate at $\text{meV}$ scales |
 | Fifth-force coupling $\beta$ ($\Delta a = 0.01$) | $1.13 \times 10^{29}$ (at $M = 2.79\text{ meV}$) | Severe fifth-force tension unless heavily screened; at $M = M_{\rm Pl}$, $\Delta a \approx 1.31 \times 10^{-62}$ |
 | Reheating energy deficit vs. BBN | $u_{\rm rad}(5.96\text{ MeV}) / u_\Lambda \approx 1.77 \times 10^{38}$ | Present dark energy ($T_{\Delta U} \approx 6.66\text{ K}$) cannot power a hot Big Bang; requires a high-energy sector |
-| Worldline survival ($\varepsilon = 10^{-3}$) | $\tau \approx 4.18 \times 10^{12}\text{ yr}$ | Global false-vacuum volume can grow ($\varepsilon < 9/4\pi$) while any fixed worldline decays ($P(10^{14}\text{ yr}) \approx 4.18 \times 10^{-11}$) |
+| Worldline survival at $10^{14}\,\mathrm{yr}$ | $P=4.21608\times10^{-11}$ at the target rate. $1-P=1.11265\times10^{-19}$ with the original $f$ and the numerical action. | Both use the constant-$H_\infty$ de Sitter calculation with walls at speed $c$. The volume criterion concerns expected false-vacuum volume. |
 
 ---
 
@@ -117,6 +117,7 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/17-gravitational-two-field-bounce.md](docs/17-gravitational-two-field-bounce.md) — Two-field CDL gravity equations, boundary conditions, action subtraction, and branch checks; no GHRT gravitational bounce is claimed as computed.
 - [docs/18-phase-survival.md](docs/18-phase-survival.md) — Derivation of worldline survival and expected false-vacuum volume for time-dependent expansion, rate, and wall speed.
 - [docs/19-daughter-region-continuation.md](docs/19-daughter-region-continuation.md) — Step-by-step conditional continuation of a regular CDL solution to an open-FLRW interior and the extra conditions for a hot history.
+- [Density phase diagram](docs/topic8-vpt-density-phase-diagram.md) and [flat $O(4)$ bounce and rate calibration](docs/topic9-flat-o4-bounce-scan.md) — Sextic-potential thresholds, numerical action, and propagation to survival.
 
 ### Worked Notes for Research Topics 13–15
 - [Reheating and thermal history](docs/topic-13-reheating-and-thermal-history.md) — Energy budget, reheating definitions, neutrino thermalization, and BBN checks.
@@ -140,9 +141,13 @@ No external packages are required to run the algebraic benchmark:
 
 ```bash
 python3 models/vpt_benchmark.py
+python3 models/vpt_phase_diagram_sweep.py
+python3 models/vpt_bounce_scan.py
+python3 models/vpt_nucleation.py
+python3 -m unittest discover -s tests -v
 ```
 
-This verifies the extrema, energy differences, calibrated toy scales, thermal limits, and relativistic kinematics of the sixth-order benchmark potential. It is an **algebraic consistency check**, not a gravitational Coleman–De Luccia solver or empirical validation.
+These commands cover the algebraic consistency checks, density thresholds, numerical flat-space bounce, rate calibration, and regression tests. The rate comparison uses an assumed prefactor and a prescribed de Sitter background. A gravitational Coleman–De Luccia solution and its prefactor remain open.
 
 ### Epistemic Tagging Convention
 All technical claims in the documentation are categorized using:

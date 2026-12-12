@@ -118,9 +118,9 @@ if __name__ == "__main__":
         ("y_true", Y_TRUE),
         ("W(barrier)", BARRIER_W),
         ("Delta W", DELTA_W),
-        ("B coefficient", B_COEFF),
+        ("B coefficient (thin wall)", B_COEFF),
         ("B target (chosen epsilon)", B_TARGET),
-        ("f [eV]", F_EV),
+        ("f [eV] (thin-wall calibration)", F_EV),
         ("m_chi [eV]", M_CHI_EV),
         ("m_chi/(hbar H)", MASS_H_RATIO),
         ("R_nucleation_flat [m]", R_NUC_M),
@@ -130,12 +130,12 @@ if __name__ == "__main__":
         ("T all Lambda [K]", T_LAMBDA_K),
         ("T Delta U [K]", T_DU_K),
         ("BBN energy ratio", BBN_ENERGY_RATIO),
-        ("mean worldline lifetime [yr]", TAU_YR),
-        ("P worldline after 10^14 yr", P_100_TRILLION_YR),
+        ("asymptotic timescale [yr, target eps]", TAU_YR),
+        ("P after 10^14 yr (asymptotic estimate)", P_100_TRILLION_YR),
         ("T Gibbons-Hawking [K]", T_GH_K),
         ("E Landauer [J/bit]", E_LANDAUER_J),
         ("0.1c 1g impact [t TNT]", PROJECTILE_TNT_T),
         ("classical impact [J]", CLASSICAL_J),
     ):
         print(f"{label:38s} {number:.9e}")
-    print("Arithmetic assertions passed. These are model-dependent toy values.")
+    print("Arithmetic assertions passed. For the numerical rate comparison, run models/vpt_nucleation.py.")
