@@ -24,13 +24,13 @@ The first nodeless root has $\pi/2<\mu_{\rm in}R_c<\pi$. As $m_{\rm w}/\mu_{\rm 
 
 ## 5. Fifth force: extended spherical source and charge
 
-Use the same potential, $A(\chi)\simeq1+\chi^2/(2M^2)$, and a uniform sphere of radius $R$ and density $\rho_{\rm in}/M^2>\mu^2$, in an environment $\rho_{\rm out}<\mu^2M^2$. The exterior minimum and curvatures are
+Use the polynomial symmetron potential above, which follows from the quadratic coupling expansion $A(\chi)=1+\chi^2/(2M^2)+O(\chi^4/M^4)$, and a uniform sphere of radius $R$. Here $\rho_{\rm in}$ and $\rho_{\rm out}$ denote the conserved densities $\rho_*$ used in the effective potential of [`02-mathematical-framework.md`](02-mathematical-framework.md); replacing them by Einstein-frame physical densities is only a leading-order approximation when $A\simeq1$. The coupling expansion requires $|\chi|/M\ll1$ across the profile. If that condition fails, retain the chosen exact $A(\chi)$ and recompute the effective potential and its minima. Require $\rho_{\rm in}/M^2>\mu^2$ and $\rho_{\rm out}<\mu^2M^2$. The exterior minimum and curvatures are
 
 $$
 \chi_b=\sqrt{\frac{\mu^2-\rho_{\rm out}/M^2}{\lambda}},\quad m_{\rm out}^2=2(\mu^2-\rho_{\rm out}/M^2),\quad m_{\rm in}^2=\rho_{\rm in}/M^2-\mu^2.
 $$
 
-The static radial field equation is $\chi''+2\chi'/r=(\rho/M^2-\mu^2)\chi+\lambda\chi^3$. For a quadratic matching benchmark, drop the cubic term near the symmetric interior minimum and linearize outside around $\chi_b$. Regularity at $r=0$ and decay at infinity then give
+The static radial field equation is $\chi''+2\chi'/r=(\rho/M^2-\mu^2)\chi+\lambda\chi^3$. For a quadratic matching benchmark, drop the cubic term near the symmetric interior minimum, which requires $\lambda\chi^2\ll m_{\rm in}^2$ in the interior, and linearize outside around $\chi_b$. The exterior expansion is controlled only where $|\chi-\chi_b|\ll\chi_b$. Regularity at $r=0$ and decay at infinity then give
 
 $$
 \chi_{\rm in}=\chi_R\frac{R}{r}\frac{\sinh(m_{\rm in}r)}{\sinh(m_{\rm in}R)},\qquad
@@ -43,7 +43,7 @@ $$
 \frac{\chi_R}{\chi_b}=\frac{1+m_{\rm out}R}{m_{\rm in}R\coth(m_{\rm in}R)+m_{\rm out}R}.
 $$
 
-This is the algebraic step that turns the two regular solutions into a source profile. For $x=m_{\rm in}R\ll1$, $x\coth x=1+x^2/3+\cdots$, so the surface field approaches the ambient value: the small body is unscreened in this approximation. For $x\gg1$, $\chi_R/\chi_b\simeq(1+y)/(x+y)$ with $y=m_{\rm out}R$, and the central field $\chi(0)=\chi_R x/\sinh x$ is exponentially suppressed.
+This is the algebraic step that turns the two regular solutions into a source profile. For $x=m_{\rm in}R\ll1$, $x\coth x=1+x^2/3+\cdots$, so the surface field approaches the ambient value. This statement concerns the field value; it is not by itself a proof that the normalized charge is unity. For $x\gg1$, the linear-matching formula gives $\chi_R/\chi_b\simeq(1+y)/(x+y)$ with $y=m_{\rm out}R$, and the central field $\chi(0)=\chi_R x/\sinh x$ is exponentially suppressed. The surface field is strongly suppressed only when $x\gg1+y$. In that hierarchy, $|\chi_R-\chi_b|/\chi_b$ approaches one, so the exterior linearization fails at the surface. Treat the large-$x$ profile as a diagnostic ansatz there, not a controlled solution; the nonlinear radial boundary-value problem is required for a quantitative charge.
 
 Define the exterior charge by $\chi-\chi_b=-q_{\rm eff}e^{-m_{\rm out}r}/(4\pi r)$. Reading the coefficient from the matched exterior profile gives
 
@@ -57,7 +57,13 @@ $$
 Q_{\rm eff}=\frac{q_{\rm eff}}{q_0}=\frac{3M^2}{\rho_{\rm in}R^2}e^{m_{\rm out}R}\left(1-\frac{\chi_R}{\chi_b}\right).
 $$
 
-For $m_{\rm out}R\ll1$, $m_{\rm in}R\gg1$, and $\rho_{\rm in}/M^2\gg\mu^2$, this reduces to $Q_{\rm eff}\simeq3M^2/(\rho_{\rm in}R^2)\ll1$. The last condition ensures $m_{\rm in}^2R^2\simeq\rho_{\rm in}R^2/M^2\gg1$. The scaling is the thin-shell suppression; the exact coefficient depends on the matching approximation and charge convention.
+The small-$x$ expansion of the same matching formula gives
+
+$$
+Q_{\rm eff}\simeq\frac{e^y}{1+y}\left(1-\frac{\mu^2M^2}{\rho_{\rm in}}\right),\qquad x\ll1.
+$$
+
+Thus, provided the interior linearization condition stated above also holds, a small surface excursion becomes a unit point-source charge only with the additional long-range condition $y=m_{\rm out}R\ll1$ and interior density well above the critical density, $\rho_{\rm in}\gg\mu^2M^2$. For the formally strong-screening limit $y\ll1$, $x\gg1$, and $\rho_{\rm in}/M^2\gg\mu^2$, the linear formula gives $Q_{\rm eff}\simeq3M^2/(\rho_{\rm in}R^2)\ll1$. This has the standard thin-shell scaling found in spherical symmetron analyses, but this linear matching does not control its coefficient in that limit. The nonlinear profile must establish the charge for a chosen GHRT coupling. [Davis et al. (2012)](https://doi.org/10.1088/0004-637X/748/1/61), [Taddei et al. (2014)](https://doi.org/10.1103/PhysRevD.89.023523).
 
 For two bodies in the same linear exterior, write $q_i=Q_i\alpha_bm_i$. Their Yukawa potential is $V_\chi=-q_1q_2e^{-m_{\rm out}r}/(4\pi r)$. Differentiating gives a factor $(1+m_{\rm out}r)e^{-m_{\rm out}r}$; dividing the force by $F_N=Gm_1m_2/r^2$ yields
 
@@ -65,7 +71,7 @@ $$
 \frac{F_\chi}{F_N}=2\beta_b^2Q_1Q_2(1+m_{\rm out}r)e^{-m_{\rm out}r},\qquad \beta_b=M_{\rm Pl}\alpha_b.
 $$
 
-This returns the point-source result for $Q_1=Q_2=1$. A specified experiment approaches GR when this product is sufficiently small or the scalar range is short compared with separation. Both source and test-body charges matter. The derivation assumes a sharp density step, static weak gravity, and linearization near both minima; strong surface layers require solving the nonlinear radial equation. It supplies no experimental exclusion and does not resolve the benchmark tension in `docs/05-screening.md`.
+This returns the point-source result for $Q_1=Q_2=1$. A specified experiment approaches GR when this product is sufficiently small or the scalar range is short compared with separation. Both source and test-body charges matter. The derivation assumes a sharp density step, static weak gravity, a perturbative quadratic matter coupling, and linearization near both minima wherever the matched solutions are used. The interior condition is $\lambda\chi^2\ll m_{\rm in}^2$; the exterior condition is $|\chi-\chi_b|\ll\chi_b$, which specifically fails at a strongly screened surface. A quantitative prediction then requires the nonlinear radial equation, realistic density profiles, and an experimental comparison. This benchmark supplies no exclusion and does not resolve the parameter tension in `docs/05-screening.md`.
 
 ## 6. Homogeneous background: evolution and acceleration
 
@@ -83,7 +89,7 @@ $$
 
 Multiplying the scalar equation by $\dot\chi$ shows that its energy balance contains $-\alpha\dot\chi\rho_E$, which cancels the positive exchange in the dust equation. This is the background conservation check; radiation obeys $\dot\rho_r+4H\rho_r=0$ in the zero-trace limit.
 
-Let $N=\ln a_E$, $x=\dot\chi/(\sqrt6M_{\rm Pl}H)$, $y=\sqrt U/(\sqrt3M_{\rm Pl}H)$, $\Omega_m=\rho_E/(3M_{\rm Pl}^2H^2)$, $\Omega_r=\rho_r/(3M_{\rm Pl}^2H^2)$, $\lambda=-M_{\rm Pl}U_{,\chi}/U$, $\beta=M_{\rm Pl}\alpha$, and $h_N=d\ln H/dN$. The Friedmann constraint gives $x^2+y^2+\Omega_m+\Omega_r=1$; Raychaudhuri gives $h_N=-3x^2-3\Omega_m/2-2\Omega_r$. Differentiating the normalized variables and inserting the dimensional balances produces
+Assume $U(\chi)>0$ along the entire trajectory; this is required by $y=\sqrt U/(\sqrt3M_{\rm Pl}H)$ and $\lambda=-M_{\rm Pl}U_{,\chi}/U$. Let $N=\ln a_E$, $x=\dot\chi/(\sqrt6M_{\rm Pl}H)$, $y=\sqrt U/(\sqrt3M_{\rm Pl}H)$, $\Omega_m=\rho_E/(3M_{\rm Pl}^2H^2)$, $\Omega_r=\rho_r/(3M_{\rm Pl}^2H^2)$, $\lambda=-M_{\rm Pl}U_{,\chi}/U$, $\beta=M_{\rm Pl}\alpha$, and $h_N=d\ln H/dN$. The Friedmann constraint gives $x^2+y^2+\Omega_m+\Omega_r=1$; Raychaudhuri gives $h_N=-3x^2-3\Omega_m/2-2\Omega_r$. Differentiating the normalized variables and inserting the dimensional balances produces
 
 $$
 \begin{aligned}
@@ -109,4 +115,4 @@ $$
 
 These relations explain how to turn a numerical Einstein-frame trajectory into observable redshift and expansion; they also show why $z_J$ is not generally $e^{-N}-1$. The ordinary expanding Jordan branch requires $C>0$. A Jordan acceleration check can use $K_J=(h_N-s+C'/C)/C$, $q_J=-1-K_J$ and require $q_J<0$.
 
-Initial values $\chi_i,x_i,\Omega_{m,i},\Omega_{r,i}$ must satisfy $y_i^2=1-x_i^2-\Omega_{m,i}-\Omega_{r,i}\ge0$. The exact reference limit $A=1$, $\chi'=0$, and $U=U_0>0$ recovers flat $\Lambda$CDM by construction. A rolling scalar with $\beta\to0$ is minimally coupled quintessence, not necessarily $\Lambda$CDM. No numerical integration or parameter fit is claimed here; choosing $U,A$, matter content, initial data, and then integrating are still required to obtain $H_J(z_J)$, $\chi(z_J)$, and $w_{\rm eff}(z_J)$. Fifth-force, stability, and perturbation constraints remain open. Reference values in `docs/07-cosmology.md` are calibration inputs, not GHRT predictions.
+Initial values $\chi_i,x_i,\Omega_{m,i},\Omega_{r,i}$ must satisfy $y_i^2=1-x_i^2-\Omega_{m,i}-\Omega_{r,i}\ge0$. The exact reference limit $A=1$, $\chi'=0$, and $U=U_0>0$ recovers flat $\Lambda$CDM by construction. A rolling scalar with $\beta\to0$ is minimally coupled quintessence, not necessarily $\Lambda$CDM. No numerical integration or parameter fit is claimed here; choosing $U,A$, matter content, initial data, and then integrating are still required to obtain $H_J(z_J)$, $\chi(z_J)$, and the Einstein-frame quantity $w_{\rm eff,E}(z_J)$. Fifth-force, stability, and perturbation constraints remain open. Reference values in `docs/07-cosmology.md` are calibration inputs, not GHRT predictions.
