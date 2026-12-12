@@ -172,8 +172,11 @@ class TestDocsIntegrity(unittest.TestCase):
                             broken.append(f"{rel_md}:{line_no} -> #{frag}")
                         continue
                     path_part, _, frag = target.partition("#")
-                    resolved = (md_path.parent / unquote(path_part)).resolve()
-                    if not resolved.exists():
+                    path_part = unquote(path_part)
+                    resolved = (md_path.parent / path_part).resolve()
+                    if Path(path_part).is_absolute() or not resolved.is_relative_to(REPO_ROOT):
+                        broken.append(f"{rel_md}:{line_no} -> use a repository-relative path")
+                    elif not resolved.exists():
                         broken.append(f"{rel_md}:{line_no} -> {target}")
                     elif (
                         frag

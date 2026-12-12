@@ -340,7 +340,7 @@ La lista de «27.1 Derivación analítica» empieza en 9 y termina en 16. Como p
 
 ## 9. Regeneración y comprobación del PDF
 
-1. **Abrir el documento fuente que generó el PDF.** El archivo [manuscript/GHRT.tex](/Users/edwardflores/Projects/Universum/GHRT/manuscript/GHRT.tex) disponible en este proyecto contiene actualmente un documento vacío; todavía no contiene las 36 páginas del maestro. Para regenerarlas se necesita aplicar este manual al fuente completo o transcribir primero su contenido.
+1. **Abrir el documento fuente que generó el PDF.** El archivo [manuscript/GHRT.tex](../manuscript/GHRT.tex) disponible en este proyecto contiene actualmente un documento vacío; todavía no contiene las 36 páginas del maestro. Para regenerarlas se necesita aplicar este manual al fuente completo o transcribir primero su contenido.
 2. **Guardar una copia de trabajo con versión nueva**, por ejemplo GHRT_Documento_Maestro_v0.1.1, manteniendo la v0.1 como referencia.
 3. **Aplicar C1–C6** por sección y actualizar las convenciones y la tabla de parámetros. Conservar el carácter exploratorio de la rama periódica.
 4. **Buscar todas las repeticiones** de la fuerza de Yukawa, del término ambiental con traza, del portal periódico y de la métrica conforme. Revisar cada coincidencia antes de cambiarla.
