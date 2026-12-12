@@ -56,7 +56,7 @@ Como alternativa de EFT, considérense
 $$
 \mathcal L_{\rm der}=\frac{c_H}{Λ^2}(H^\dagger H)∂_μχ∂^μχ.
 $$
-Es de dimensión seis, respeta $χ\toχ+c$ y no genera una masa de árbol. Con la firma $(-,+,+,+)$ y cinético canónico $-\frac12(\partial χ)^2$, el valor de Higgs da $-\frac12 Z_χ(\partial χ)^2$, con $Z_χ=1-c_Hv^2/Λ^2$. Se debe exigir $Z_χ>0$ y validez de la EFT. Si el corrimiento es exacto para todas las interacciones cuánticas, los diagramas que lo respetan no pueden generar un potencial de $χ$. Si se rompe suavemente, hay que especificar spuriones y calcular las correcciones proporcionales. El operador tipo axión-Higgs se estudia en [Brivio et al., “The Axion-Higgs Portal”](https://arxiv.org/abs/2207.05762), [Phys. Rev. D](https://doi.org/10.1103/PhysRevD.107.015007). No implica que sea el portal GHRT ni resuelve la masa con $U_{\rm DE}$, $A(χ)$, gravedad u otras rupturas presentes.
+Es de dimensión seis, respeta $χ\toχ+c$ y no genera una masa de árbol. Con la firma $(-,+,+,+)$ y cinético canónico $-\frac12(\partial χ)^2$, el valor de Higgs da $-\frac12 Z_χ(\partial χ)^2$, con $Z_χ=1-c_Hv^2/Λ^2$. Se debe exigir $Z_χ>0$ y validez de la EFT. Si el corrimiento es exacto para todas las interacciones cuánticas, los diagramas que lo respetan no pueden generar un potencial de $χ$. Si se rompe suavemente, hay que especificar spuriones y calcular las correcciones proporcionales. El operador tipo axión-Higgs se estudia en Bauer, Rostagni y Spinner, [“The Axion-Higgs Portal” (2023)](https://arxiv.org/abs/2207.05762), [Phys. Rev. D](https://doi.org/10.1103/PhysRevD.107.015007). No implica que sea el portal GHRT ni resuelve la masa con $U_{\rm DE}$, $A(χ)$, gravedad u otras rupturas presentes.
 
 ## 4. Protecciones candidatas y sus límites
 
