@@ -11,17 +11,19 @@
 
 ```mermaid
 flowchart TD
-    Core["Minimal Scalar-Tensor Core<br/>S_core: Einstein g_μν + Jordan A²(χ)g_μν"] --> Trace["Trace Coupling<br/>□χ = U_,χ - α T_E"]
-    Core --> Screen["Environmental Screening<br/>Symmetron / Fifth-Force Bounds"]
-    Core --> Higgs["Higgs Sector & CP<br/>Portal, Hierarchy, Baryogenesis"]
-    Core --> Degrav["Vacuum Degravitation<br/>4-Form Flux / Covariant Filter"]
-    Core --> VPT["GHRT-VPT Extension<br/>6th-Order Potential & Two-Field χ–φ"]
-    Trace --> Gates["Falsification Gates (G1–G7)<br/>& Observational Constraints"]
+    Core["Minimal Scalar-Tensor Core<br/>S_core: Einstein g_μν + Jordan A²(χ)g_μν"] --> Found["Foundations (01–04)<br/>Action, Conservation, Trace"]
+    Core --> Trace["Trace Coupling & Perturbations<br/>□χ = U_,χ - α T_E, Linear Growth"]
+    Core --> Screen["Environmental Screening<br/>Symmetron Sphere & Background"]
+    Core --> Higgs["Higgs Sector & CP<br/>Portal, Reheating, Baryogenesis"]
+    Core --> Degrav["Vacuum Degravitation<br/>4-Form Flux & Sequestering"]
+    Core --> VPT["GHRT-VPT Extension<br/>6th-Order Potential, CDL & Survival"]
+    Found --> Gates["Falsification Gates (G1–G7)<br/>Clocks, Fitting & Architectures"]
+    Trace --> Gates
     Screen --> Gates
     Higgs --> Gates
     Degrav --> Gates
     VPT --> Gates
-    Gates --> Bench["Reproducible Benchmark<br/>models/vpt_benchmark.py"]
+    Gates --> Bench["Stdlib Solvers & Benchmarks<br/>models/ & research/"]
 ```
 
 ---
@@ -73,7 +75,7 @@ The algebraic benchmark and flat-space rate comparison can be reproduced with [m
 | :--- | :--- | :--- |
 | Dark-energy reference scale $E_{\ast}$ | $2.240365\text{ meV}$ | Calibrated to Planck 2018 $\Lambda$CDM ($H_0 = 67.4\text{ km/s/Mpc}$, $\Omega_\Lambda = 0.685$); **not** a GHRT prediction |
 | Degenerate wall tension $\sigma_{\rm deg}$ | $\frac{9}{64\sqrt{3}}\,f E_{\ast}^2 \approx 0.08119\,f E_{\ast}^2$ | Exact analytical integral at $a = 3/16$ |
-| Bounce action coefficient $B/(f/E_*)^4$ | $252724.004$ (thin wall), $294129.160$ (numerical flat $O(4)$) | The numerical coefficient is $16.38\%$ larger. At the original $f=0.410822\,\mathrm{meV}$ and assumed prefactor $E_*^4$, the numerical rate is $\varepsilon=4.65747\times10^{-24}$. The target $\varepsilon=10^{-3}$ gives $f=0.395531\,\mathrm{meV}$. |
+| Bounce action coefficient $B/(f/E_{\ast})^4$ | $252724.004$ (thin wall), $294129.160$ (numerical flat $O(4)$) | The numerical coefficient is $16.38\%$ larger. At the original $f=0.410822\,\mathrm{meV}$ and assumed prefactor $E_{\ast}^4$, the numerical rate is $\varepsilon=4.65747\times10^{-24}$. The target $\varepsilon=10^{-3}$ gives $f=0.395531\,\mathrm{meV}$. |
 | Mass hierarchy $m_\chi / (\hbar H_\infty)$ | $4.36 \times 10^{30}$ | Single field cannot simultaneously slow-roll on Hubble scales and nucleate at $\text{meV}$ scales |
 | Fifth-force coupling $\beta$ ($\Delta a = 0.01$) | $1.13 \times 10^{29}$ (at $M = 2.79\text{ meV}$) | Severe fifth-force tension unless heavily screened; at $M = M_{\rm Pl}$, $\Delta a \approx 1.31 \times 10^{-62}$ |
 | Reheating energy deficit vs. BBN | $u_{\rm rad}(5.96\text{ MeV}) / u_\Lambda \approx 1.77 \times 10^{38}$ | Present dark energy ($T_{\Delta U} \approx 6.66\text{ K}$) cannot power a hot Big Bang; requires a high-energy sector |
@@ -106,6 +108,9 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/08-time-compton-phase.md](docs/08-time-compton-phase.md) — Proper time, Compton frequency, and phase modulation.
 - [docs/09-observational-constraints.md](docs/09-observational-constraints.md) — Cosmological, gravitational, particle-physics, and reheating constraints.
 - [docs/10-falsification-tests.md](docs/10-falsification-tests.md) — Logic gates `G1`–`G7` and model rejection criteria.
+- [docs/foundations/README.md](docs/foundations/README.md) — Foundational derivations index: [01-single-action.md](docs/foundations/01-single-action.md), [02-variation-conservation.md](docs/foundations/02-variation-conservation.md), [03-trace-source.md](docs/foundations/03-trace-source.md), and [04-review-completion.md](docs/foundations/04-review-completion.md).
+- [docs/ghrt-aspects-4-5-6-derivations.md](docs/ghrt-aspects-4-5-6-derivations.md) — Conditional derivations for spherical symmetron thresholds, screened-body scalar charge and force, and homogeneous cosmological evolution.
+- [docs/topic7-linear-perturbations.md](docs/topic7-linear-perturbations.md) — Linear cosmological perturbations (conditional baseline) and quasistatic growth equation.
 
 ### GHRT-VPT, Audits & Roadmap
 - [docs/12-vpt-model-and-calculations.md](docs/12-vpt-model-and-calculations.md) — Sixth-order VPT potential, thin-wall derivations, thermal budgets, and two-field architecture.
@@ -113,10 +118,13 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/14-audit-and-corrections-2026-11-21.md](docs/14-audit-and-corrections-2026-11-21.md) — Critical audit (`C1`–`C6`, `E1`–`E6`, `O1`–`O6`).
 - [docs/15-research-roadmap.md](docs/15-research-roadmap.md) — Sequenced Stages 0–6 with explicit acceptance criteria.
 - [docs/16-mathematical-audit-and-unification-architectures.md](docs/16-mathematical-audit-and-unification-architectures.md) — Independent mathematical verification ($O(4)$ bounce check), six structural corrections (`S1`–`S6`), and four unification architectures.
-- [docs/ghrt-aspects-4-5-6-derivations.md](docs/ghrt-aspects-4-5-6-derivations.md) — Conditional derivations for spherical symmetron thresholds, screened-body scalar charge and force, and homogeneous cosmological evolution.
 - [docs/17-gravitational-two-field-bounce.md](docs/17-gravitational-two-field-bounce.md) — Two-field CDL gravity equations, boundary conditions, action subtraction, and branch checks; no GHRT gravitational bounce is claimed as computed.
 - [docs/18-phase-survival.md](docs/18-phase-survival.md) — Derivation of worldline survival and expected false-vacuum volume for time-dependent expansion, rate, and wall speed.
 - [docs/19-daughter-region-continuation.md](docs/19-daughter-region-continuation.md) — Step-by-step conditional continuation of a regular CDL solution to an open-FLRW interior and the extra conditions for a hot history.
+- [docs/20-degravitation-sequestering-analysis.md](docs/20-degravitation-sequestering-analysis.md) — Degravitation and vacuum-energy sequestering: covariant filter obstruction, 4-form check, and sequestering comparison.
+- [docs/21-compton-phase-clock-observables.md](docs/21-compton-phase-clock-observables.md) — Operational Compton phase, Jordan-lapse redshift, and clock-comparison observables.
+- [docs/22-parameter-fitting-falsifiability.md](docs/22-parameter-fitting-falsifiability.md) — Parameter-fitting and falsifiability protocol across observation blocks.
+- [docs/23-unification-architectures-comparison.md](docs/23-unification-architectures-comparison.md) — Comparative tests for the four candidate unification architectures.
 - [Density phase diagram](docs/topic8-vpt-density-phase-diagram.md) and [flat $O(4)$ bounce and rate calibration](docs/topic9-flat-o4-bounce-scan.md) — Sextic-potential thresholds, numerical action, and propagation to survival.
 
 ### Worked Notes for Research Topics 13–15
@@ -124,12 +132,17 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [Higgs portal and radiative stability](docs/topic-14-higgs-portal-radiative-stability.md) — Conditional mass, mixing, and radiative-stability calculations.
 - [CP, baryogenesis, and EDM](docs/topic-15-cp-baryogenesis-edm.md) — CP-odd EFT benchmarks, baryon-asymmetry pathway, and EDM constraints.
 
-### Benchmark, Literature & Provenance
-- [models/vpt_benchmark.py](models/vpt_benchmark.py) — Reproducible Python standard-library benchmark and algebraic assertions.
+### Solvers, Benchmarks, Literature & Provenance
+- [models/vpt_benchmark.py](models/vpt_benchmark.py) — Reproducible Python standard-library benchmark and algebraic assertions (with [models/vpt_phase_diagram_sweep.py](models/vpt_phase_diagram_sweep.py), [models/vpt_bounce_scan.py](models/vpt_bounce_scan.py), and [models/vpt_nucleation.py](models/vpt_nucleation.py)).
+- [models/background/symmetron_background.py](models/background/symmetron_background.py) — Pure-stdlib flat FLRW Einstein-frame symmetron background solver.
+- [models/perturbations/linear_growth.py](models/perturbations/linear_growth.py) — Pure-stdlib sub-Hubble linear perturbation growth solver for coupled symmetron dust.
+- [models/screening/symmetron_sphere.py](models/screening/symmetron_sphere.py) — Pure-stdlib spherical symmetron screening solvers (cavity threshold, linear-matched charge, nonlinear 2-domain BVP, and Cassini PPN diagnostic).
+- [models/cdl_bounce.py](models/cdl_bounce.py) — Pure-stdlib gravitational $O(4)$ Coleman–De Luccia bounce solver ($V_F=0 \to V_T<0$), Hawking–Moss negative-mode counter, and 2-field Hessian diagnostic.
+- [research/expansion-screening-2026-12-12/README.md](research/expansion-screening-2026-12-12/README.md) — Joint exploratory package on late-time Jordan-frame expansion and spherical screening with shared symmetron parameters (includes the compiled Spanish report [GHRT-expansion.pdf](research/expansion-screening-2026-12-12/GHRT-expansion.pdf)).
 - [papers/literature-review.md](papers/literature-review.md) — Primary literature references with DOIs/arXiv links.
 - [archive/](archive/README.md) — Unedited historical source texts (preserved in original Spanish for provenance).
 - [docs/11-manual-correcciones-v0.1.md](docs/11-manual-correcciones-v0.1.md) — Preserved correction manual (in Spanish) for the earlier v0.1 master document.
-- `notebooks/` — Empty Jupyter scaffolds; not evidence of executed calculations.
+- `notebooks/` — Populated reproducible Jupyter notebooks ([chi-evolution.ipynb](notebooks/chi-evolution.ipynb), [friedmann.ipynb](notebooks/friedmann.ipynb), [parameter-scan.ipynb](notebooks/parameter-scan.ipynb)) exercising the stdlib solvers and benchmark modules.
 - `manuscript/GHRT.tex` — Minimal LaTeX scaffold, **not** the source of any prior master PDF.
 - [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md) — Tracked-content and publication audit.
 
@@ -137,17 +150,21 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 
 ## 5. Quickstart & Reproduction
 
-No external packages are required to run the algebraic benchmark:
+No external packages are required to run the algebraic benchmark and pure-stdlib solver modules:
 
 ```bash
 python3 models/vpt_benchmark.py
 python3 models/vpt_phase_diagram_sweep.py
 python3 models/vpt_bounce_scan.py
 python3 models/vpt_nucleation.py
+python3 models/background/symmetron_background.py
+python3 models/perturbations/linear_growth.py
+python3 models/screening/symmetron_sphere.py
+python3 models/cdl_bounce.py
 python3 -m unittest discover -s tests -v
 ```
 
-These commands cover the algebraic consistency checks, density thresholds, numerical flat-space bounce, rate calibration, and regression tests. The rate comparison uses an assumed prefactor and a prescribed de Sitter background. A gravitational Coleman–De Luccia solution and its prefactor remain open.
+These commands cover the algebraic consistency checks, density thresholds, numerical flat-space bounce, rate calibration, symmetron background evolution, sub-Hubble linear perturbation growth, nonlinear spherical screening, 1-field Minkowski-to-AdS gravitational CDL bounces, and regression tests. The rate comparison uses an assumed prefactor and a prescribed de Sitter background. A nonconstant two-field gravitational Coleman–De Luccia solution and its fluctuation prefactor remain open.
 
 ### Epistemic Tagging Convention
 All technical claims in the documentation are categorized using:
