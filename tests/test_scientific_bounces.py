@@ -7,9 +7,12 @@ import unittest
 HAS_SCIPY = find_spec("scipy") is not None and find_spec("numpy") is not None
 if HAS_SCIPY:
     import numpy as np
-    from scipy.integrate import quad, simpson
+    from scipy.integrate import quad, simpson, solve_bvp
     from scipy.special import kv
+    from scipy.sparse import diags
+    from scipy.sparse.linalg import eigsh
     from models.screening.nfw_profile import solve_nfw_profile
+    from models.screening.planar_cavity import solve_planar_cavity
     from models.screening.nfw_and_halos import DEFAULT_HALOS, _nfw_fourier_profile, nfw_f
 
     from models.compact_cdl import REFERENCE, frozen_metric_check, interior_bound, solve_compact_cdl
@@ -147,6 +150,82 @@ class MatchedActionTests(unittest.TestCase):
 
 @unittest.skipUnless(HAS_SCIPY, "requires NumPy and SciPy")
 class ScreeningTests(unittest.TestCase):
+    def test_planar_cavity_against_independent_two_domain_bvp(self):
+        # Solve the second-order equations directly on a two-domain grid.
+        # The initial guess is a trigonometric/exponential ansatz, independent
+        # of the first-integral solver's returned profile.
+        for gamma, length, center_guess in ((1.0, 2.0, 0.6), (0.01, 0.12, 0.08), (10.0, 4.0, 0.75)):
+            with self.subTest(gamma=gamma, length=length):
+                half = length / 2
+                outer_scale = math.log(26) / gamma
+                z = np.linspace(0, 1, 401)
+                distance = np.expm1(gamma * outer_scale * z) / gamma
+                angle = math.atan(gamma)
+                surface_guess = center_guess * math.cos(angle)
+                outer = surface_guess * np.exp(-gamma * distance) / (
+                    1 + surface_guess * distance / math.sqrt(2)
+                )
+                outer_slope = -outer * (
+                    gamma + surface_guess / math.sqrt(2) /
+                    (1 + surface_guess * distance / math.sqrt(2))
+                )
+                initial = np.array([
+                    center_guess * np.cos(angle * z),
+                    -center_guess * angle * np.sin(angle * z) / half,
+                    outer,
+                    outer_slope,
+                ])
+
+                def equations(grid, state):
+                    u_in, du_in, u_out, du_out = state
+                    jacobian = np.exp(gamma * outer_scale * grid)
+                    return np.array([
+                        half * du_in,
+                        half * (-u_in + u_in**3),
+                        outer_scale * jacobian * du_out,
+                        outer_scale * jacobian * (gamma**2 * u_out + u_out**3),
+                    ])
+
+                def boundaries(left, right):
+                    return np.array([left[1], right[0] - left[2],
+                                     right[1] - left[3], right[2]])
+
+                bvp = solve_bvp(equations, boundaries, z, initial, tol=1e-8, max_nodes=30000)
+                self.assertTrue(bvp.success, bvp.message)
+                result = solve_planar_cavity(length, gamma, tol=1e-12)
+                self.assertAlmostEqual(bvp.y[0, 0], result.center, delta=1e-8)
+                self.assertAlmostEqual(bvp.y[0, -1], result.surface, delta=1e-8)
+                self.assertLess(float(np.max(bvp.rms_residuals)), 1.1e-8)
+
+    def test_planar_cavity_lowest_fluctuation_mode(self):
+        # A separate discretization checks the sign change of the lowest
+        # normal mode. At the interface grid point, average the one-sided
+        # potential values to represent the discontinuity.
+        result = solve_planar_cavity(2, 1, tol=1e-12)
+        levels = []
+        for intervals in (800, 1600):
+            grid = np.linspace(-8, 8, intervals + 1)
+            h = grid[1] - grid[0]
+            x = grid[1:-1]
+            profile = np.array([result.field_at(float(point)) for point in x])
+            baseline = np.where(np.abs(x) < 1, -1.0, 1.0)
+            edge = np.isclose(np.abs(x), 1, rtol=0, atol=1e-12)
+            baseline[edge] = 0
+            offdiag = np.full(len(x) - 1, -1 / h**2)
+            pair = []
+            for u2 in (np.zeros_like(profile), profile**2):
+                matrix = diags([offdiag, 2 / h**2 + baseline + 3 * u2, offdiag],
+                               [-1, 0, 1], format="csc")
+                level = eigsh(matrix, k=1, sigma=-1.01, which="LM",
+                              v0=np.cos(math.pi * x / 16),
+                              return_eigenvectors=False, tol=1e-10)[0]
+                pair.append(level)
+            self.assertLess(pair[0], -0.2)
+            self.assertGreater(pair[1], 0.39)
+            levels.append(pair)
+        self.assertLess(abs(levels[1][0] - levels[0][0]), 3e-5)
+        self.assertLess(abs(levels[1][1] - levels[0][1]), 3e-5)
+
     def test_field_equation_across_halo_boundary(self):
         for halo, expected in zip(DEFAULT_HALOS, (0.001039666, 0.77452150, 1.79738547)):
             with self.subTest(halo=halo.name):

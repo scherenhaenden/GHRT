@@ -68,6 +68,7 @@ Cosmological perturbations, CMB, BAO, growth, gravitational lensing, local fifth
 
 Current conditional derivations, solvers, and protocols for this stage:
 - [Aspects 4, 5, and 6 derivations](ghrt-aspects-4-5-6-derivations.md), [linear perturbations](topic7-linear-perturbations.md), [Compton phase and clock observables](21-compton-phase-clock-observables.md), and [parameter fitting and falsifiability protocol](22-parameter-fitting-falsifiability.md).
+- [Planar nonlinear screening](34-nonlinear-planar-symmetron.md) derives the positive branch through finite-density walls and checks its stability and bulk-referenced pressure for a quartic model.
 - Pure-stdlib solvers: [symmetron_background.py](../models/background/symmetron_background.py) (flat FLRW background), [linear_growth.py](../models/perturbations/linear_growth.py) (sub-Hubble growth), and [symmetron_sphere.py](../models/screening/symmetron_sphere.py) (spherical cavity threshold, linear charge, nonlinear 2-domain BVP, and Cassini PPN diagnostic).
 - [Nonlinear halo profiles and growth](29-nfw-dwarfs-and-nonlinear-halos.md) compare local forces with two charge prescriptions and derive the smoothed variance.
 - Exploratory joint package: [expansion-screening-2026-12-12](../research/expansion-screening-2026-12-12/README.md). Full CMB, BAO, and weak-lensing likelihood posteriors remain open.

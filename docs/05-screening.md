@@ -42,7 +42,7 @@ $$
 
 The quadratic fluctuation operator replaces more of the wall curvature $+m_{\rm w}^2$ with the gap curvature $-\mu_{\rm in}^2$ as $D$ grows. Its lowest eigenvalue therefore becomes negative above $D_c$. At and below $D_c$ the quadratic form is nonnegative and the positive quartic favors $\chi=0$. Finite penetration lowers the threshold relative to pinned walls. For $m_{\rm w}=\mu_{\rm in}$ it gives half the pinned width, and as $m_{\rm w}/\mu_{\rm in}\to\infty$ it approaches $\pi/\mu_{\rm in}$.
 
-This criterion concerns the onset of a classical instability of $\chi=0$ for this planar geometry. The nonlinear amplitudes and forces above threshold require the field profile. See [Brax and Pitschmann (2018), section IV](https://arxiv.org/abs/1712.09852) for nonlinear profiles with semi-infinite mirrors.
+This criterion concerns the onset of a classical instability of $\chi=0$ for this planar geometry. The [nonlinear planar calculation](34-nonlinear-planar-symmetron.md) gives the nodeless profile, its stability and a pressure relative to an explicitly chosen bulk for the quartic effective potential. See [Brax and Pitschmann (2018), section IV](https://arxiv.org/abs/1712.09852) for nonlinear profiles with semi-infinite mirrors.
 
 ## GHRT-VPT benchmark tension
 

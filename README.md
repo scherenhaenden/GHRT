@@ -144,6 +144,7 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/31-project-review.md](docs/31-project-review.md) — Project-wide decisions, evidence, reproducibility and remaining tests.
 - [docs/32-compact-cdl-and-continuation.md](docs/32-compact-cdl-and-continuation.md) — Positive parent energy, free boundaries, action checks and open expansion.
 - [docs/33-heavy-singlet-dynamical-matching.md](docs/33-heavy-singlet-dynamical-matching.md) — Coupled switch–singlet action and low fluctuation eigenvalues.
+- [docs/34-nonlinear-planar-symmetron.md](docs/34-nonlinear-planar-symmetron.md) — Nonlinear planar cavity and walls, bifurcation, scalar stability and bulk-referenced pressure.
 - [Density phase diagram](docs/topic8-vpt-density-phase-diagram.md) and [flat $O(4)$ bounce and rate calibration](docs/topic9-flat-o4-bounce-scan.md) — Sextic-potential thresholds, numerical action, and propagation to survival.
 
 ### Worked Notes for Research Topics 13–15
@@ -156,6 +157,7 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [models/background/symmetron_background.py](models/background/symmetron_background.py) — Pure-stdlib flat FLRW Einstein-frame symmetron background solver.
 - [models/perturbations/linear_growth.py](models/perturbations/linear_growth.py) — Sub-Hubble dust growth and top-hat integration for a supplied initial spectrum.
 - [models/screening/symmetron_sphere.py](models/screening/symmetron_sphere.py) — Pure-stdlib spherical symmetron screening solvers (cavity threshold, linear-matched charge, nonlinear 2-domain BVP, and Cassini PPN diagnostic).
+- [models/screening/planar_cavity.py](models/screening/planar_cavity.py) — Pure-stdlib nodeless symmetron profile between infinite planar walls, with full quartic and approximate linear walls.
 - [models/screening/nfw_and_halos.py](models/screening/nfw_and_halos.py) — NFW shell and halo weight diagnostics.
 - [models/cdl_bounce.py](models/cdl_bounce.py) — Pure-stdlib gravitational $O(4)$ Coleman–De Luccia bounce solver ($V_F=0 \to V_T<0$), Hawking–Moss negative-mode counter, and 2-field Hessian diagnostic.
 - [models/two_field_cdl.py](models/two_field_cdl.py) — Pure-stdlib coupled 2-field $(\chi, \varphi, b)$ gravitational CDL bounce ($V_F=0 \to \text{AdS}$) and Lorentzian $k=-1$ open-FLRW interior evolution.
@@ -187,6 +189,7 @@ python3 models/vpt_prefactor.py --values 0.02 0.05
 python3 models/background/symmetron_background.py
 python3 models/perturbations/linear_growth.py
 python3 models/screening/symmetron_sphere.py
+python3 -B -m models.screening.planar_cavity
 python3 models/screening/nfw_and_halos.py
 python3 models/cdl_bounce.py
 python3 models/two_field_cdl.py --a-high 0.055 --kappa 0.02 --u-f 0.5 --eps-g 0.005 --r-max 45

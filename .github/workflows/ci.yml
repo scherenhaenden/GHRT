@@ -36,6 +36,8 @@ jobs:
           python3 -B models/background/symmetron_background.py
           python3 -B models/perturbations/linear_growth.py
           python3 -B models/screening/symmetron_sphere.py
+          python3 -B -m models.screening.planar_cavity
+          python3 -B -m models.screening.planar_cavity --gamma 0.01 --length 0.12 --linear-wall
           python3 -B models/screening/nfw_and_halos.py
           python3 -B models/cdl_bounce.py --a 0.18 --eps-g 0.0 0.02
           python3 -B models/two_field_cdl.py --a-high 0.055 --kappa 0.02 --u-f 0.5 --eps-g 0.005 --r-max 45
