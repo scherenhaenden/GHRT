@@ -36,6 +36,8 @@ jobs:
           python3 -B models/perturbations/linear_growth.py
           python3 -B models/screening/symmetron_sphere.py
           python3 -B models/cdl_bounce.py --a 0.18 --eps-g 0.0 0.02
+          python3 -B models/eft/sextic_uv_completion.py
+          python3 -B models/eft/radiative_stability.py
 
   scientific-package-tests:
     runs-on: ubuntu-latest

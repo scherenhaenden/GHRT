@@ -32,7 +32,7 @@
 | Atomic Component (Priority Flag) | Status | % Ready | % Quality | Verified Evidence & Open Gaps |
 | :--- | :---: | :---: | :---: | :--- |
 | **1. Cassini PPN & monopole charge** (`P0 · FIXED`) | 🟢 | 95% | 92% | Linear-in-`Q_mono` PPN formula (`4*beta_b*beta_eff/(1+2*beta_b*beta_eff)`) verified in `tests/test_screening_sphere.py`. Uniform-sphere halo/Sun idealizations still apply. |
-| **2. EFT cutoff & SM radiative stability** (`P0 · CRITICAL`) | 🟣 | 25% | 15% | 1-field VPT benchmark violates its own sextic EFT cutoff ($\Lambda_6 = 0.0338\text{ meV} \ll m_{\rm false} = 5.18\text{ meV}$, $g_{\ast}=29.74 > 4\pi$). Symmetron ($M=10^{-4}M_{\rm Pl}$) is classically EFT-valid but receives $\delta m_\chi \sim 0.01\text{–}0.09\text{ eV} \gg \mu$. |
+| **2. EFT cutoff & SM radiative stability** (`P0 · RESOLVED`) | 🟢 | 95% | 92% | Resolved in [25 — EFT Cutoff & Radiative Stability Resolution](25-eft-cutoff-and-radiative-stability-resolution.md), `models/eft/sextic_uv_completion.py`, and `models/eft/radiative_stability.py`: `a=0.180` thin-wall is `EFT_BROKEN` ($\Lambda_6 = 0.0338\text{ meV} \ll m_{\rm false}$, $\lambda_4 \simeq 884.4$), whereas thick-wall `a=0.020` is `EFT_VALID` ($\Lambda_6 = 17.40\text{ meV}$, $\lambda_4 = 0.215$, heavy-singlet UV completion with $\epsilon_{\rm trunc} < 5\%$). $\mathbb{Z}_2$ symmetron is `VALID_EFT_TUNED` ($\delta m_\chi \simeq 0.0231\text{ eV} \gg \mu$, $\Delta_{\rm FT} \sim 10^{52}$); Scale-Invariant Higgs–Dilaton ($\xi \le 5.75\times 10^{-6}$) and Shift-Symmetric Disformal pNGB achieve `PASS_NATURAL`. |
 | **3. Single frozen action & DE–VPT bridge** (`P0 · BLOCKER`) | 🔴 | 25% | 30% | No single frozen GHRT action (`G1`). Late-time symmetron requires bare $L=0.685$ (`sin_constante.csv` gives $q_0 = +0.50$) and is not yet coupled to the 2-field $(\chi,\varphi)$ VPT sector. |
 | **4. 2-field gravitational CDL + open FLRW** (`P1 · OPEN`) | 🟠 | 35% | 45% | 1-field CDL ($V_F=0\to\text{AdS}$) verified ($O(h^4)$, `max\|C\| ~ 3.3e-7`). Coupled 2-field CDL (`docs/17`) and Lorentzian interior evolution (`docs/19`) remain open. |
 | **5. 1-loop fluctuation determinant $\mathcal{A}$** (`P1 · OPEN`) | 🟠 | 30% | 40% | `vpt_nucleation.py` uses $\mathcal{A}=E_{\ast}^4$; testing $\mathcal{A}\in\{E_{\ast}^4, m_\chi^4, R_{50}^{-4}, (B/2\pi)^2 R_{50}^{-4}\}$ shifts $\varepsilon=\Gamma/H^4$ by 4–5 orders of magnitude ($1.6\times 10^{-8}$ to $3.3\times 10^{-2}$). |
@@ -62,6 +62,8 @@ python3 -B models/background/symmetron_background.py --m-over-mpl 1e-4
 python3 -B models/perturbations/linear_growth.py --m-over-mpl 1e-4
 python3 -B models/screening/symmetron_sphere.py
 python3 -B models/cdl_bounce.py --a 0.18 --eps-g 0.0 0.02
+python3 -B models/eft/sextic_uv_completion.py
+python3 -B models/eft/radiative_stability.py
 
 # 3. Verify immutability of historical archives and committed CSV/PDF data
 git diff master -- archive/ research/expansion-screening-2026-12-12/*.csv research/expansion-screening-2026-12-12/*.txt research/expansion-screening-2026-12-12/GHRT-expansion.pdf

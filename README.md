@@ -81,6 +81,7 @@ The algebraic benchmark and flat-space rate comparison can be reproduced with [m
 | Degenerate wall tension $\sigma_{\rm deg}$ | $\frac{9}{64\sqrt{3}}\,f E_{\ast}^2 \approx 0.08119\,f E_{\ast}^2$ | Exact analytical integral at $a = 3/16$ |
 | Bounce action coefficient $B/(f/E_{\ast})^4$ | $252724.004$ (thin wall), $294129.160$ (numerical flat $O(4)$) | The numerical coefficient is $16.38\%$ larger. At the original $f=0.410822\,\mathrm{meV}$ and assumed prefactor $E_{\ast}^4$, the numerical rate is $\varepsilon=4.65747\times10^{-24}$. The target $\varepsilon=10^{-3}$ gives $f=0.395531\,\mathrm{meV}$. |
 | Mass hierarchy $m_\chi / (\hbar H_\infty)$ | $4.36 \times 10^{30}$ | Single field cannot simultaneously slow-roll on Hubble scales and nucleate at $\text{meV}$ scales |
+| Sextic EFT validity ($\Lambda_6$, $\lambda_4$) | $a=0.180$: `EFT_BROKEN` ($\Lambda_6 = 0.0338\text{ meV} \ll m_\chi$, $\lambda_4 \simeq 884.4$); $a=0.020$: `EFT_VALID` ($\Lambda_6 = 17.40\text{ meV}$, $\lambda_4 = 0.215$) | Thin-wall $a=0.180$ violates its dimension-6 cutoff; the thick-wall window $a \in [0.01, 0.08]$ (e.g. $a=0.020$) is perturbative and UV-completable via a heavy singlet ([docs/25-eft-cutoff-and-radiative-stability-resolution.md](docs/25-eft-cutoff-and-radiative-stability-resolution.md)) |
 | Fifth-force coupling $\beta$ ($\Delta a = 0.01$) | $1.13 \times 10^{29}$ (at $M = 2.79\text{ meV}$) | Severe fifth-force tension unless heavily screened; at $M = M_{\rm Pl}$, $\Delta a \approx 1.31 \times 10^{-62}$ |
 | Reheating energy deficit vs. BBN | $u_{\rm rad}(5.96\text{ MeV}) / u_\Lambda \approx 1.77 \times 10^{38}$ | Present dark energy ($T_{\Delta U} \approx 6.66\text{ K}$) cannot power a hot Big Bang; requires a high-energy sector |
 | Worldline survival at $10^{14}\,\mathrm{yr}$ | $P=4.21608\times10^{-11}$ at the target rate. $1-P=1.11265\times10^{-19}$ with the original $f$ and the numerical action. | Both use the constant-$H_\infty$ de Sitter calculation with walls at speed $c$. The volume criterion concerns expected false-vacuum volume. |
@@ -130,6 +131,7 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/22-parameter-fitting-falsifiability.md](docs/22-parameter-fitting-falsifiability.md) — Parameter-fitting and falsifiability protocol across observation blocks.
 - [docs/23-unification-architectures-comparison.md](docs/23-unification-architectures-comparison.md) — Comparative tests for the four candidate unification architectures.
 - [docs/24-audit-consensus-and-verification-2026-12-12.md](docs/24-audit-consensus-and-verification-2026-12-12.md) — Six-agent consensus audit, status matrix, reproducible verification commands, and concrete next paths.
+- [docs/25-eft-cutoff-and-radiative-stability-resolution.md](docs/25-eft-cutoff-and-radiative-stability-resolution.md) — Resolution of the sextic EFT cutoff breakdown (`EFT_BROKEN` vs. thick-wall `a=0.020` `EFT_VALID` + heavy-singlet UV completion) and SM 1-loop radiative stability (`VALID_EFT_TUNED` symmetron vs. `PASS_NATURAL` Higgs–dilaton and disformal pNGB windows).
 - [Density phase diagram](docs/topic8-vpt-density-phase-diagram.md) and [flat $O(4)$ bounce and rate calibration](docs/topic9-flat-o4-bounce-scan.md) — Sextic-potential thresholds, numerical action, and propagation to survival.
 
 ### Worked Notes for Research Topics 13–15
@@ -143,6 +145,8 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [models/perturbations/linear_growth.py](models/perturbations/linear_growth.py) — Pure-stdlib sub-Hubble linear perturbation growth solver for coupled symmetron dust.
 - [models/screening/symmetron_sphere.py](models/screening/symmetron_sphere.py) — Pure-stdlib spherical symmetron screening solvers (cavity threshold, linear-matched charge, nonlinear 2-domain BVP, and Cassini PPN diagnostic).
 - [models/cdl_bounce.py](models/cdl_bounce.py) — Pure-stdlib gravitational $O(4)$ Coleman–De Luccia bounce solver ($V_F=0 \to V_T<0$), Hawking–Moss negative-mode counter, and 2-field Hessian diagnostic.
+- [models/eft/sextic_uv_completion.py](models/eft/sextic_uv_completion.py) — Pure-stdlib sextic VPT EFT cutoff audit (`EFT_BROKEN` vs. `a=0.020` `EFT_VALID` thick-wall window) and renormalizable heavy-singlet UV completion.
+- [models/eft/radiative_stability.py](models/eft/radiative_stability.py) — Pure-stdlib Gate `G3` SM 1-loop trace-anomaly audit (`VALID_EFT_TUNED` symmetron vs. `PASS_NATURAL` Higgs–dilaton and disformal pNGB windows) and clock–switch cross-loop bound.
 - [research/expansion-screening-2026-12-12/README.md](research/expansion-screening-2026-12-12/README.md) — Joint exploratory package on late-time Jordan-frame expansion and spherical screening with shared symmetron parameters (includes the compiled Spanish report [GHRT-expansion.pdf](research/expansion-screening-2026-12-12/GHRT-expansion.pdf)).
 - [papers/literature-review.md](papers/literature-review.md) — Primary literature references with DOIs/arXiv links.
 - [archive/](archive/README.md) — Unedited historical source texts (preserved in original Spanish for provenance).
@@ -166,6 +170,8 @@ python3 models/background/symmetron_background.py
 python3 models/perturbations/linear_growth.py
 python3 models/screening/symmetron_sphere.py
 python3 models/cdl_bounce.py
+python3 models/eft/sextic_uv_completion.py
+python3 models/eft/radiative_stability.py
 python3 -m unittest discover -s tests -v
 ```
 

@@ -6,7 +6,7 @@ G1. **Dimensions and frames.** Every equation maintains consistent dimensions; E
 
 G2. **Solutions.** Minima, screening profiles, Friedmann solutions, and a gravitational bounce exist with explicit boundary conditions. Do not infer solutions from a plot of the potential.
 
-G3. **Stability.** No ghosts, gradient instabilities, or couplings that invalidate the EFT; control radiative naturalness or expose the fine-tuning.
+G3. **Stability.** No ghosts, gradient instabilities, or couplings that invalidate the EFT; control radiative naturalness or expose the fine-tuning. See [25 — EFT Cutoff & Radiative Stability Resolution](25-eft-cutoff-and-radiative-stability-resolution.md) and `models/eft/` (`sextic_uv_completion.py`, `radiative_stability.py`) for the thick-wall `EFT_VALID` window (`a=0.020`) vs. `EFT_BROKEN` (`a=0.180`), and `VALID_EFT_TUNED` ($\mathbb{Z}_2$ symmetron) vs. `PASS_NATURAL` symmetry-protected windows.
 
 G4. **Local recovery.** The theory passes at least the relevant fifth-force and relativity tests. The coefficient $\beta = M_{\rm Pl}\,d\ln A/d\chi$ is evaluated in the right environment.
 

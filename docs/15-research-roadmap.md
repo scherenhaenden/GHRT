@@ -14,6 +14,7 @@ Conditional foundation and architecture notes for this stage:
 - [Foundational derivations](foundations/README.md) ([01-single-action.md](foundations/01-single-action.md)–[04-review-completion.md](foundations/04-review-completion.md)): single-action sector accounting, frame variation and conservation, thermal trace sources, and Jordan-frame/QED plasma checks.
 - [Degravitation and sequestering analysis](20-degravitation-sequestering-analysis.md): covariant filter obstruction, fixed-flux 4-form check, and sequestering comparison.
 - [Unification architectures comparison](23-unification-architectures-comparison.md): shared comparison protocol across the four candidate architectures.
+- [EFT cutoff & radiative stability resolution](25-eft-cutoff-and-radiative-stability-resolution.md) (`models/eft/sextic_uv_completion.py`, `models/eft/radiative_stability.py`): resolves the sextic VPT cutoff (`EFT_BROKEN` at `a=0.180` vs. `EFT_VALID` thick-wall window at `a=0.020` with heavy-singlet UV completion) and classifies `VALID_EFT_TUNED` ($\mathbb{Z}_2$ symmetron) vs. `PASS_NATURAL` (Higgs–dilaton, disformal pNGB).
 
 These notes test consistency conditions and do not yet select a single final GHRT action.
 
@@ -46,7 +47,7 @@ Thermal potential terms, reheating channel, $T_{\rm RH}$, neutrino/BBN history, 
 Current calculation notes for three parts of this stage:
 
 - [Reheating and thermal history](topic-13-reheating-and-thermal-history.md): derives the energy-to-temperature budget and specifies the coupled transfer, neutrino, and BBN calculation still needed.
-- [Higgs portal and radiative stability](topic-14-higgs-portal-radiative-stability.md): compares explicit portal benchmarks and quantifies the conditional ultralight-mass sensitivity.
+- [Higgs portal and radiative stability](topic-14-higgs-portal-radiative-stability.md) and [EFT cutoff & radiative stability resolution](25-eft-cutoff-and-radiative-stability-resolution.md) (`models/eft/radiative_stability.py`): compares explicit portal benchmarks, quantifies the SM 1-loop trace-anomaly fine-tuning (`VALID_EFT_TUNED`, $\Delta_{\rm FT} \sim 10^{52}$), and identifies `PASS_NATURAL` symmetry-protected windows and clock–switch cross-loop bounds.
 - [CP, baryogenesis, and EDM](topic-15-cp-baryogenesis-edm.md): follows candidate CP operators toward a baryon asymmetry and laboratory EDMs, while identifying the missing transition and transport inputs.
 
 These are worked conditional calculations, not a selected GHRT action or a pass of Stage 4. Each note states its assumptions, units, derivation path, and outstanding checks.

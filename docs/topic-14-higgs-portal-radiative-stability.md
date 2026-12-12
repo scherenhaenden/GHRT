@@ -68,7 +68,7 @@ It respects $\chi\to\chi+c$ and generates no tree-level mass. With signature $(-
 | Pseudo-Nambu–Goldstone field / axion | Small, identified breaking can produce a technically natural small mass. | Periodicity alone fixes neither the total amplitude nor contributions from other sectors. |
 | Classical scale symmetry / Higgs–dilaton | May give a classical flat direction and relate scales. | Trace anomalies and quantum scale generation can lift it; protection is not automatic. |
 
-Technical naturalness asks whether a symmetry is restored when a small parameter vanishes (['t Hooft](https://doi.org/10.1007/978-1-4684-7571-5_9)); it does not establish protection in a complete GHRT model.
+Technical naturalness asks whether a symmetry is restored when a small parameter vanishes (['t Hooft](https://doi.org/10.1007/978-1-4684-7571-5_9)); it does not establish protection in a complete GHRT model. For the quantitative 1-loop SM trace-anomaly audit of $A(\chi)$, the $\Delta_{\rm FT} \sim 10^{52}$ symmetron fine-tuning diagnosis (`VALID_EFT_TUNED`), and the two `PASS_NATURAL` windows (scale-invariant Higgs–dilaton with $\xi \le 5.75\times 10^{-6}$ and shift-symmetric pNGB with pure disformal coupling), see [25 — EFT Cutoff & Radiative Stability Resolution](25-eft-cutoff-and-radiative-stability-resolution.md).
 
 ## 5. Verification path
 
@@ -78,4 +78,4 @@ Technical naturalness asks whether a symmetry is restored when a small parameter
 4. Identify every symmetry-breaking spurion and inspect all coupled sectors, anomalies and gravitational assumptions.
 5. With a fixed vacuum and parameters, compare mixing and couplings with collider, fifth-force and equivalence-principle constraints, then use the same parameters in cosmology and the thermal history.
 
-These are benchmark derivations. No complete quantum potential, allowed parameter region or selected GHRT architecture has been established.
+These are benchmark derivations. No complete quantum potential, allowed parameter region or selected GHRT architecture has been established. Reproducible numerical checks of the SM 1-loop trace-anomaly shift, natural windows, and clock–switch ($\chi$–$\varphi$) cross-loop bound are provided in `models/eft/radiative_stability.py` and documented in [25 — EFT Cutoff & Radiative Stability Resolution](25-eft-cutoff-and-radiative-stability-resolution.md).
