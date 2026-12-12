@@ -113,6 +113,9 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/14-audit-and-corrections-2026-11-21.md](docs/14-audit-and-corrections-2026-11-21.md) — Critical audit (`C1`–`C6`, `E1`–`E6`, `O1`–`O6`).
 - [docs/15-research-roadmap.md](docs/15-research-roadmap.md) — Sequenced Stages 0–6 with explicit acceptance criteria.
 - [docs/16-mathematical-audit-and-unification-architectures.md](docs/16-mathematical-audit-and-unification-architectures.md) — Independent mathematical verification ($O(4)$ bounce check), six structural corrections (`S1`–`S6`), and four unification architectures.
+- [docs/17-gravitational-two-field-bounce.md](docs/17-gravitational-two-field-bounce.md) — Two-field CDL gravity equations, boundary conditions, action subtraction, and branch checks; no GHRT gravitational bounce is claimed as computed.
+- [docs/18-phase-survival.md](docs/18-phase-survival.md) — Derivation of worldline survival and expected false-vacuum volume for time-dependent expansion, rate, and wall speed.
+- [docs/19-daughter-region-continuation.md](docs/19-daughter-region-continuation.md) — Step-by-step conditional continuation of a regular CDL solution to an open-FLRW interior and the extra conditions for a hot history.
 
 ### Benchmark, Literature & Provenance
 - [models/vpt_benchmark.py](models/vpt_benchmark.py) — Reproducible Python standard-library benchmark and algebraic assertions.
