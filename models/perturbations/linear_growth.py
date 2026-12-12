@@ -120,6 +120,7 @@ class GrowthCurve:
     mass_def: str
     samples: tuple[GrowthSample, ...]
     lcdm_samples: tuple[GrowthSample, ...]
+    regime_warnings: tuple[str, ...] = ()
 
     @property
     def f_g0(self) -> float:
@@ -134,17 +135,6 @@ class GrowthCurve:
         s = self.samples[-1]
         l = self.lcdm_samples[-1]
         return (s.f_g * s.delta) / (l.f_g * l.delta)
-
-
-def _eval_at_grid(
-    ts: Sequence[float],
-    ys: Sequence[tuple[float, ...]],
-    n_grid: Sequence[float],
-) -> list[tuple[float, float]]:
-    """Evaluate 2-component ODE solution on n_grid using cubic Hermite or linear step."""
-    # Since rk45_integrate returns (ts, ys, dys), we keep it simple via linear/Hermite
-    # helper below when dys is available.
-    raise NotImplementedError
 
 
 def _hermite_grid_eval(
@@ -286,11 +276,21 @@ def solve_growth(
             )
         )
 
+    warnings: list[str] = []
+    max_drag = max(abs(s.c_factor - 1.0) for s in bg.samples)
+    if max_drag >= 0.05:
+        warnings.append(f"Large mass-variation drag max|alpha*chi'|={max_drag:.3e} >= 0.05.")
+    if any(local_mass_squared(s, params, mass_def=mass_def) < 0.0 for s in bg.samples):
+        warnings.append("Tachyonic local mass m_loc^2 < 0 encountered along background.")
+    if k_mpc_inv < 10.0 * params.h_ref / 299792.458:
+        warnings.append("Wavenumber k is near or below Hubble scale; quasi-static limit may not hold.")
+
     return GrowthCurve(
         k_mpc_inv=k_mpc_inv,
         mass_def=mass_def,
         samples=tuple(samples),
         lcdm_samples=tuple(lcdm_samples),
+        regime_warnings=tuple(warnings),
     )
 
 

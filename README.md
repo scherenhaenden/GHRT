@@ -125,6 +125,7 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/21-compton-phase-clock-observables.md](docs/21-compton-phase-clock-observables.md) — Operational Compton phase, Jordan-lapse redshift, and clock-comparison observables.
 - [docs/22-parameter-fitting-falsifiability.md](docs/22-parameter-fitting-falsifiability.md) — Parameter-fitting and falsifiability protocol across observation blocks.
 - [docs/23-unification-architectures-comparison.md](docs/23-unification-architectures-comparison.md) — Comparative tests for the four candidate unification architectures.
+- [docs/24-audit-consensus-and-verification-2026-12-12.md](docs/24-audit-consensus-and-verification-2026-12-12.md) — Six-agent consensus audit, status matrix, reproducible verification commands, and concrete next paths.
 - [Density phase diagram](docs/topic8-vpt-density-phase-diagram.md) and [flat $O(4)$ bounce and rate calibration](docs/topic9-flat-o4-bounce-scan.md) — Sextic-potential thresholds, numerical action, and propagation to survival.
 
 ### Worked Notes for Research Topics 13–15

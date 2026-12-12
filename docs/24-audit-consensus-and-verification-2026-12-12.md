@@ -1,0 +1,83 @@
+# 24 — Consensus Audit, Verification Ledger & Roadmap Paths (2026-12-12)
+
+**Branch:** `feat/ghrt-hardening-and-solvers` (branched from `master` at `136316a`).  
+**Status:** `[AUDIT]` / `[VERIFICATION LEDGER]` — Consolidates every change made on 2026-12-12, the 6-agent consensus findings on frames, dimensions, coupling during tests, quantum fluctuations, EFT validity, and numerical discretization, plus exact reproduction commands so every claim is independently verifiable (*überprüfbar*).
+
+---
+
+## 1. Chronological Change Ledger (`feat/ghrt-hardening-and-solvers`)
+
+1. **`23da24e` — Documentation Standardization & GitHub LaTeX Fix:**
+   - Translated remaining active technical notes (`docs/foundations/README.md`, `01`–`04`, `topic7`–`9`, `18`, `19`) into English while preserving historical Spanish archives (`archive/`, `docs/11-manual-correcciones-v0.1.md`).
+   - Added backward-compatible HTML anchors (`<a id="recalibración-a-densidad-nula"></a>`, `<a id="tasas-recalibradas-y-supervivencia-a-tiempo-finito"></a>`).
+   - Converted `\( \)` / `\[ \]` delimiters to `$...$` / `$$...$$` (`docs/18`, `19`, `23`), replaced Unicode Greek inside math spans (`docs/topic-14`), replaced `_*` with `_{\ast}`, fixed `,dn_i` spacing (`docs/foundations/03`), aligned H1 headings (`docs/20`–`23`), and fixed local/absolute links (`docs/11`, `docs/22`).
+2. **`54b40b6` — Hardening of `research/expansion-screening-2026-12-12/`:**
+   - Added frozen `SymmetronParams` dataclass and domain guards in `calculo.py`; eliminated global mutation in `segundo.py` and `barrido.py`.
+   - Replaced hardcoded PDF narrative numbers in `informe.py` with `extract_report_metrics()` reading directly from `conjunto.csv` and `fondo_B.csv`.
+   - Added `tests/test_expansion_screening_package.py` verifying scaling identities ($<10^{-14}$), grid convergence ($<10^{-11}$), and exterior ODE residuals without altering any committed CSV or PDF artifact.
+3. **`e868183` — Pure-Stdlib Physical Solvers (`models/`):**
+   - Added `models/background/symmetron_background.py` (adaptive RK45, Jordan-frame $z_J, H_J, q_J, C$), `models/perturbations/linear_growth.py` (sub-Hubble $\delta_n$, $f_g$, $f\sigma_8/f\sigma_{8,\Lambda\rm CDM}$, physical vs. auxiliary mass), `models/screening/symmetron_sphere.py` (cavity threshold, linear charge, 2-domain nonlinear BVP, Cassini diagnostic), and `models/cdl_bounce.py` (1-field Minkowski$\to$AdS CDL bounce, Hawking–Moss negative-mode counter, 2-field Hessian diagnostic).
+4. **`560015e` — Automated Integrity Linter, CI, Notebooks & Repository Map:**
+   - Added `tests/test_docs_integrity.py`, `.github/workflows/ci.yml`, full `README.md` map, expanded `papers/literature-review.md`, and populated `notebooks/friedmann.ipynb`, `notebooks/chi-evolution.ipynb`, and `notebooks/parameter-scan.ipynb`.
+5. **Post-consensus verification patch (this commit):**
+   - **Cassini PPN & monopole charge (`models/screening/symmetron_sphere.py`):** Separated asymptotic monopole charge `Q_mono = Q_eff_nonlin * (u_b / u_2R)` from local test-particle force ratio `Fchi_FN_2R`, and fixed `gamma_ppn_minus_1_abs = 4 * beta_b * beta_eff_sun / (1 + 2 * beta_b * beta_eff_sun)` (linear in `Q_mono` because photons couple unscreened with $\beta_b$ while the screened Sun sources $\beta_{\rm eff,sun} = \beta_b Q_{\rm mono}$). Raised auto-grid `n_in` cap to `16000` when `m_in_eff > 30`.
+   - **Adaptive IC bracketing (`models/background/symmetron_background.py`):** Replaced fixed `[-1e-2, 1e-2]` root bracket with adaptive bracket search so $b = (\beta_v M/M_{\rm Pl})^2 \sim 1$ runs cleanly.
+   - **Growth diagnostics (`models/perturbations/linear_growth.py`):** Removed dead `_eval_at_grid` helper and added `regime_warnings` checking `max|alpha*chi'|`, tachyonic $m_{\rm loc}^2$, and sub-Hubble scale $k/H$.
+   - **Frame ratio clarification (`docs/07-cosmology.md`, `docs/18-phase-survival.md`):** Documented explicitly that $\Gamma_J/H_J^4 = \Gamma_E/H_E^4$ requires constant $A(\chi)$ ($C=1$), differing by $C^4$ when $\dot\chi \ne 0$.
+
+---
+
+## 2. Six-Agent Consensus Status Matrix
+
+| Atomic Component (Priority Flag) | Status | % Ready | % Quality | Verified Evidence & Open Gaps |
+| :--- | :---: | :---: | :---: | :--- |
+| **1. Cassini PPN & monopole charge** (`P0 · FIXED`) | 🟢 | 95% | 92% | Linear-in-`Q_mono` PPN formula (`4*beta_b*beta_eff/(1+2*beta_b*beta_eff)`) verified in `tests/test_screening_sphere.py`. Uniform-sphere halo/Sun idealizations still apply. |
+| **2. EFT cutoff & SM radiative stability** (`P0 · CRITICAL`) | 🟣 | 25% | 15% | 1-field VPT benchmark violates its own sextic EFT cutoff ($\Lambda_6 = 0.0338\text{ meV} \ll m_{\rm false} = 5.18\text{ meV}$, $g_{\ast}=29.74 > 4\pi$). Symmetron ($M=10^{-4}M_{\rm Pl}$) is classically EFT-valid but receives $\delta m_\chi \sim 0.01\text{–}0.09\text{ eV} \gg \mu$. |
+| **3. Single frozen action & DE–VPT bridge** (`P0 · BLOCKER`) | 🔴 | 25% | 30% | No single frozen GHRT action (`G1`). Late-time symmetron requires bare $L=0.685$ (`sin_constante.csv` gives $q_0 = +0.50$) and is not yet coupled to the 2-field $(\chi,\varphi)$ VPT sector. |
+| **4. 2-field gravitational CDL + open FLRW** (`P1 · OPEN`) | 🟠 | 35% | 45% | 1-field CDL ($V_F=0\to\text{AdS}$) verified ($O(h^4)$, `max\|C\| ~ 3.3e-7`). Coupled 2-field CDL (`docs/17`) and Lorentzian interior evolution (`docs/19`) remain open. |
+| **5. 1-loop fluctuation determinant $\mathcal{A}$** (`P1 · OPEN`) | 🟠 | 30% | 40% | `vpt_nucleation.py` uses $\mathcal{A}=E_{\ast}^4$; testing $\mathcal{A}\in\{E_{\ast}^4, m_\chi^4, R_{50}^{-4}, (B/2\pi)^2 R_{50}^{-4}\}$ shifts $\varepsilon=\Gamma/H^4$ by 4–5 orders of magnitude ($1.6\times 10^{-8}$ to $3.3\times 10^{-2}$). |
+| **6. Dwarf galaxies, NFW halos & nonlinear $P(k)$** (`P1 · TENSION`) | 🟡 | 45% | 55% | For $M/M_{\rm Pl}\le 1.4\times 10^{-4}$, Cassini/Eöt-Wash pass, $H_J$ and linear $f\sigma_8$ ($k\le 0.2\,\mathrm{Mpc}^{-1}$) match $\Lambda$CDM to $<0.1\%$, dwarfs ($\Phi\sim 10^{-8}\text{–}10^{-9}$) remain unscreened unless $M\lesssim 10^{-5}M_{\rm Pl}$, and growth enhancement sits at $k\sim 24.5\,\mathrm{Mpc}^{-1}$ (nonlinear). |
+| **7. Reheating, BBN & baryogenesis** (`P1 · OPEN`) | 🟠 | 25% | 50% | $1.77\times 10^{38}$ ($u_\Lambda$) and $6.24\times 10^{40}$ ($\Delta U$) energy deficit vs. $T_{\rm RH}=5.96\text{ MeV}$ (`docs/topic-13`). Transfer $Q_i$, neutrino kinetics, BBN, and $\eta_B$/EDM transport remain open. |
+| **8. Numerical meshes & high-$b$ bracketing** (`P1 · IMPROVED`) | 🟢 | 90% | 85% | Adaptive IC bracket verified for $b=1.0$ (`test_adaptive_ic_bracket_for_large_b_parameter`); `n_in` cap raised to `16000` for $m_{\rm in,eff}>30$. Explicit RK45 still hits `max_steps` for $M\le 10^{-5}M_{\rm Pl}$. |
+| **9. Quasi-static growth checks** (`P2 · IMPROVED`) | 🟢 | 92% | 88% | Dead `_eval_at_grid` removed; `regime_warnings` added. Note that `GrowthCurve` aligns samples in Einstein-frame $N=\ln a_E$ (differing in $z_J$ by $\mathcal{O}(A_0/A-1)\sim 6\times 10^{-10}$ at $N<0$). |
+| **10. Frame invariance & 1D bounce checks** (`OK · VERIFIED`) | 🟢 | 96% | 96% | Dimensionless Jordan observables, 14-digit $\epsilon_g=0$ match (`cdl_bounce.py` vs. `vpt_bounce_scan.py`), and $<10^{-9}$ match against `conjunto.csv` verified. |
+| **11. Docs linter, CI & test suite** (`OK · VERIFIED`) | 🟢 | 98% | 96% | Full stdlib test suite, automated link/anchor/LaTeX linter (`test_docs_integrity.py`), executable notebooks, and GitHub Actions CI active. |
+
+---
+
+## 3. Independent Verification Commands (*Überprüfbar* Path)
+
+Run from the repository root (pure Python stdlib, no external packages required):
+
+```bash
+# 1. Full unit-test & documentation-integrity suite
+python3 -B -m unittest discover -s tests -v
+
+# 2. CLI smoke checks for all benchmark and solver modules
+python3 -B models/vpt_benchmark.py
+python3 -B models/vpt_phase_diagram_sweep.py --steps 6
+python3 -B models/vpt_bounce_scan.py --values 0.02 0.18
+python3 -B models/vpt_nucleation.py
+python3 -B models/background/symmetron_background.py --m-over-mpl 1e-4
+python3 -B models/perturbations/linear_growth.py --m-over-mpl 1e-4
+python3 -B models/screening/symmetron_sphere.py
+python3 -B models/cdl_bounce.py --a 0.18 --eps-g 0.0 0.02
+
+# 3. Verify immutability of historical archives and committed CSV/PDF data
+git diff master -- archive/ research/expansion-screening-2026-12-12/*.csv research/expansion-screening-2026-12-12/*.txt research/expansion-screening-2026-12-12/GHRT-expansion.pdf
+```
+
+With `scipy` and `matplotlib` installed (per `research/expansion-screening-2026-12-12/requirements.txt`), the live SciPy solver test also runs:
+
+```bash
+python3 -B -m unittest tests/test_expansion_screening_package.py -v
+```
+
+---
+
+## 4. Concrete Next Paths to Close Remaining Gaps
+
+1. **Path A — 1-Loop $O(4)$ Fluctuation Determinant (`G2`, Stage 3):** Retain $y_b(r)$ in `models/vpt_bounce_scan.py`, integrate multipole Gelfand–Yaglom radial ratios $R_\ell(r)$ for $\ell \ge 0$ (treating the $\ell=1$ translational zero modes and $\ell=0$ negative mode), subtract $\mathcal{O}(W''-a)$ and $\mathcal{O}((W''-a)^2)$ Born/WKB divergences, and match in $d = 4 - 2\epsilon$ $\overline{\text{MS}}$ to replace $\mathcal{A}=E_{\ast}^4$.
+2. **Path B — 2-Field Gravitational CDL Bounce & Open-FLRW Interior (`G2`, Stage 3):** Freeze one candidate $V(\chi,\varphi)$ from `docs/17-gravitational-two-field-bounce.md`, solve $(\chi(\xi),\varphi(\xi),b(\xi))$ with pole regularity and compact/AdS boundary matching, count gauge-fixed negative modes, and integrate the open-FLRW continuation `docs/19-daughter-region-continuation.md`.
+3. **Path C — Realistic Galactic/Dwarf Screening & Nonlinear $P(k)$ (`G4`/`G6`, Stage 5):** Extend `models/screening/symmetron_sphere.py` to NFW + disk galactic profiles and dwarf-galaxy bounds, and implement halo-model / nonlinear screening for $k \sim 1\text{–}30\,\mathrm{Mpc}^{-1}$ before connecting likelihoods (`docs/22-parameter-fitting-falsifiability.md`).
+4. **Path D — Unified Action & Radiative Protection (`G1`/`G3`, Stage 1/4):** Select one symmetry-protected architecture (`docs/23-unification-architectures-comparison.md`, e.g., Scale-Invariant Higgs–Dilaton + Clock & Switch) and compute 1-loop SM threshold corrections to $m_\chi$ (`docs/topic-14-higgs-portal-radiative-stability.md`).

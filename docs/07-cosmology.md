@@ -17,7 +17,7 @@ $$
 V_F(t) \propto \exp\left[\left(3 - \frac{4\pi\varepsilon}{3}\right)Ht\right] \text{ at asymptotic times.}
 $$
 
-In this approximation, the **expected physical volume** of false vacuum grows if $\varepsilon < 9/(4\pi) \approx 0.716$. This is **not** a universal percolation threshold for all models, nor does it imply that an individual observer lives eternally.
+In this approximation, the **expected physical volume** of false vacuum grows if $\varepsilon < 9/(4\pi) \approx 0.716$. This is **not** a universal percolation threshold for all models, nor does it imply that an individual observer lives eternally. Notice that $\Gamma_J/H_J^4 = \Gamma_E/H_E^4$ holds strictly when the conformal factor $A(\chi)$ is constant ($C = 1$); if $\chi$ rolls ($C = 1 + d\ln A/dN \neq 1$), the two frame ratios differ by $C^4$, while the true frame-invariant nucleation count is $dN_{\rm nuc} = \Gamma_E\sqrt{-g}\,d^4x = \Gamma_J\sqrt{-\widetilde{g}}\,d^4x$.
 
 The late-time logarithmic slope is $-4\pi\varepsilon H/3$, corresponding to an exponential timescale $\tau=3/(4\pi\varepsilon H)$. At the illustrative target $\varepsilon=0.001$ and $H=H_\infty$, this gives $\tau\simeq4.18\times10^{12}\,\mathrm{yr}$. The finite-time calculation and comparison with the rate at fixed $f$ appear in the [survival note](18-phase-survival.md#recalibrated-rates-and-finite-time-survival).
 

@@ -506,11 +506,24 @@ def solve_background(
         _, _, acc, _, _, _, gpp, _, _, _ = _eval_terms(params, n, state[0], state[1])
         return (state[1], acc - gpp)
 
-    # Find adiabatic initial condition y''(N_i) = 0 with y'(N_i) = 0
+    # Find adiabatic initial condition y''(N_i) = 0 with y'(N_i) = 0 (adaptive bracket)
+    def ic_res(p: float) -> float:
+        return rhs(ni, (p, 0.0))[1]
+
+    d_init = (params.a_star / params.a_init) ** 3
+    g_init = math.sqrt(1.0 - d_init)
+    lo_b, hi_b = -1e-2, 1e-2
+    for span in (1e-2, 5e-2, 2e-1, 5e-1):
+        lo_try = max(-g_init + 1e-6, -span)
+        hi_try = min(1.5, span)
+        if ic_res(lo_try) * ic_res(hi_try) <= 0.0:
+            lo_b, hi_b = lo_try, hi_try
+            break
+
     y0_init = brentq(
-        lambda p: rhs(ni, (p, 0.0))[1],
-        -1e-2,
-        1e-2,
+        ic_res,
+        lo_b,
+        hi_b,
         xtol=1e-16,
         rtol=1e-15,
     )

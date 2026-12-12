@@ -124,6 +124,17 @@ class LinearGrowthTests(unittest.TestCase):
             self.assertIn("[DERIVATION]", proc.stdout)
             self.assertIn("[BENCHMARK]", proc.stdout)
 
+    def test_adaptive_ic_bracket_for_large_b_parameter(self) -> None:
+        # b = (beta_v * M_over_Mpl)^2 = 1.0 shifts adiabatic root outside [-1e-2, 1e-2]
+        bg = solve_background(
+            BackgroundParams(m_over_mpl=1.0e-2, beta_v=100.0),
+            rtol=1e-5,
+            n_output=51,
+        )
+        self.assertGreater(bg.u_bg, 0.9)
+        self.assertLess(bg.u_bg, 1.0)
+        self.assertGreater(bg.min_c, 0.9)
+
 
 if __name__ == "__main__":
     unittest.main()

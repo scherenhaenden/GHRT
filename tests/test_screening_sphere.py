@@ -130,10 +130,20 @@ class TestCassiniDiagnostic(unittest.TestCase):
         res = run_cassini_diagnostic(M_over_Mpl=1.0e-4)
         self.assertLess(res.u_gal_used, 1.0e-2)
         self.assertLess(res.Q_eff_sun, 1.0e-2)
+        # Verify linear-in-Q_mono PPN formula: |gamma - 1| = 4 * beta_b * beta_eff / (1 + 2 * beta_b * beta_eff)
+        beta_b = 1.0 * res.u_gal_used
+        expected_gamma = (4.0 * beta_b * res.beta_eff_sun) / (1.0 + 2.0 * beta_b * res.beta_eff_sun)
+        self.assertAlmostEqual(res.gamma_ppn_minus_1_abs, expected_gamma, places=15)
+        self.assertGreater(res.gamma_ppn_minus_1_abs, 1.0e-10)
         self.assertLess(res.gamma_ppn_minus_1_abs, CASSINI_GAMMA_BOUND)
         self.assertTrue(res.passes_bound)
         self.assertIn("Idealized", res.assumptions)
         self.assertIn("BENCHMARK", res.assumptions)
+
+    def test_q_mono_separates_local_field_suppression(self) -> None:
+        sol = solve_nonlinear_sphere(M_over_Mpl=1.0e-4, Phi=1.0e-6)
+        self.assertGreater(sol.Q_mono, sol.Q_eff_nonlin)
+        self.assertAlmostEqual(sol.Q_mono * (sol.u_2R / sol.u_b), sol.Q_eff_nonlin, places=14)
 
 
 if __name__ == "__main__":

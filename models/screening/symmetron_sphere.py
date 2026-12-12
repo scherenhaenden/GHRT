@@ -82,6 +82,7 @@ class NonlinearSphereResult:
     Fchi_FN_2R: float
     unscreened_point_2R: float
     Q_eff_nonlin: float
+    Q_mono: float
     max_residual: float
     newton_iters: int
     converged: bool
@@ -400,7 +401,8 @@ def solve_nonlinear_sphere(
     m_in_eff = math.sqrt(max(k2 * df_pot(0.0) + K, 1.0e-12))
 
     if n_in is None:
-        n_in = max(600, min(6000, int(math.ceil(-t_min * max(m_in_eff, 1.0) / 0.05))))
+        max_n_in = 16000 if m_in_eff > 30.0 else 6000
+        n_in = max(600, min(max_n_in, int(math.ceil(-t_min * max(m_in_eff, 1.0) / 0.05))))
     if n_out is None:
         n_out = max(400, min(2000, int(math.ceil(t_max * max(mbR, 1.0) / 0.05))))
 
@@ -590,6 +592,8 @@ def solve_nonlinear_sphere(
     fchi_fn_2r = b_param * u_2r * ut_2r * 2.0 / Phi
     unscreened_point_2r = 2.0 * (beta_v * u_b) ** 2 * (1.0 + 2.0 * mbR) * math.exp(-2.0 * mbR)
     q_eff_nonlin = fchi_fn_2r / unscreened_point_2r if unscreened_point_2r > 0.0 else 0.0
+    # Asymptotic monopole charge separates source gradient suppression from local u(2R)/u_b
+    q_mono = (b_param * u_b * ut_2r * 2.0 / Phi) / unscreened_point_2r if unscreened_point_2r > 0.0 else 0.0
 
     return NonlinearSphereResult(
         M_over_Mpl=M_over_Mpl,
@@ -605,6 +609,7 @@ def solve_nonlinear_sphere(
         Fchi_FN_2R=fchi_fn_2r,
         unscreened_point_2R=unscreened_point_2r,
         Q_eff_nonlin=q_eff_nonlin,
+        Q_mono=q_mono,
         max_residual=max_res,
         newton_iters=iters,
         converged=converged,
@@ -626,8 +631,9 @@ def run_cassini_diagnostic(
     2. Extracts the ambient galactic field ``u_gal`` at ``solar_gal_fraction * R_gal``
        and embeds the Sun (``R_sun = 6.957e8 m``, ``Phi_sun = 2.12e-6``) in ``u_gal``
        with the local galactic density included in the exterior curvature.
-    3. Computes ``|gamma_PPN - 1| ~= 2 * beta_eff_sun^2 / (1 + beta_eff_sun^2)``
-       and compares against the Cassini bound ``2.3e-5``.
+    3. Computes ``|gamma_PPN - 1| = 4 * beta_b * beta_eff_sun / (1 + 2 * beta_b * beta_eff_sun)``
+       (linear in ``Q_mono`` because photons couple unscreened with ``beta_b`` while the
+       screened Sun sources ``beta_eff_sun = beta_b * Q_mono``) and compares against ``2.3e-5``.
     """
     u_b = static_minimum_ub(M_over_Mpl=M_over_Mpl, beta_v=beta_v, a_star=a_star)
     r_gal_mpc = R_GAL_KPC * 1.0e-3
@@ -640,7 +646,7 @@ def run_cassini_diagnostic(
         a_star=a_star,
     )
 
-    # Interpolate galactic field at solar_gal_fraction * R_gal (linear in t)
+    # Interpolate galactic field at solar_gal_fraction * R_gal (linear in x)
     u_gal_solar = gal_sol.u_center
     for i in range(len(gal_sol.x_grid) - 1):
         x0, x1 = gal_sol.x_grid[i], gal_sol.x_grid[i + 1]
@@ -664,8 +670,9 @@ def run_cassini_diagnostic(
         d_local=d_local,
     )
 
-    beta_eff_sun = beta_v * u_gal_solar * sun_sol.Q_eff_nonlin
-    gamma_ppn_minus_1_abs = (2.0 * beta_eff_sun ** 2) / (1.0 + beta_eff_sun ** 2)
+    beta_b = beta_v * u_gal_solar
+    beta_eff_sun = beta_b * sun_sol.Q_mono
+    gamma_ppn_minus_1_abs = (4.0 * beta_b * beta_eff_sun) / (1.0 + 2.0 * beta_b * beta_eff_sun)
 
     assumptions = (
         "[BENCHMARK / DIAGNOSTIC] Idealized uniform-density spherical Milky Way halo "
@@ -681,7 +688,7 @@ def run_cassini_diagnostic(
         u_gal_center=gal_sol.u_center,
         u_gal_solar_radius=u_gal_solar,
         u_gal_used=u_gal_solar,
-        Q_eff_sun=sun_sol.Q_eff_nonlin,
+        Q_eff_sun=sun_sol.Q_mono,
         beta_eff_sun=beta_eff_sun,
         gamma_ppn_minus_1_abs=gamma_ppn_minus_1_abs,
         cassini_bound=CASSINI_GAMMA_BOUND,
