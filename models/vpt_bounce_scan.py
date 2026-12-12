@@ -15,7 +15,7 @@ def extrema(a):
 
 
 def shoot(a, x0, h, rmax):
-    """Integrate x=yt-y; return status, partial action, and half-height radius."""
+    """Integrate x=yt-y; return status, partial action, radius, and event data."""
     _, yt = extrema(a)
     zt = yt * yt
     zb = 1.0 - zt
@@ -41,17 +41,17 @@ def shoot(a, x0, h, rmax):
         r += h
         y = yt - x
         if not math.isfinite(y) or abs(y) > 1e4:
-            return "unstable", math.nan, radius
+            return "unstable", math.nan, radius, r, y, v
         action += math.pi**2*h*(oldr**3*(oldv**2/2+w(oldy,a))+r**3*(v**2/2+w(y,a)))
         if math.isnan(radius) and oldy >= target and y < target:
             radius = oldr + (oldy-target)/(oldy-y)*h
         if y <= 0.0:
-            return "over", action, radius
+            return "over", action, radius, r, y, v
         if v < 0.0 and r > 2*h:
-            return "under", action, radius
+            return "under", action, radius, r, y, v
         if x < 1e-290 and r > 100.0:
-            return "long", action, radius
-    return "long", action, radius
+            return "long", action, radius, r, y, v
+    return "long", action, radius, r, y, v
 
 
 def bounce(a, h=0.025, rmax=2500.0):
@@ -68,15 +68,30 @@ def bounce(a, h=0.025, rmax=2500.0):
         lo, hi = hi, lo
     if shoot(a, 10.0**lo, h, rmax)[0] != "over":
         raise RuntimeError("invalid shooting bracket")
-    for _ in range(64):
-        mid = (lo + hi) / 2.0
-        if shoot(a, 10.0**mid, h, rmax)[0] == "over":
+    for _ in range(80):
+        old_lo, old_hi = lo, hi
+        mid = (old_lo + old_hi) / 2.0
+        status = shoot(a, 10.0**mid, h, rmax)[0]
+        if status == "over":
             lo = mid
-        else:
+        elif status in ("under", "long"):
             hi = mid
-        if hi - lo < 2e-8:
+        else:
+            raise RuntimeError("unstable trajectory inside shooting bracket")
+        if hi - lo < 5e-14 or mid in (old_lo, old_hi):
             break
-    _, action, radius = shoot(a, 10.0**((lo+hi)/2.0), h, rmax)
+    status, action, radius, event_r, event_y, event_v = shoot(a, 10.0**hi, h, rmax)
+    if status != "under":
+        raise RuntimeError(f"final undershoot was not resolved (status={status})")
+    # In the linear false-vacuum tail y ~ exp(-sqrt(a) r)/r^(3/2),
+    # its omitted action is O(pi^2 r^3 sqrt(a) y^2). This estimate is a
+    # convergence diagnostic, not a rigorous global error bound.
+    tail_est = math.pi**2 * event_r**3 * math.sqrt(a) * event_y**2
+    tail_ratio = tail_est / action if math.isfinite(action) and action > 0.0 else math.inf
+    if not math.isfinite(tail_ratio) or tail_ratio > 1e-6:
+        raise RuntimeError(
+            f"false-vacuum tail unresolved: estimated tail/action={tail_ratio:.3g}"
+        )
     return action, radius
 
 
@@ -93,6 +108,8 @@ def main():
     p.add_argument("--rmax", type=float, default=2500.0)
     p.add_argument("--values", type=float, nargs="*", default=[.05,.10,.14,.16,.17,.18,.185])
     args = p.parse_args()
+    if args.step <= 0.0 or args.rmax <= 0.0:
+        p.error("step and rmax must be positive")
     print("a       R50          B/(f/E*)^4    B_TW/(f/E*)^4  B/B_TW")
     for a in args.values:
         try:

@@ -36,6 +36,14 @@ $$\frac{G_{\rm eff}}{G_N}\simeq1+2\beta^2\frac{k^2}{k^2+a^2m_{\rm loc}^2},\qquad
 
 El camino de comprobación es: (1) variar una acción única para fijar el signo del acoplamiento y conservar energía; (2) linealizar en un gauge declarado sin omitir $\delta T$ ni términos métricos; (3) comprobar la diferencia entre densidad física y auxiliar; (4) imponer explícitamente el límite sub-Hubble para llegar a la respuesta tipo Yukawa; y (5) verificar que $\alpha\to0$ o una masa grande suprime la fuerza adicional. El realce $2\beta^2$ solo es válido en este límite lineal sin apantallamiento.
 
-Esto no calcula $f\sigma_8$, lentes ni estabilidad completa: se necesita integrar Einstein, campo y todas las especies con condiciones iniciales fijadas. La masa negativa puede causar inestabilidad taquiónica; estabilidad fantasma, gradiente y taquiónica son pruebas distintas. Las anomalías de traza y umbrales térmicos agregan fuentes.
+Para mostrar cómo entra el intercambio en el crecimiento, sea $\delta_n$ el contraste de **número de partículas** de polvo acoplado, con velocidad peculiar física $\mathbf v$ y $\theta=a^{-1}\nabla\cdot\mathbf v$. La conservación del número y la ecuación de movimiento de las partículas, en el límite newtoniano sub-Hubble, son $\dot\delta_n\simeq-\theta$ y $\dot{\mathbf v}+(H+\alpha\dot\chi)\mathbf v=-a^{-1}\nabla(\Psi+\alpha\delta\chi)$. Al combinarlas se obtiene
+
+$$\ddot\delta_n+(2H+\alpha\dot\chi)\dot\delta_n\simeq-\frac{k^2}{a^2}(\Psi+\alpha\delta\chi).$$
+
+El término $\alpha\dot\chi$ es el arrastre por el cambio temporal de la masa de las partículas, $m(\chi)=A(\chi)m_0$. Solo si $|\alpha\dot\chi|\ll H$ y las variaciones locales de masa $|\alpha\delta\chi|$ son despreciables frente a $|\delta_n|$ se puede escribir, además de las hipótesis anteriores,
+
+$$\ddot\delta_n+2H\dot\delta_n\simeq4\pi G_N\rho_m\delta_n\left[1+2\beta^2\frac{k^2}{k^2+a^2m_{\rm loc}^2}\right].$$
+
+En general hay que evolucionar conjuntamente las perturbaciones de densidad de masa, número, campo y métrica; no basta con sustituir $G_N$ por $G_{\rm eff}$ en la ecuación de crecimiento desacoplada. Por tanto, esto no calcula $f\sigma_8$, lentes ni estabilidad completa: se necesita integrar Einstein, campo y todas las especies con condiciones iniciales fijadas. La masa negativa puede causar inestabilidad taquiónica; estabilidad fantasma, gradiente y taquiónica son pruebas distintas. Las anomalías de traza y umbrales térmicos agregan fuentes.
 
 Referencias: [Amendola (2000)](https://arxiv.org/abs/astro-ph/9906073); [Ma & Bertschinger (1995)](https://arxiv.org/abs/astro-ph/9506072).
