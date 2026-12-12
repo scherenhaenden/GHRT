@@ -24,6 +24,10 @@ flowchart TD
     Gates --> Bench["Reproducible Benchmark<br/>models/vpt_benchmark.py"]
 ```
 
+## Interactive field explorer
+
+A small browser-based prototype lets you vary source size, density, separation and speed, then inspect a static scalar-response map or a schematic gluon flux tube. Open [the widget](field-widget/index.html) and read its [model scope and equations](field-widget/README.md). The gluon view is qualitative and does not solve SU(3) QCD. The gravity view is a static linear scalar toy model, not a gravitational-wave simulation.
+
 ---
 
 ## 1. The Central Idea & Mathematical Core
