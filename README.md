@@ -134,6 +134,9 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/25-eft-cutoff-and-radiative-stability-resolution.md](docs/25-eft-cutoff-and-radiative-stability-resolution.md) — Resolution of the sextic EFT cutoff breakdown (`EFT_BROKEN` vs. thick-wall `a=0.020` `EFT_VALID` + heavy-singlet UV completion) and SM 1-loop radiative stability (`VALID_EFT_TUNED` symmetron vs. `PASS_NATURAL` Higgs–dilaton and disformal pNGB windows).
 - [docs/26-two-field-cdl-and-lorentzian-interior.md](docs/26-two-field-cdl-and-lorentzian-interior.md) — Coupled two-field $(\chi, \varphi, b)$ gravitational CDL bounce ($V_F=0 \to \text{AdS}$) and Lorentzian $k=-1$ open-FLRW interior continuation.
 - [docs/27-one-loop-bounce-prefactor.md](docs/27-one-loop-bounce-prefactor.md) — 1-loop $O(4)$ Gelfand–Yaglom fluctuation determinant and $\overline{\text{MS}}$ prefactor $\mathcal{A}$ replacing the $\mathcal{A}=E_{\ast}^4$ placeholder.
+- [docs/28-unified-action-and-ghost-stability.md](docs/28-unified-action-and-ghost-stability.md) — Candidate unified action (U-GHRT), positive-definite kinetic matrix, disformal Lorentzian domain, and FLRW Bianchi exchange check.
+- [docs/29-nfw-dwarfs-and-nonlinear-halos.md](docs/29-nfw-dwarfs-and-nonlinear-halos.md) — NFW Milky Way vs. dwarf-galaxy screening and nonlinear halo-model suppression of $f\sigma_8$ at $k \sim a m_b$.
+- [docs/30-coupled-reheating-and-baryogenesis.md](docs/30-coupled-reheating-and-baryogenesis.md) — Coupled dynamical reheating ($T_{\max}$ vs. $T_{\rm RH}$), BBN deficit, and baryogenesis vs. Barr–Zee EDM constraints.
 - [Density phase diagram](docs/topic8-vpt-density-phase-diagram.md) and [flat $O(4)$ bounce and rate calibration](docs/topic9-flat-o4-bounce-scan.md) — Sextic-potential thresholds, numerical action, and propagation to survival.
 
 ### Worked Notes for Research Topics 13–15
@@ -146,8 +149,11 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [models/background/symmetron_background.py](models/background/symmetron_background.py) — Pure-stdlib flat FLRW Einstein-frame symmetron background solver.
 - [models/perturbations/linear_growth.py](models/perturbations/linear_growth.py) — Pure-stdlib sub-Hubble linear perturbation growth solver for coupled symmetron dust.
 - [models/screening/symmetron_sphere.py](models/screening/symmetron_sphere.py) — Pure-stdlib spherical symmetron screening solvers (cavity threshold, linear-matched charge, nonlinear 2-domain BVP, and Cassini PPN diagnostic).
+- [models/screening/nfw_and_halos.py](models/screening/nfw_and_halos.py) — Pure-stdlib NFW Milky Way/dwarf screening and nonlinear halo-model $G_{\rm eff,NL}(k)$ suppression.
 - [models/cdl_bounce.py](models/cdl_bounce.py) — Pure-stdlib gravitational $O(4)$ Coleman–De Luccia bounce solver ($V_F=0 \to V_T<0$), Hawking–Moss negative-mode counter, and 2-field Hessian diagnostic.
 - [models/two_field_cdl.py](models/two_field_cdl.py) — Pure-stdlib coupled 2-field $(\chi, \varphi, b)$ gravitational CDL bounce ($V_F=0 \to \text{AdS}$) and Lorentzian $k=-1$ open-FLRW interior evolution.
+- [models/unified_action.py](models/unified_action.py) — Pure-stdlib U-GHRT candidate unified action, kinetic eigenvalue/disformal check, and Bianchi identity verifier.
+- [models/reheating_baryogenesis.py](models/reheating_baryogenesis.py) — Pure-stdlib coupled dynamical reheating ODE solver and sphaleron / $C_{tH}$ Barr–Zee EDM evaluator.
 - [models/eft/sextic_uv_completion.py](models/eft/sextic_uv_completion.py) — Pure-stdlib sextic VPT EFT cutoff audit (`EFT_BROKEN` vs. `a=0.020` `EFT_VALID` thick-wall window) and renormalizable heavy-singlet UV completion.
 - [models/eft/radiative_stability.py](models/eft/radiative_stability.py) — Pure-stdlib Gate `G3` SM 1-loop trace-anomaly audit (`VALID_EFT_TUNED` symmetron vs. `PASS_NATURAL` Higgs–dilaton and disformal pNGB windows) and clock–switch cross-loop bound.
 - [research/expansion-screening-2026-12-12/README.md](research/expansion-screening-2026-12-12/README.md) — Joint exploratory package on late-time Jordan-frame expansion and spherical screening with shared symmetron parameters (includes the compiled Spanish report [GHRT-expansion.pdf](research/expansion-screening-2026-12-12/GHRT-expansion.pdf)).
@@ -173,8 +179,11 @@ python3 models/vpt_prefactor.py --values 0.02 0.05
 python3 models/background/symmetron_background.py
 python3 models/perturbations/linear_growth.py
 python3 models/screening/symmetron_sphere.py
+python3 models/screening/nfw_and_halos.py
 python3 models/cdl_bounce.py
 python3 models/two_field_cdl.py --a-high 0.055 --kappa 0.02 --u-f 0.5 --eps-g 0.005 --r-max 45
+python3 models/unified_action.py
+python3 models/reheating_baryogenesis.py
 python3 models/eft/sextic_uv_completion.py
 python3 models/eft/radiative_stability.py
 python3 -m unittest discover -s tests -v
