@@ -133,6 +133,7 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/24-audit-consensus-and-verification-2026-12-12.md](docs/24-audit-consensus-and-verification-2026-12-12.md) — Six-agent consensus audit, status matrix, reproducible verification commands, and concrete next paths.
 - [docs/25-eft-cutoff-and-radiative-stability-resolution.md](docs/25-eft-cutoff-and-radiative-stability-resolution.md) — Resolution of the sextic EFT cutoff breakdown (`EFT_BROKEN` vs. thick-wall `a=0.020` `EFT_VALID` + heavy-singlet UV completion) and SM 1-loop radiative stability (`VALID_EFT_TUNED` symmetron vs. `PASS_NATURAL` Higgs–dilaton and disformal pNGB windows).
 - [docs/26-two-field-cdl-and-lorentzian-interior.md](docs/26-two-field-cdl-and-lorentzian-interior.md) — Coupled two-field $(\chi, \varphi, b)$ gravitational CDL bounce ($V_F=0 \to \text{AdS}$) and Lorentzian $k=-1$ open-FLRW interior continuation.
+- [docs/27-one-loop-bounce-prefactor.md](docs/27-one-loop-bounce-prefactor.md) — 1-loop $O(4)$ Gelfand–Yaglom fluctuation determinant and $\overline{\text{MS}}$ prefactor $\mathcal{A}$ replacing the $\mathcal{A}=E_{\ast}^4$ placeholder.
 - [Density phase diagram](docs/topic8-vpt-density-phase-diagram.md) and [flat $O(4)$ bounce and rate calibration](docs/topic9-flat-o4-bounce-scan.md) — Sextic-potential thresholds, numerical action, and propagation to survival.
 
 ### Worked Notes for Research Topics 13–15
@@ -141,7 +142,7 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [CP, baryogenesis, and EDM](docs/topic-15-cp-baryogenesis-edm.md) — CP-odd EFT benchmarks, baryon-asymmetry pathway, and EDM constraints.
 
 ### Solvers, Benchmarks, Literature & Provenance
-- [models/vpt_benchmark.py](models/vpt_benchmark.py) — Reproducible Python standard-library benchmark and algebraic assertions (with [models/vpt_phase_diagram_sweep.py](models/vpt_phase_diagram_sweep.py), [models/vpt_bounce_scan.py](models/vpt_bounce_scan.py), and [models/vpt_nucleation.py](models/vpt_nucleation.py)).
+- [models/vpt_benchmark.py](models/vpt_benchmark.py) — Reproducible Python standard-library benchmark and algebraic assertions (with [models/vpt_phase_diagram_sweep.py](models/vpt_phase_diagram_sweep.py), [models/vpt_bounce_scan.py](models/vpt_bounce_scan.py), [models/vpt_nucleation.py](models/vpt_nucleation.py), and [models/vpt_prefactor.py](models/vpt_prefactor.py)).
 - [models/background/symmetron_background.py](models/background/symmetron_background.py) — Pure-stdlib flat FLRW Einstein-frame symmetron background solver.
 - [models/perturbations/linear_growth.py](models/perturbations/linear_growth.py) — Pure-stdlib sub-Hubble linear perturbation growth solver for coupled symmetron dust.
 - [models/screening/symmetron_sphere.py](models/screening/symmetron_sphere.py) — Pure-stdlib spherical symmetron screening solvers (cavity threshold, linear-matched charge, nonlinear 2-domain BVP, and Cassini PPN diagnostic).
@@ -168,6 +169,7 @@ python3 models/vpt_benchmark.py
 python3 models/vpt_phase_diagram_sweep.py
 python3 models/vpt_bounce_scan.py
 python3 models/vpt_nucleation.py
+python3 models/vpt_prefactor.py --values 0.02 0.05
 python3 models/background/symmetron_background.py
 python3 models/perturbations/linear_growth.py
 python3 models/screening/symmetron_sphere.py

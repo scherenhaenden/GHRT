@@ -32,6 +32,7 @@ jobs:
           python3 -B models/vpt_phase_diagram_sweep.py --steps 6
           python3 -B models/vpt_bounce_scan.py --values 0.02 0.18
           python3 -B models/vpt_nucleation.py
+          python3 -B models/vpt_prefactor.py --values 0.02 0.05
           python3 -B models/background/symmetron_background.py
           python3 -B models/perturbations/linear_growth.py
           python3 -B models/screening/symmetron_sphere.py

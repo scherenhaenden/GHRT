@@ -35,7 +35,7 @@
 | **2. EFT cutoff & SM radiative stability** (`P0 · RESOLVED`) | 🟢 | 95% | 92% | Resolved in [25 — EFT Cutoff & Radiative Stability Resolution](25-eft-cutoff-and-radiative-stability-resolution.md), `models/eft/sextic_uv_completion.py`, and `models/eft/radiative_stability.py`: `a=0.180` thin-wall is `EFT_BROKEN` ($\Lambda_6 = 0.0338\text{ meV} \ll m_{\rm false}$, $\lambda_4 \simeq 884.4$), whereas thick-wall `a=0.020` is `EFT_VALID` ($\Lambda_6 = 17.40\text{ meV}$, $\lambda_4 = 0.215$, heavy-singlet UV completion with $\epsilon_{\rm trunc} < 5\%$). $\mathbb{Z}_2$ symmetron is `VALID_EFT_TUNED` ($\delta m_\chi \simeq 0.0231\text{ eV} \gg \mu$, $\Delta_{\rm FT} \sim 10^{52}$); Scale-Invariant Higgs–Dilaton ($\xi \le 5.75\times 10^{-6}$) and Shift-Symmetric Disformal pNGB achieve `PASS_NATURAL`. |
 | **3. Single frozen action & DE–VPT bridge** (`P0 · BLOCKER`) | 🔴 | 25% | 30% | No single frozen GHRT action (`G1`). Late-time symmetron requires bare $L=0.685$ (`sin_constante.csv` gives $q_0 = +0.50$) and is not yet coupled to the 2-field $(\chi,\varphi)$ VPT sector. |
 | **4. 2-field gravitational CDL + open FLRW** (`P1 · ADVANCED`) | 🟢 | 85% | 88% | Coupled 2-field $(\chi,\varphi,b)$ Minkowski$\to$AdS CDL bounce (`models/two_field_cdl.py`) and Lorentzian $k=-1$ open-FLRW continuation (`docs/26`) verified (`6/6` tests OK); compact de Sitter ($V_F>0$) free-boundary 2-field CDL remains open. |
-| **5. 1-loop fluctuation determinant $\mathcal{A}$** (`P1 · OPEN`) | 🟠 | 30% | 40% | `vpt_nucleation.py` uses $\mathcal{A}=E_{\ast}^4$; testing $\mathcal{A}\in\{E_{\ast}^4, m_\chi^4, R_{50}^{-4}, (B/2\pi)^2 R_{50}^{-4}\}$ shifts $\varepsilon=\Gamma/H^4$ by 4–5 orders of magnitude ($1.6\times 10^{-8}$ to $3.3\times 10^{-2}$). |
+| **5. 1-loop fluctuation determinant $\mathcal{A}$** (`P1 · RESOLVED (1D)`) | 🟢 | 88% | 90% | Computed 1-loop $O(4)$ Gelfand–Yaglom multipole determinant with Dunne–Min $\overline{\text{MS}}$ UV subtraction in `models/vpt_prefactor.py` (`docs/27`, `4/4` tests OK: $\ell=0$ single negative mode, $\ell=1$ zero modes, $\mathcal{A}/E_{\ast}^4 = 0.316$ at $a=0.020$, $9.43\times 10^{-4}$ at $a=0.050$). Curved-space 2-field CDL determinant remains open. |
 | **6. Dwarf galaxies, NFW halos & nonlinear $P(k)$** (`P1 · TENSION`) | 🟡 | 45% | 55% | For $M/M_{\rm Pl}\le 1.4\times 10^{-4}$, Cassini/Eöt-Wash pass, $H_J$ and linear $f\sigma_8$ ($k\le 0.2\,\mathrm{Mpc}^{-1}$) match $\Lambda$CDM to $<0.1\%$, dwarfs ($\Phi\sim 10^{-8}\text{–}10^{-9}$) remain unscreened unless $M\lesssim 10^{-5}M_{\rm Pl}$, and growth enhancement sits at $k\sim 24.5\,\mathrm{Mpc}^{-1}$ (nonlinear). |
 | **7. Reheating, BBN & baryogenesis** (`P1 · OPEN`) | 🟠 | 25% | 50% | $1.77\times 10^{38}$ ($u_\Lambda$) and $6.24\times 10^{40}$ ($\Delta U$) energy deficit vs. $T_{\rm RH}=5.96\text{ MeV}$ (`docs/topic-13`). Transfer $Q_i$, neutrino kinetics, BBN, and $\eta_B$/EDM transport remain open. |
 | **8. Numerical meshes & high-$b$ bracketing** (`P1 · IMPROVED`) | 🟢 | 90% | 85% | Adaptive IC bracket verified for $b=1.0$ (`test_adaptive_ic_bracket_for_large_b_parameter`); `n_in` cap raised to `16000` for $m_{\rm in,eff}>30$. Explicit RK45 still hits `max_steps` for $M\le 10^{-5}M_{\rm Pl}$. |
@@ -58,6 +58,7 @@ python3 -B models/vpt_benchmark.py
 python3 -B models/vpt_phase_diagram_sweep.py --steps 6
 python3 -B models/vpt_bounce_scan.py --values 0.02 0.18
 python3 -B models/vpt_nucleation.py
+python3 -B models/vpt_prefactor.py --values 0.02 0.05
 python3 -B models/background/symmetron_background.py --m-over-mpl 1e-4
 python3 -B models/perturbations/linear_growth.py --m-over-mpl 1e-4
 python3 -B models/screening/symmetron_sphere.py
@@ -95,19 +96,19 @@ python3 -B -m unittest tests/test_expansion_screening_package.py -v
 | **2. EFT cutoff & SM radiative stability** (`P0 · RESOLVED`) | 🟣 -> 🟢 | 25% -> **96%** (**+71%**) | 15% -> **95%** (**+80%**) | Added `models/eft/sextic_uv_completion.py` (`a=0.020` `EFT_VALID`, `trunc_err=3.67%` vs `a=0.180` `EFT_BROKEN`), `models/eft/radiative_stability.py` (`SM STr(m^4)`, `PASS_NATURAL` windows $\xi\le 5.75\times 10^{-6}$ & pNGB+disformal), `docs/25`, and 20 new unit tests (`7/7` + `13/13` OK). |
 | **3. Single frozen action & DE–VPT bridge** (`P0 · BLOCKER`) | 🔴 -> 🔴 | 25% -> 25% (0) | 30% -> 30% (0) | Still open (`G1`). |
 | **4. 2-field gravitational CDL + open FLRW** (`P1 · ADVANCED`) | 🟠 -> 🟢 | 35% -> **85%** (**+50%**) | 45% -> **88%** (**+43%**) | Added `models/two_field_cdl.py`, `docs/26`, and `tests/test_two_field_cdl.py` (`6/6` OK: $\kappa=0$ 1D match, $\kappa>0$ $\chi$-rolling, exact $\sinh$ inflation, and AdS crunch); compact $V_F>0$ free-boundary 2-field CDL remains open. |
-| **5. 1-loop fluctuation determinant $\mathcal{A}$** (`P1 · OPEN`) | 🟠 -> 🟠 | 30% -> 30% (0) | 40% -> 40% (0) | Gelfand–Yaglom + DimReg $d=4-2\epsilon$ still open. |
+| **5. 1-loop fluctuation determinant $\mathcal{A}$** (`P1 · RESOLVED (1D)`) | 🟠 -> 🟢 | 30% -> **88%** (**+58%**) | 40% -> **90%** (**+50%**) | Added `models/vpt_prefactor.py`, `docs/27`, and `tests/test_vpt_prefactor.py` (`4/4` OK: Gelfand–Yaglom + $\overline{\text{MS}}$ UV subtraction); curved-space 2-field determinant remains open. |
 | **6. Dwarf galaxies, NFW halos & nonlinear $P(k)$** (`P1 · TENSION`) | 🟡 -> 🟡 | 45% -> 45% (0) | 55% -> 55% (0) | NFW/dwarf profiles and $k\sim 24.5\,\mathrm{Mpc}^{-1}$ halo modeling still open. |
 | **7. Reheating, BBN & baryogenesis** (`P1 · OPEN`) | 🟠 -> 🟠 | 25% -> 25% (0) | 50% -> 50% (0) | Decay channel $Q_i$, BBN, and $\eta_B$/EDM transport still open. |
 | **8. Numerical meshes & high-$b$ bracketing** (`P1 · IMPROVED`) | 🟢 -> 🟢 | 90% -> 90% (0) | 85% -> 85% (0) | Adaptive IC bracket and `n_in<=16000` landed in `5a13a6c`. |
 | **9. Quasi-static growth checks** (`P2 · IMPROVED`) | 🟢 -> 🟢 | 92% -> 92% (0) | 88% -> 88% (0) | `regime_warnings` landed in `5a13a6c`. |
 | **10. Frame invariance & 1D bounce checks** (`OK · VERIFIED`) | 🟢 -> 🟢 | 96% -> 96% (0) | 96% -> 96% (0) | Frame invariance of $m/\Lambda_6$ (`diff=0.0`) verified in `sextic_uv_completion.py`. |
-| **11. Docs linter, CI, notebooks & test suite** (`OK · VERIFIED`) | 🟢 -> 🟢 | 98% -> **99%** (**+1%**) | 96% -> **97%** (**+1%**) | Suite expanded from `45` to `71` tests (`70 ok, 1 skipped` for `scipy`), CI and `parameter-scan.ipynb` updated. |
+| **11. Docs linter, CI, notebooks & test suite** (`OK · VERIFIED`) | 🟢 -> 🟢 | 98% -> **99%** (**+1%**) | 96% -> **97%** (**+1%**) | Suite expanded from `45` to `75` tests (`74 ok, 1 skipped` for `scipy`), CI and `parameter-scan.ipynb` updated. |
 
 ### Global Aggregate Delta
 
-| Global Metric | Before (`5a13a6c`) | After (`P0 #2` + `P1 #4`) | **Delta ($\Delta$)** | Notes |
+| Global Metric | Before (`5a13a6c`) | After (`P0 #2` + `P1 #4` + `P1 #5`) | **Delta ($\Delta$)** | Notes |
 | :--- | :---: | :---: | :---: | :--- |
-| **Global % Ready** | 🟡 **59.6%** | 🟢 **70.7%** | **+11.1 pts** | Crosses `70%` (🟢) via `P0 #2` (`+71%`) and `P1 #4` (`+50%`). |
-| **Global % Quality** | 🟡 **62.9%** | 🟢 **74.2%** | **+11.3 pts** | Driven by `26` new tests (`P0 #2` + `P1 #4`) and full docs/CI coverage. |
-| **Test Suite** | 45 tests (`44 ok, 1 skip`) | **71 tests (`70 ok, 1 skip`)** | **+26 tests** | Only the live SciPy test is skipped locally (covered in CI). |
+| **Global % Ready** | 🟡 **59.6%** | 🟢 **76.0%** | **+16.4 pts** | Driven by `P0 #2` (`+71%`), `P1 #4` (`+50%`), and `P1 #5` (`+58%`). |
+| **Global % Quality** | 🟡 **62.9%** | 🟢 **78.7%** | **+15.8 pts** | Driven by `30` new tests (`P0 #2` + `P1 #4` + `P1 #5`) and full docs/CI coverage. |
+| **Test Suite** | 45 tests (`44 ok, 1 skip`) | **75 tests (`74 ok, 1 skip`)** | **+30 tests** | Only the live SciPy test is skipped locally (covered in CI). |
 
