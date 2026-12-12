@@ -1,121 +1,92 @@
-# GHRT — Tema 13: historia térmica y recalentamiento
+# Topic 13 — Thermal history and reheating
 
-## Alcance y estado
+## Scope and status
 
-Esta nota convierte el tema 13 de la lista de trabajo en un problema calculable. No selecciona un potencial de transición, una tasa de nucleación ni un canal de decaimiento para GHRT. Presenta una condición necesaria de presupuesto energético y el sistema que una arquitectura concreta tendría que resolver. La escala de energía oscura presente no basta para producir una fase caliente compatible con BBN.
+This note formulates a calculable energy budget and the system needed for a specific reheating architecture. GHRT has not selected a transition potential, nucleation rate or decay channel. Present dark-energy density cannot by itself supply a BBN-compatible hot phase in the benchmark below.
 
-Barbieri et al. (2025) obtienen $T_{\rm RH}>5.96\,\mathrm{MeV}$ al 95 % para las clases de modelos, parametrizaciones y datos analizados; no es un límite universal para toda geometría de burbuja. [Artículo y resumen](https://arxiv.org/abs/2501.01369). La auditoría matemática del repositorio calcula el déficit de energía con respecto a $u_\Lambda$; aquí se explicita cómo se conecta ese déficit con un mecanismo físico de transferencia.
+[Barbieri et al. (2025)](https://arxiv.org/abs/2501.01369) obtain $T_{\rm RH}>5.96\,\mathrm{MeV}$ at 95% confidence for their model classes, parameterization and datasets. This is not a universal bound on bubble geometries.
 
-## 1. Definiciones y balance local
+## 1. Definitions and local energy balance
 
-Se usan unidades naturales $c=\hbar=k_B=1$. Supóngase que la continuación de una burbuja produce una región hija que admite una descripción FRW homogénea, con factor de escala $a(t)$ y $H=\dot a/a$. Sepárese la fuente de transición $\varphi$ de la radiación térmica del Modelo Estándar. Para una fuente efectiva de energía $\rho_\varphi$ y presión $p_\varphi$, y un baño electromagnético térmico $\rho_{\rm em}$, $p_{\rm em}$:
-
+Use natural units $c=\hbar=k_B=1$. Suppose a bubble continuation yields a homogeneous FRW region with scale factor $a(t)$ and $H=\dot a/a$. Separate the transition source $\varphi$ from the thermal electromagnetic bath:
 $$
 \dot\rho_\varphi+3H(\rho_\varphi+p_\varphi)=-Q,\qquad
 \dot\rho_{\rm em}+3H(\rho_{\rm em}+p_{\rm em})=Q_{\rm em}.
 $$
-
-En la aproximación relativista, $p_{\rm em}=\rho_{\rm em}/3$ y, si el baño está en equilibrio,
-
+For relativistic radiation in equilibrium,
 $$
-\rho_{\rm em}(T_\gamma)=\frac{\pi^2}{30}g_{*,\rm em}(T_\gamma)T_\gamma^4,
-\qquad
+p_{\rm em}=\rho_{\rm em}/3,\qquad
+\rho_{\rm em}(T_\gamma)=\frac{\pi^2}{30}g_{*,\rm em}(T_\gamma)T_\gamma^4,\qquad
 \dot\rho_{\rm em}+4H\rho_{\rm em}=Q_{\rm em}.
 $$
-
-En general hay fuentes $Q_i$ a otras especies. El balance local requiere que la energía transferida se conserve, $\sum_i Q_i=Q$, incluyendo explícitamente cualquier energía cinética de paredes u otros campos que se hayan separado. La ecuación de Friedmann usa la densidad gravitante total:
-
+Other species receive sources $Q_i$; local energy conservation requires $\sum_i Q_i=Q$, including any separately tracked wall or field energy. Friedmann uses the total gravitating density:
 $$
 H^2=\frac{\rho_{\rm tot}}{3M_{\rm Pl}^2}-\frac{k}{a^2},\qquad
 \rho_{\rm tot}=\rho_\varphi+\rho_{\rm em}+\rho_\nu+\rho_\chi+\cdots.
 $$
+$M_{\rm Pl}$ is the reduced Planck mass and $k$ the spatial curvature. A CDL bubble does not by itself establish a homogeneous FRW interior or its initial conditions; the geometry must be derived before applying these equations to GHRT.
 
-$M_{\rm Pl}$ es la masa de Planck reducida y $k$ la curvatura espacial FRW. Una burbuja CDL no garantiza por sí sola que exista una región interior FRW homogénea ni fija sus condiciones iniciales; esa continuación geométrica debe obtenerse antes de tratar estas ecuaciones como la cosmología interior de GHRT.
-
-Si existe un campo oscilante que decae perturbativamente, un benchmark es
-
+For an oscillating field decaying perturbatively, an illustrative benchmark is
 $$
 \dot\rho_\varphi+3H(1+w_\varphi)\rho_\varphi=-\Gamma_\varphi\rho_\varphi,\qquad
-\dot\rho_R+4H\rho_R=\Gamma_\varphi\rho_\varphi,
+\dot\rho_R+4H\rho_R=\Gamma_\varphi\rho_\varphi.
 $$
+Here $\Gamma_\varphi$ is the decay width and $w_\varphi$ the effective equation of state. These equations are not derived from the current GHRT action. A first-order transition instead requires deriving $Q$ from walls, collisions, field excitations and particle couplings.
 
-junto con Friedmann y las ecuaciones de las especies producidas. $\Gamma_\varphi$ es una anchura y $w_\varphi$ la ecuación de estado efectiva de la fuente. Este benchmark no es una dinámica derivada del GHRT actual. Para una transición de primer orden, $Q$ tendría que derivarse de la evolución de pared, colisiones, excitaciones del campo y acoplamientos de partículas especificados.
+## 2. Temperature from an energy budget
 
-## 2. Temperatura asociada a un presupuesto de energía
-
-Si una densidad de energía $\Delta\rho_{\rm src}$ se convierte en un baño relativista en equilibrio, y $\xi$ es la fracción neta que queda en ese baño en el instante considerado, entonces
-
+If $\Delta\rho_{\rm src}$ supplies a relativistic equilibrium bath and $\xi$ is the net fraction in that bath at the specified time,
 $$
-\rho_R=\xi\Delta\rho_{\rm src}
-=\frac{\pi^2}{30}g_*(T)T^4,
-\qquad
-T_{\rm budget}=\left[\frac{30\,\xi\Delta\rho_{\rm src}}{\pi^2g_*(T_{\rm budget})}\right]^{1/4}.
+\rho_R=\xi\Delta\rho_{\rm src}=\frac{\pi^2}{30}g_*(T)T^4,\qquad
+T_{\rm budget}=\left[\frac{30\xi\Delta\rho_{\rm src}}{\pi^2g_*(T_{\rm budget})}\right]^{1/4}.
 $$
+This is an energy conversion, not a calculation of $\xi$, expansion work, bubble gravitational energy or thermalization. The dynamical solution must determine $\Delta\rho_{\rm src}$; it is not automatically the difference between potential values.
 
-Es una conversión dimensional, no un cálculo de $\xi$. No describe el trabajo $p\,dV$ durante expansión, no incluye energía gravitatoria de una burbuja y no demuestra equilibrio térmico. $\Delta\rho_{\rm src}$ debe obtenerse de la solución dinámica; no se puede sustituir automáticamente por la diferencia entre dos valores del potencial.
-
-Para un baño estándar en equilibrio cerca de $T\sim\mathrm{MeV}$, $g_*=10.75$ (fotones, $e^\pm$ y tres sabores de neutrinos relativistas). Usando como referencia 5.96 MeV:
-
+For a standard equilibrium bath near MeV temperatures, $g_*=10.75$ for photons, $e^\pm$ and three relativistic neutrino flavors. With $E_*=u_\Lambda^{1/4}=2.240365\,\mathrm{meV}$ and the 5.96 MeV reference,
 $$
-\frac{\rho_R(5.96\,\mathrm{MeV})}{u_\Lambda}
-=\frac{\pi^2}{30}(10.75)\left(\frac{5.96\,\mathrm{MeV}}{E_*}\right)^4
-=1.771318\times10^{38},
-\qquad E_*=u_\Lambda^{1/4}=2.240365\,\mathrm{meV}.
+\frac{\rho_R(5.96\,\mathrm{MeV})}{u_\Lambda}=\frac{\pi^2}{30}(10.75)\left(\frac{5.96\,\mathrm{MeV}}{E_*}\right)^4=1.771318\times10^{38}.
 $$
-
-El benchmark de transición del repositorio usa $\Delta U=0.002840086\,u_\Lambda$. Incluso con conversión completa y sin pérdidas por expansión, se requeriría una fuente cuya densidad fuese
-
+The repository benchmark has $\Delta U=0.002840086\,u_\Lambda$. Even with complete conversion and no expansion losses, the required source relative to this potential difference is
 $$
-\frac{\rho_R}{\Delta U}
-=\frac{1.771318\times10^{38}}{0.002840086}
-\simeq 6.24\times10^{40}
+\frac{\rho_R}{\Delta U}=\frac{1.771318\times10^{38}}{0.002840086}\simeq6.24\times10^{40}.
 $$
+For comparison, `docs/12-vpt-model-and-calculations.md` gives $28.866\,\mathrm K$ for ideal conversion of $u_\Lambda$ to a photon bath with $g_*=2$. That is a budget temperature, not reheating of the full Standard Model.
 
-veces mayor que ese salto de potencial. El benchmark de $u_\Lambda$ entero ya queda corto en casi 38 órdenes de magnitud. La cuenta de `docs/12-vpt-model-and-calculations.md` que asigna $g_*=2$ a la conversión ideal de $u_\Lambda$ da $28.866\,\mathrm K$ para fotones; no es una temperatura de recalentamiento del Modelo Estándar completo ni una historia térmica. Las cifras de temperatura de presupuesto son límites ideales, no resultados del modelo.
+## 3. Meaning and calculation of $T_{\rm RH}$
 
-## 3. Qué significa $T_{\rm RH}$ y cómo calcularlo
-
-En una transferencia gradual, la temperatura máxima transitoria del plasma, la temperatura al final de transferencia y la temperatura convencional al inicio de dominación por radiación no tienen por qué coincidir. Barbieri et al. definen $T_{\rm RH}$ mediante $\Gamma_\varphi=3H(T_{\rm RH})$ y suponen que desde ese punto domina la radiación. Con esa convención,
-
+During gradual transfer, maximum plasma temperature, temperature at the end of transfer, and a conventionally defined reheating temperature need not coincide. Barbieri et al. define $\Gamma_\varphi=3H(T_{\rm RH})$ and assume radiation domination from that point, yielding
 $$
 H(T_{\rm RH})=\sqrt{\frac{\pi^2g_*(T_{\rm RH})}{90}}\frac{T_{\rm RH}^2}{M_{\rm Pl}}.
 $$
+The 5.96 MeV bound can be applied only when the history and definition are comparable; it is not automatically $T_{\rm budget}$.
 
-Por tanto, el límite de 5.96 MeV solo se puede trasladar después de definir una historia y una convención de $T_{\rm RH}$ comparables. No debe identificarse sin más con $T_{\rm budget}$ de una conversión instantánea.
+A GHRT calculation must jointly evolve the field or wall, continuity equations with $Q_i$, the derived interior geometry and Friedmann equation, and thermalization rates. In a decay benchmark $Q_i=B_i\Gamma_\varphi\rho_\varphi$, with branching fractions $\sum_iB_i=1$. For a wall, transfer fractions must follow from transition operators and collision kinetics. Inputs include the action, potentials, initial state and energy, interior boundary conditions, particle masses and couplings, transfer rates, electromagnetic/neutrino/hadronic branching fractions, and an operational $T_{\rm RH}$. Verify $\nabla_\mu T^{\mu\nu}_{\rm total}=0$.
 
-Para una propuesta GHRT habría que integrar simultáneamente: (i) la dinámica del campo o pared que contiene la energía inicial; (ii) las ecuaciones de continuidad con fuentes $Q_i$; (iii) Friedmann para la geometría interior derivada; y (iv) las tasas de interacción que llevan a equilibrio. En el caso de decaimiento, $Q_i=B_i\Gamma_\varphi\rho_\varphi$, con fracciones de ramificación $B_i$ y $\sum_iB_i=1$. En el caso de pared, las fracciones efectivas deben emerger de los operadores del sector de transición y de la cinética de colisiones; no son eficiencias libres que prueben el mecanismo.
+## 4. Neutrinos and BBN
 
-Una especificación mínima para iniciar el cálculo incluye la acción y potenciales; el estado inicial y energía disponible; la métrica y condiciones de contorno de la región hija; masas y acoplamientos de $\varphi$ a campos SM; anchuras o dinámica de transferencia; fracciones electromagnética, neutrínica y hadrónica; y una definición operacional de $T_{\rm RH}$. Hay que verificar $\nabla_\mu T^{\mu\nu}_{\rm total}=0$ junto con las ecuaciones de campo.
+A photon temperature of a few MeV alone does not guarantee a standard history. Incomplete neutrino thermalization changes their momentum distributions and the weak neutron–proton conversion rates. Helium $Y_p$ and deuterium D/H depend on expansion, neutrino spectra, baryon density and injected products. An integrated $N_{\rm eff}$ alone does not capture all spectral effects.
 
-## 4. Neutrinos, BBN y condición observacional
+In another benchmark, [Hasegawa et al.](https://arxiv.org/abs/1908.10189) study particles of 10 GeV–100 TeV and find $T_{\rm RH}\gtrsim1.8\,\mathrm{MeV}$ for 100% radiative decay and $T_{\rm RH}\gtrsim4$–$5\,\mathrm{MeV}$ for the 100% hadronic cases considered. The results depend on channel and mass; they are not a universal bound.
 
-Una temperatura fotónica de unos pocos MeV no garantiza por sí sola la historia estándar. Cerca de esa escala, los neutrinos pueden no termalizar completamente: cambian su densidad, su distribución de momentos y las tasas débiles que interconvierten neutrones y protones. Las abundancias de helio $Y_p$ y deuterio D/H dependen conjuntamente de la expansión, los espectros neutrínicos, la densidad bariónica y los productos inyectados. No basta con comprobar $\rho_R=(\pi^2/30)g_*T^4$ o igualar un $N_{\rm eff}$ integrado si el espectro está distorsionado.
+A quantitative comparison requires kinetic evolution of $f_{\nu_\alpha}(p,t)$ including relevant oscillations, $N_{\rm eff}$ and weak rates, a BBN network for $Y_p$ and D/H, and comparison with CMB and structure. Report the temperature convention, channels and branching fractions, priors, datasets, confidence level and nuclear uncertainties. Barbieri et al.'s bound does not automatically validate a bubble with different initial conditions or products.
 
-El análisis combinado de 2025 resuelve funciones de distribución neutrínicas y usa un cálculo de BBN. En otro benchmark, Hasegawa et al. estudian decaimientos de partículas de 10 GeV–100 TeV y encuentran $T_{\rm RH}\gtrsim1.8\,\mathrm{MeV}$ para decaimiento 100 % radiativo y $T_{\rm RH}\gtrsim4$–$5\,\mathrm{MeV}$ para los casos de decaimiento 100 % hadrónico considerados. Los resultados dependen del canal y de la masa; no se deben resumir como una única cota universal. [Hasegawa et al.](https://arxiv.org/abs/1908.10189).
+## 5. Results and open questions
 
-La comprobación cuantitativa requeriría evolucionar las distribuciones $f_{\nu_\alpha}(p,t)$ con ecuaciones cinéticas (incluidas oscilaciones cuando importen), calcular $N_{\rm eff}$ y las tasas débiles, ejecutar una red de BBN para $Y_p$ y D/H, y confrontar esos observables con CMB y estructura. Deben reportarse la convención de $T_{\rm RH}$, canales y ramificaciones, priors, datos, nivel de confianza y errores nucleares. La cota de Barbieri et al. no valida automáticamente un escenario de burbuja cuyas condiciones iniciales y productos pueden ser distintos.
+Under the stated benchmarks, neither present $u_\Lambda$ nor the GHRT-VPT $\Delta U$ supplies the reference radiation density: the respective ratios are $1.77\times10^{38}$ and $6.24\times10^{40}$ before inefficiency and dynamical losses. A high-energy parent, suitable nucleation and interior geometry, interior inflation, transfer to the SM, thermalization and compatibility with BBN/CMB remain unestablished. The two-field high-energy sector is a research architecture, not a computed solution.
 
-## 5. Resultado y cuestiones abiertas
+Next fix the potential and transition couplings, solve the gravitational bounce and Lorentzian continuation, derive $Q_i$, integrate expansion and transfer, and use the output in neutrino and BBN calculations. Only then can reheating and hot-universe compatibility be evaluated as model predictions.
 
-**Resultado bajo los benchmarks documentados:** $u_\Lambda$ presente y el salto $\Delta U$ del potencial GHRT-VPT no suministran la densidad de radiación requerida para una historia caliente compatible con BBN. El déficit de referencia es $1.77\times10^{38}$ relativo a $u_\Lambda$ o $6.24\times10^{40}$ relativo a $\Delta U$, antes de ineficiencias y pérdidas dinámicas.
+## 6. Reproduction path
 
-**No establecido:** que GHRT disponga de un estado padre de alta energía; que tal estado nuclee la geometría adecuada; que exista una etapa interior inflacionaria; que $\varphi$ transfiera su energía al Modelo Estándar con suficiente rapidez; que se logre equilibrio térmico y neutrínico; o que el resultado satisfaga BBN/CMB. El sector de alta energía de dos campos de `docs/12-vpt-model-and-calculations.md` es una arquitectura de investigación, no una solución calculada.
+1. Use natural units and $E_*=2.240365323\,\mathrm{meV}$; convert $5.96\,\mathrm{MeV}=5.96\times10^9\,\mathrm{meV}$.
+2. Insert $g_*=10.75$ in $(\pi^2/30)g_*(T/E_*)^4$ to obtain $1.771318\times10^{38}$.
+3. Divide by $\Delta U/u_\Lambda=0.002840086$ to obtain $6.24\times10^{40}$. Inefficient conversion increases the required initial source; this is a budget, not a dynamical solution.
+4. Distinguish $T_{\rm budget}$ from the $\Gamma_\varphi=3H$ convention and solve the time evolution before comparison.
+5. Derive the $Q_i$ from an action, check $\sum_iQ_i=Q$ and covariant total conservation, and solve the interior geometry.
+6. Evolve neutrino spectra, weak rates and the BBN network and compare $Y_p$, D/H, CMB and structure with specified data and uncertainties.
 
-El cálculo que desbloquea el resultado es fijar un potencial y acoplamientos de transición explícitos, resolver el rebote gravitatorio y su continuación lorentziana, derivar $Q_i$ desde esos operadores, integrar el sistema de expansión y transferencia, y pasar la salida a un cálculo de neutrinos y BBN. Solo entonces $T_{\rm RH}$ y la compatibilidad con el universo caliente serán predicciones comprobables.
+## Sources
 
-## 6. Recorrido de comprobación
-
-Este recorrido permite reproducir las comprobaciones algebraicas y auditar qué falta. Las magnitudes GHRT de partida se encuentran en `docs/12-vpt-model-and-calculations.md` y `docs/16-mathematical-audit-and-unification-architectures.md`; la definición y los límites de baja temperatura están en las fuentes enlazadas abajo.
-
-1. **Fijar convención y unidades.** Trabajar en unidades naturales; tomar $E_*=u_\Lambda^{1/4}=2.240365323\,\mathrm{meV}$. Convertir 5.96 MeV a meV antes de formar cocientes: $5.96\,\mathrm{MeV}=5.96\times10^9\,\mathrm{meV}$.
-2. **Formar la densidad radiativa de referencia.** Usar $g_*=10.75$ para el plasma relativista estándar a escala MeV y calcular $\rho_R/E_*^4=(\pi^2/30)g_*(T/E_*)^4$. El resultado es $1.771318\times10^{38}$; es una razón adimensional entre densidades de energía.
-3. **Comparar con cada fuente candidata.** Para la transición documentada, dividir por $\Delta U/u_\Lambda=0.002840086$. El cociente es $6.24\times10^{40}$. Si una eficiencia $\xi<1$ o expansión reduce la fracción convertida, la fuente inicial necesaria aumenta en un factor $1/\xi$ o más. Este paso es un presupuesto, no una solución dinámica.
-4. **No mezclar definiciones de temperatura.** $T_{\rm budget}$ se obtiene de densidad convertida suponiendo equilibrio. En el análisis de Barbieri et al., $T_{\rm RH}$ se define por $\Gamma_\varphi=3H$ y dominación de radiación. Para comparar, hay que resolver la evolución temporal de fuente y radiación y usar la misma definición operacional.
-5. **Comprobar cierre de energía y geometría.** Una vez fijada una acción, derivar las fuentes $Q_i$, comprobar $\sum_iQ_i=Q$ y la identidad covariante $\nabla_\mu T^{\mu\nu}_{\rm total}=0$. Resolver la métrica y condiciones iniciales interiores antes de asumir una solución FRW hija.
-6. **Comprobar la historia observacional.** Con los espectros y ramificaciones calculados, evolucionar neutrinos, $N_{\rm eff}$, tasas débiles y red BBN; comparar D/H, $Y_p$, CMB y estructura con datos y errores especificados. Un valor de temperatura aislado no sustituye este paso.
-
-## Fuentes
-
-- N. Barbieri et al., [“Current constraints on cosmological scenarios with very low reheating temperatures” (2025)](https://arxiv.org/abs/2501.01369): definición de $T_{\rm RH}$, cinética neutrínica, BBN y límite combinado de 5.96 MeV.
-- T. Hasegawa et al., [“MeV-scale reheating temperature and thermalization of oscillating neutrinos by radiative and hadronic decays of massive particles”](https://arxiv.org/abs/1908.10189): sensibilidad a canales de decaimiento, oscilaciones, auto-interacciones neutrínicas y BBN.
-- Valores GHRT de referencia: `docs/12-vpt-model-and-calculations.md` y `docs/16-mathematical-audit-and-unification-architectures.md`.
+- N. Barbieri et al., [Current constraints on cosmological scenarios with very low reheating temperatures](https://arxiv.org/abs/2501.01369): definition of $T_{\rm RH}$, neutrino kinetics, BBN and combined limit.
+- T. Hasegawa et al., [MeV-scale reheating temperature and thermalization of oscillating neutrinos by radiative and hadronic decays of massive particles](https://arxiv.org/abs/1908.10189): decay-channel dependence, neutrino oscillations and self-interactions, and BBN.
+- GHRT benchmark inputs: `docs/12-vpt-model-and-calculations.md` and `docs/16-mathematical-audit-and-unification-architectures.md`.
