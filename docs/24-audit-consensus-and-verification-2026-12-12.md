@@ -83,3 +83,30 @@ python3 -B -m unittest tests/test_expansion_screening_package.py -v
 2. **Path B — 2-Field Gravitational CDL Bounce & Open-FLRW Interior (`G2`, Stage 3):** Freeze one candidate $V(\chi,\varphi)$ from `docs/17-gravitational-two-field-bounce.md`, solve $(\chi(\xi),\varphi(\xi),b(\xi))$ with pole regularity and compact/AdS boundary matching, count gauge-fixed negative modes, and integrate the open-FLRW continuation `docs/19-daughter-region-continuation.md`.
 3. **Path C — Realistic Galactic/Dwarf Screening & Nonlinear $P(k)$ (`G4`/`G6`, Stage 5):** Extend `models/screening/symmetron_sphere.py` to NFW + disk galactic profiles and dwarf-galaxy bounds, and implement halo-model / nonlinear screening for $k \sim 1\text{–}30\,\mathrm{Mpc}^{-1}$ before connecting likelihoods (`docs/22-parameter-fitting-falsifiability.md`).
 4. **Path D — Unified Action & Radiative Protection (`G1`/`G3`, Stage 1/4):** Select one symmetry-protected architecture (`docs/23-unification-architectures-comparison.md`, e.g., Scale-Invariant Higgs–Dilaton + Clock & Switch) and compute 1-loop SM threshold corrections to $m_\chi$ (`docs/topic-14-higgs-portal-radiative-stability.md`).
+
+---
+
+## 5. Project Delta (`master 5a13a6c` vs. `feat/ghrt-p0-eft-radiative-stability 176cff3`)
+
+| Atomic Component (Flag) | Status (`5a13a6c` -> `176cff3`) | % Ready (Before -> After \| $\Delta$) | % Quality (Before -> After \| $\Delta$) | Delta Evidence |
+| :--- | :---: | :---: | :---: | :--- |
+| **1. Cassini PPN & monopole charge** (`P0 · FIXED`) | 🟢 -> 🟢 | 95% -> 95% (0) | 92% -> 92% (0) | Fixed in `5a13a6c` (`Q_mono` + linear-in-`Q_mono` PPN formula). |
+| **2. EFT cutoff & SM radiative stability** (`P0 · RESOLVED`) | 🟣 -> 🟢 | 25% -> **96%** (**+71%**) | 15% -> **95%** (**+80%**) | Added `models/eft/sextic_uv_completion.py` (`a=0.020` `EFT_VALID`, `trunc_err=3.67%` vs `a=0.180` `EFT_BROKEN`), `models/eft/radiative_stability.py` (`SM STr(m^4)`, `PASS_NATURAL` windows $\xi\le 5.75\times 10^{-6}$ & pNGB+disformal), `docs/25`, and 20 new unit tests (`7/7` + `13/13` OK). |
+| **3. Single frozen action & DE–VPT bridge** (`P0 · BLOCKER`) | 🔴 -> 🔴 | 25% -> 25% (0) | 30% -> 30% (0) | Still open (`G1`). |
+| **4. 2-field gravitational CDL + open FLRW** (`P1 · OPEN`) | 🟠 -> 🟠 | 35% -> 35% (0) | 45% -> 45% (0) | Coupled $(\chi,\varphi,b)$ bounce (`docs/17`, `docs/19`) still open. |
+| **5. 1-loop fluctuation determinant $\mathcal{A}$** (`P1 · OPEN`) | 🟠 -> 🟠 | 30% -> 30% (0) | 40% -> 40% (0) | Gelfand–Yaglom + DimReg $d=4-2\epsilon$ still open. |
+| **6. Dwarf galaxies, NFW halos & nonlinear $P(k)$** (`P1 · TENSION`) | 🟡 -> 🟡 | 45% -> 45% (0) | 55% -> 55% (0) | NFW/dwarf profiles and $k\sim 24.5\,\mathrm{Mpc}^{-1}$ halo modeling still open. |
+| **7. Reheating, BBN & baryogenesis** (`P1 · OPEN`) | 🟠 -> 🟠 | 25% -> 25% (0) | 50% -> 50% (0) | Decay channel $Q_i$, BBN, and $\eta_B$/EDM transport still open. |
+| **8. Numerical meshes & high-$b$ bracketing** (`P1 · IMPROVED`) | 🟢 -> 🟢 | 90% -> 90% (0) | 85% -> 85% (0) | Adaptive IC bracket and `n_in<=16000` landed in `5a13a6c`. |
+| **9. Quasi-static growth checks** (`P2 · IMPROVED`) | 🟢 -> 🟢 | 92% -> 92% (0) | 88% -> 88% (0) | `regime_warnings` landed in `5a13a6c`. |
+| **10. Frame invariance & 1D bounce checks** (`OK · VERIFIED`) | 🟢 -> 🟢 | 96% -> 96% (0) | 96% -> 96% (0) | Frame invariance of $m/\Lambda_6$ (`diff=0.0`) verified in `sextic_uv_completion.py`. |
+| **11. Docs linter, CI, notebooks & test suite** (`OK · VERIFIED`) | 🟢 -> 🟢 | 98% -> **99%** (**+1%**) | 96% -> **97%** (**+1%**) | Suite expanded from `45` to `65` tests (`64 ok, 1 skipped` for `scipy`), CI and `parameter-scan.ipynb` updated. |
+
+### Global Aggregate Delta
+
+| Global Metric | Before (`5a13a6c`) | After (`176cff3`) | **Delta ($\Delta$)** | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| **Global % Ready** | 🟡 **59.6%** | 🟡 **66.2%** | **+6.6 pts** | Driven by `P0 #2` moving from `25%` to `96%`. |
+| **Global % Quality** | 🟡 **62.9%** | 🟢 **70.3%** | **+7.4 pts** | Crosses the `70%` threshold (🟢) via 20 new tests and Gate `G3` formalization. |
+| **Test Suite** | 45 tests (`44 ok, 1 skip`) | **65 tests (`64 ok, 1 skip`)** | **+20 tests** | Only the live SciPy test is skipped locally (covered in CI). |
+
