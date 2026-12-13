@@ -16,4 +16,6 @@ The following are **postulates to be tested**, not proven principles.
 
 **P7 — Information continuity (a question, not a physical postulate).** The possibility of transmitting distinguishable states into the interior of a daughter region must be investigated without presupposing a causal channel.
 
-Items P1–P4 form the historical GHRT core. P5–P7 belong to GHRT-VPT or to long-term research questions, not to established results.
+**P8 — Expansion-dependent gravitational connectivity (complementary hypothesis).** Cosmic expansion may alter the effective causal connectivity of the gravitational structure hypothesized by GHRT and thereby contribute to an evolving effective cosmological term, independently or through coupling to other sources. This is not a claim that horizons erase existing gravitational fields, nor that the mechanism explains the observed acceleration or the small vacuum-energy scale. Its phenomenological ansatz and consistency requirements are recorded in [docs/35-causal-connectivity-cosmological-expansion.md](35-causal-connectivity-cosmological-expansion.md).
+
+Items P1–P4 form the historical GHRT core. P5–P7 belong to GHRT-VPT or to long-term research questions. P8 is a separate complementary hypothesis. None of these labels indicates an established result.

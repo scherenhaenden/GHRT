@@ -107,13 +107,13 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 
 ### Core Theory & Formalism
 - [docs/00-concept.md](docs/00-concept.md) — Conceptual motivation, provenance of ideas, and epistemic discipline.
-- [docs/01-postulates.md](docs/01-postulates.md) — Candidate postulates `P1`–`P7` and their evidential status.
+- [docs/01-postulates.md](docs/01-postulates.md) — Candidate postulates `P1`–`P8` and their evidential status.
 - [docs/02-mathematical-framework.md](docs/02-mathematical-framework.md) — Einstein/Jordan frames, scalar-tensor action, FLRW equations, and $O(4)$ Coleman–De Luccia system.
 - [docs/03-higgs-vacuum-sector.md](docs/03-higgs-vacuum-sector.md) — Higgs portals, dimensional analysis, CP violation, and radiative stability.
 - [docs/04-trace-coupling.md](docs/04-trace-coupling.md) — Conformal coupling to $T^\mu{}_\mu$ and relativistic/dust regimes.
 - [docs/05-screening.md](docs/05-screening.md) — Symmetron screening benchmark and fifth-force constraints.
 - [docs/06-vacuum-degravitation.md](docs/06-vacuum-degravitation.md) — The unsolved constant-vacuum degravitation problem.
-- [docs/07-cosmology.md](docs/07-cosmology.md) — Cosmic acceleration, false-vacuum volume growth, and daughter regions.
+- [docs/07-cosmology.md](docs/07-cosmology.md) — Cosmic acceleration, the complementary P8 hypothesis, false-vacuum volume growth, and daughter regions.
 - [docs/08-time-compton-phase.md](docs/08-time-compton-phase.md) — Proper time, Compton frequency, and phase modulation.
 - [docs/09-observational-constraints.md](docs/09-observational-constraints.md) — Cosmological, gravitational, particle-physics, and reheating constraints.
 - [docs/10-falsification-tests.md](docs/10-falsification-tests.md) — Logic gates `G1`–`G7` and model rejection criteria.
@@ -145,6 +145,7 @@ An independent audit ([docs/16-mathematical-audit-and-unification-architectures.
 - [docs/32-compact-cdl-and-continuation.md](docs/32-compact-cdl-and-continuation.md) — Positive parent energy, free boundaries, action checks and open expansion.
 - [docs/33-heavy-singlet-dynamical-matching.md](docs/33-heavy-singlet-dynamical-matching.md) — Coupled switch–singlet action and low fluctuation eigenvalues.
 - [docs/34-nonlinear-planar-symmetron.md](docs/34-nonlinear-planar-symmetron.md) — Nonlinear planar cavity and walls, bifurcation, scalar stability and bulk-referenced pressure.
+- [docs/35-causal-connectivity-cosmological-expansion.md](docs/35-causal-connectivity-cosmological-expansion.md) — Complementary P8 hypothesis, evolving effective cosmological contribution, preliminary ansatz, consistency conditions, and falsification path.
 - [Density phase diagram](docs/topic8-vpt-density-phase-diagram.md) and [flat $O(4)$ bounce and rate calibration](docs/topic9-flat-o4-bounce-scan.md) — Sextic-potential thresholds, numerical action, and propagation to survival.
 
 ### Worked Notes for Research Topics 13–15

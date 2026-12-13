@@ -2,6 +2,10 @@
 
 Standard cosmic acceleration obeys $\ddot a / a = -(4\pi G / 3)(\rho_{\rm tot} + 3p_{\rm tot})$ for equivalent densities in $c = 1$ units. Approximately constant vacuum energy with $p \approx -\rho$ can accelerate expansion if it dominates the energy budget; no accumulated “expansion tension” appears that necessarily causes spacetime ruptures.
 
+### Complementary hypothesis: an evolving effective contribution
+
+P8 proposes studying whether expansion-driven changes in the effective causal connectivity of a hypothetical GHRT gravitational structure could contribute to acceleration, either independently or by coupling to another cosmological source. The bare $\Lambda$ need not vary for this *effective contribution* to evolve. This is a hypothesis, not a demonstrated cause or a solution to the cosmological-constant problem; horizons in general relativity do not by themselves switch off existing gravitational fields. See the [P8 research note](35-causal-connectivity-cosmological-expansion.md) for the provisional ansatz, conservation requirements, and falsification path.
+
 ## Reference calibration, not a GHRT prediction
 
 Illustrative $\Lambda$CDM values: $H_0 = 67.4\text{ km/s/Mpc}$; $\Omega_m = 0.315$; $\Omega_\Lambda = 0.685$. $H_0 \approx 2.1843 \times 10^{-18}\text{ s}^{-1}$; $q_0 \approx -0.5275$; $z_{\rm accel} \approx (2\Omega_\Lambda/\Omega_m)^{1/3} - 1 \approx 0.632$; $H_\infty \approx 1.8078 \times 10^{-18}\text{ s}^{-1}$; $u_\Lambda \approx 5.253 \times 10^{-10}\text{ J/m}^3$; scale $E_\Lambda \approx 2.240\text{ meV}$. These figures are used as a comparative reference.

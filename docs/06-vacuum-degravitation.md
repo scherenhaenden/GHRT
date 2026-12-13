@@ -17,6 +17,8 @@ One must distinguish:
 
 Construction criteria: specify a full action or covariant equations of motion; verify Bianchi identities, stress-energy conservation, absence of ghosts, causality, recovery of GR where measured, and coherent cosmological behavior. GHRT-VPT **has not solved this problem**.
 
+A distinct complementary question is whether expansion-dependent causal connectivity could add a time-varying *effective contribution* to cosmic acceleration (P8; see [the exploratory note](35-causal-connectivity-cosmological-expansion.md)). That possibility does not by itself suppress or cancel a constant vacuum-energy shift, so it is not a degravitation solution.
+
 ## Conservation check for a covariant filter
 
 In a homogeneous FLRW background, the vacuum, nonrelativistic matter, and radiation all have spatial Fourier support at $\mathbf{k}=0$. A universal multiplier with $G_{\rm eff}(0)=0$ would therefore remove all three from the homogeneous gravitational source. Their densities can still have different time dependence.

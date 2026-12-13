@@ -12,7 +12,7 @@ G4. **Local recovery.** The theory passes at least the relevant fifth-force and 
 
 G5. **Thermal history.** Sufficient energy for reheating; compute $\eta_B$ and perturbations rather than assuming them because a bubble wall exists.
 
-G6. **Cosmological data.** Predictions distinguishable from $\Lambda$CDM and reproducible comparison with observations. Make priors and degeneracies explicit.
+G6. **Cosmological data and closure.** Predictions distinguishable from $\Lambda$CDM and reproducible comparison with observations. Make priors and degeneracies explicit. For P8, derive a covariant completion of any evolving effective contribution and check the Friedmann constraint, Bianchi identity, and total energy-momentum conservation before fitting expansion data.
 
 G7. **Entropy and causality.** If inter-universe continuity is claimed, identify a physical information channel and compatibility with horizons and thermodynamics; otherwise classify it as speculation.
 
